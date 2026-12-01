@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="viceGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B7F" />
+      <stop offset="55%" stop-color="#FF6B57" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  
+  <g fill="url(#viceGradient)" stroke="#18181B" stroke-width="3.5" stroke-linejoin="round">
+    
+    <path d="M 3 10 H 19 V 16 H 15 L 22 41 L 29 16 H 25 V 10 H 41 V 16 H 37 L 27 54 H 17 L 7 16 H 3 Z" />
+    
+    <path d="M 45 10 H 61 V 16 H 57 V 48 H 61 V 54 H 45 V 48 H 49 V 16 H 45 Z" />
+  </g>
+
+  
+  <path d="M 44 26 V 22 A 5 5 0 0 0 39 17 H 25 A 5 5 0 0 0 20 22 V 44 A 5 5 0 0 0 25 49 H 39 A 5 5 0 0 0 44 44 V 31 H 32 V 37 H 37 V 42 H 27 V 24 H 37 V 26 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="5" stroke-linejoin="round" />
+</svg>
