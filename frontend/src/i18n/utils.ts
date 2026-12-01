@@ -67,3 +67,32 @@ export function formatCurrency(amount: number | null | undefined, fallback = "â€
   }
   return `$${amount.toLocaleString("en-US")}`;
 }
+
+/** Interpolate `{key}` placeholders in localized UI strings. */
+export function formatMessage(
+  template: string,
+  values: Record<string, string | number>,
+): string {
+  return Object.entries(values).reduce(
+    (acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)),
+    template,
+  );
+}
+
+/** Compare two nullable numbers, always placing null values at the end regardless of direction. */
+export function compareNullableNumbers(
+  a: number | null,
+  b: number | null,
+  direction: "asc" | "desc",
+): number {
+  if (a === null && b === null) {
+    return 0;
+  }
+  if (a === null) {
+    return 1;
+  }
+  if (b === null) {
+    return -1;
+  }
+  return direction === "asc" ? a - b : b - a;
+}

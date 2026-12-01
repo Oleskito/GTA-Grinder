@@ -33,7 +33,8 @@
     "openTracker": "Open 100% Tracker",
     "openModule": "Open Module",
     "recordsUnit": "RECORDS",
-    "phaseBadge": "PHASE 3 PREVIEW"
+    "phaseBadge": "PHASE 3 PREVIEW",
+    "interactiveBadge": "LIVE INTERACTIVE TOOL"
   },
   "modules": {
     "weapons": {
@@ -41,15 +42,70 @@
       "shortTitle": "Weapons",
       "metaTitle": "Weapons & Loadout Builder — GTAGRINDER.COM",
       "metaDescription": "Browse GTA VI weapon stats, DPS, reload times, base prices, and compatible attachment cost overrides.",
-      "description": "Filterable arsenal table with DPS, reload time, and compatible attachment pricing.",
+      "description": "Filterable arsenal table with DPS, reload time, and interactive attachment loadout cost calculator.",
       "previewHeading": "SAMPLE ARSENAL RECORDS",
-      "phase4Note": "Interactive category filters and live attachment loadout builder arrive in Phase 4.",
+      "phase4Note": "Select any weapon below to configure compatible attachments and compute live loadout cost and stat deltas.",
       "columns": {
         "name": "Weapon",
         "category": "Class",
+        "ammo": "Ammo",
         "dps": "DPS",
+        "damage": "Damage",
+        "accuracy": "Accuracy",
+        "range": "Range",
+        "reload": "Reload",
         "price": "Base Price",
         "attachments": "Attachments"
+      },
+      "ui": {
+        "searchPlaceholder": "Search weapon or ammo...",
+        "allCategories": "All",
+        "sortBy": "Sort by",
+        "sortAsc": "Low → High",
+        "sortDesc": "High → Low",
+        "showingCount": "Showing {shown} of {total} weapons",
+        "emptyState": "No weapons match your current search or category filter.",
+        "clearFilters": "Reset filters",
+        "configure": "Configure",
+        "selectedBadge": "Selected",
+        "loadoutTitle": "Loadout Configurator",
+        "selectPrompt": "Click any weapon in the arsenal list to customize its attachments.",
+        "resetLoadout": "Reset Loadout",
+        "baseCost": "Base Price",
+        "attachmentsCost": "Attachments",
+        "totalCost": "Total Loadout Cost",
+        "freeLabel": "FREE ($0)",
+        "equippedCount": "{count} equipped",
+        "modifiedStats": "Modified Stats",
+        "magSize": "Mag Size",
+        "unlockReq": "Unlock",
+        "noAttachments": "This weapon has no customizable attachment slots.",
+        "slotLimitNote": "Max 1 attachment per slot. Click an equipped item to remove it.",
+        "categories": {
+          "all": "All",
+          "pistol": "Pistol",
+          "smg": "SMG",
+          "rifle": "Rifle",
+          "shotgun": "Shotgun",
+          "sniper": "Sniper",
+          "heavy": "Heavy",
+          "melee": "Melee",
+          "throwable": "Throwable"
+        },
+        "slots": {
+          "muzzle": "Muzzle",
+          "optic": "Optic",
+          "magazine": "Magazine",
+          "grip": "Grip",
+          "flashlight": "Flashlight",
+          "finish": "Finish"
+        },
+        "statLabels": {
+          "damage": "DMG",
+          "accuracy": "ACC",
+          "range_stat": "RNG",
+          "mag_size": "MAG"
+        }
       }
     },
     "vehicles": {
@@ -57,15 +113,45 @@
       "shortTitle": "Vehicles",
       "metaTitle": "Vehicle Directory — GTAGRINDER.COM",
       "metaDescription": "Compare GTA VI vehicle classes, top speeds, lap times, dealerships, and stealability.",
-      "description": "Sortable price list comparing top speed, lap time, drivetrain, and dealership.",
+      "description": "Sortable price list comparing top speed (MPH / KM/H), lap time, drivetrain, and dealership.",
       "previewHeading": "SAMPLE VEHICLE RECORDS",
-      "phase4Note": "Interactive class filters, drivetrain toggles, and speed sorting arrive in Phase 4.",
+      "phase4Note": "Filter by class, drivetrain, dealership, or street-stealable vehicles and toggle between MPH and KM/H.",
       "columns": {
         "name": "Model",
         "class": "Class",
         "dealership": "Dealership",
+        "drivetrain": "Drive",
+        "seats": "Seats",
         "speed": "Top Speed",
-        "price": "Base Price"
+        "lapTime": "Lap Time",
+        "price": "Base Price",
+        "stealable": "Stealable"
+      },
+      "ui": {
+        "searchPlaceholder": "Search manufacturer or model...",
+        "allClasses": "All Classes",
+        "allDrivetrains": "All Drivetrains",
+        "allDealerships": "All Dealerships",
+        "stealableOnly": "Stealable only",
+        "unitLabel": "Speed Unit",
+        "sortBy": "Sort by",
+        "sortAsc": "Asc",
+        "sortDesc": "Desc",
+        "showingCount": "Showing {shown} of {total} vehicles",
+        "emptyState": "No vehicles match your current filters.",
+        "clearFilters": "Reset filters",
+        "classes": {
+          "super": "Super",
+          "sports": "Sports",
+          "muscle": "Muscle",
+          "suv": "SUV",
+          "sedan": "Sedan",
+          "motorcycle": "Motorcycle",
+          "offroad": "Off-Road",
+          "boat": "Boat",
+          "aircraft": "Aircraft",
+          "utility": "Utility"
+        }
       }
     },
     "tracker": {
@@ -89,15 +175,43 @@
       "shortTitle": "Cheats",
       "metaTitle": "Cheat Codes Directory — GTAGRINDER.COM",
       "metaDescription": "Searchable GTA VI cheat codes for PS5, Xbox, and PC with phone dial numbers and trophy warnings.",
-      "description": "Platform-specific button inputs (PS5 / Xbox / PC) and dial numbers with one-click copy.",
+      "description": "Platform-specific button inputs (PS5 / Xbox / PC / Phone) with one-click copy and trophy warnings.",
       "previewHeading": "SAMPLE CHEAT CODES",
-      "phase4Note": "Platform switcher (PS5 / Xbox / PC), live search, and one-click copy arrive in Phase 4.",
+      "phase4Note": "Select your active platform, filter by category, and copy any cheat input or phone number with one click.",
       "columns": {
         "effect": "Effect",
         "category": "Category",
+        "input": "Input / Code",
         "pc": "PC Code",
         "phone": "Phone",
-        "trophies": "Trophies"
+        "trophies": "Trophies",
+        "action": "Copy"
+      },
+      "ui": {
+        "searchPlaceholder": "Search cheat effect or code...",
+        "platformLabel": "Platform",
+        "platforms": {
+          "ps5": "PS5",
+          "xbox": "Xbox",
+          "pc": "PC",
+          "phone": "Phone"
+        },
+        "categories": {
+          "all": "All",
+          "player": "Player",
+          "weapons": "Weapons",
+          "vehicles": "Vehicles",
+          "world": "World",
+          "weather": "Weather"
+        },
+        "showingCount": "Showing {shown} of {total} cheats",
+        "emptyState": "No cheat codes match your current search or category.",
+        "clearFilters": "Reset filters",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "disablesTrophiesBadge": "Disables Trophies",
+        "safeTrophiesBadge": "Trophy Safe",
+        "notAvailable": "Not available for this platform"
       }
     },
     "roi": {
@@ -125,7 +239,9 @@
     "disablesTrophies": "Disabled",
     "safeTrophies": "Safe",
     "hoursShort": "hrs",
+    "secUnit": "s",
     "mphUnit": "mph",
+    "kmhUnit": "km/h",
     "none": "—"
   }
 }

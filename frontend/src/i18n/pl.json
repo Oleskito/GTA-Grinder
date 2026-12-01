@@ -33,7 +33,8 @@
     "openTracker": "Otwórz Tracker 100%",
     "openModule": "Otwórz moduł",
     "recordsUnit": "REKORDÓW",
-    "phaseBadge": "PODGLĄD FAZY 3"
+    "phaseBadge": "PODGLĄD FAZY 3",
+    "interactiveBadge": "INTERAKTYWNE NARZĘDZIE"
   },
   "modules": {
     "weapons": {
@@ -41,15 +42,70 @@
       "shortTitle": "Bronie",
       "metaTitle": "Bronie i Konfigurator Wyposażenia — GTAGRINDER.COM",
       "metaDescription": "Przeglądaj statystyki broni w GTA VI, DPS, czas przeładowania, ceny bazowe oraz kompatybilne dodatki.",
-      "description": "Filtrowana tabela arsenału z DPS, czasem przeładowania i cenami kompatybilnych dodatków.",
+      "description": "Filtrowana tabela arsenału z DPS, czasem przeładowania i interaktywnym konfiguratorem kosztów dodatków.",
       "previewHeading": "PRZYKŁADOWE REKORDY BRONI",
-      "phase4Note": "Interaktywne filtry klas oraz konfigurator kosztów dodatków pojawią się w Fazie 4.",
+      "phase4Note": "Wybierz dowolną broń z tabeli poniżej, aby dobrać kompatybilne dodatki i wyliczyć łączny koszt zestawu oraz zmiany statystyk.",
       "columns": {
         "name": "Broń",
         "category": "Klasa",
+        "ammo": "Amunicja",
         "dps": "DPS",
+        "damage": "Obrażenia",
+        "accuracy": "Celność",
+        "range": "Zasięg",
+        "reload": "Przeład.",
         "price": "Cena bazowa",
         "attachments": "Dodatki"
+      },
+      "ui": {
+        "searchPlaceholder": "Szukaj broni lub amunicji...",
+        "allCategories": "Wszystkie",
+        "sortBy": "Sortuj wg",
+        "sortAsc": "Rosnąco",
+        "sortDesc": "Malejąco",
+        "showingCount": "Wyświetlono {shown} z {total} broni",
+        "emptyState": "Brak broni pasujących do wyszukiwania lub filtra klasy.",
+        "clearFilters": "Wyczyść filtry",
+        "configure": "Konfiguruj",
+        "selectedBadge": "Wybrana",
+        "loadoutTitle": "Konfigurator Zestawu",
+        "selectPrompt": "Kliknij dowolną broń na liście, aby skonfigurować jej dodatki.",
+        "resetLoadout": "Resetuj zestaw",
+        "baseCost": "Cena bazowa",
+        "attachmentsCost": "Dodatki",
+        "totalCost": "Łączny koszt zestawu",
+        "freeLabel": "GRATIS ($0)",
+        "equippedCount": "Założono: {count}",
+        "modifiedStats": "Zmodyfikowane statystyki",
+        "magSize": "Magazynek",
+        "unlockReq": "Odblokowanie",
+        "noAttachments": "Ta broń nie ma konfigurowalnych slotów na dodatki.",
+        "slotLimitNote": "Maks. 1 dodatek na slot. Kliknij założony dodatek, aby go zdjąć.",
+        "categories": {
+          "all": "Wszystkie",
+          "pistol": "Pistolet",
+          "smg": "PM (SMG)",
+          "rifle": "Karabin",
+          "shotgun": "Strzelba",
+          "sniper": "Snajperka",
+          "heavy": "Ciężka",
+          "melee": "Biała",
+          "throwable": "Miotana"
+        },
+        "slots": {
+          "muzzle": "Wylot lufy",
+          "optic": "Celownik",
+          "magazine": "Magazynek",
+          "grip": "Chwyt",
+          "flashlight": "Latarka",
+          "finish": "Wykończenie"
+        },
+        "statLabels": {
+          "damage": "OBR",
+          "accuracy": "CEL",
+          "range_stat": "ZAS",
+          "mag_size": "MAG"
+        }
       }
     },
     "vehicles": {
@@ -57,15 +113,45 @@
       "shortTitle": "Pojazdy",
       "metaTitle": "Katalog Pojazdów — GTAGRINDER.COM",
       "metaDescription": "Porównuj klasy pojazdów w GTA VI, prędkość maksymalną, czasy okrążeń, salony i ceny.",
-      "description": "Sortowalny cennik porównujący prędkość maksymalną, czas okrążenia, napęd i salon.",
+      "description": "Sortowalny cennik porównujący prędkość maksymalną (MPH / KM/H), czas okrążenia, napęd i salon.",
       "previewHeading": "PRZYKŁADOWE REKORDY POJAZDÓW",
-      "phase4Note": "Interaktywne filtry klas, napędu i sortowanie po prędkości pojawią się w Fazie 4.",
+      "phase4Note": "Filtruj po klasie, napędzie, salonie lub możliwości kradzieży i przełączaj jednostki między MPH a KM/H.",
       "columns": {
         "name": "Model",
         "class": "Klasa",
         "dealership": "Salon",
+        "drivetrain": "Napęd",
+        "seats": "Miejsca",
         "speed": "Prędkość maks.",
-        "price": "Cena bazowa"
+        "lapTime": "Czas okr.",
+        "price": "Cena bazowa",
+        "stealable": "Kradzież"
+      },
+      "ui": {
+        "searchPlaceholder": "Szukaj marki lub modelu...",
+        "allClasses": "Wszystkie klasy",
+        "allDrivetrains": "Każdy napęd",
+        "allDealerships": "Wszystkie salony",
+        "stealableOnly": "Tylko do kradzieży",
+        "unitLabel": "Jednostka",
+        "sortBy": "Sortuj wg",
+        "sortAsc": "Rosnąco",
+        "sortDesc": "Malejąco",
+        "showingCount": "Wyświetlono {shown} z {total} pojazdów",
+        "emptyState": "Brak pojazdów spełniających wybrane kryteria.",
+        "clearFilters": "Wyczyść filtry",
+        "classes": {
+          "super": "Super",
+          "sports": "Sportowe",
+          "muscle": "Muscle",
+          "suv": "SUV",
+          "sedan": "Sedan",
+          "motorcycle": "Motocykl",
+          "offroad": "Terenowe",
+          "boat": "Łódź",
+          "aircraft": "Lotnictwo",
+          "utility": "Użytkowe"
+        }
       }
     },
     "tracker": {
@@ -89,15 +175,43 @@
       "shortTitle": "Kody",
       "metaTitle": "Katalog Kodów (Cheats) — GTAGRINDER.COM",
       "metaDescription": "Wyszukiwarka kodów do GTA VI na PS5, Xbox i PC wraz z numerami telefonów i ostrzeżeniem o trofeach.",
-      "description": "Kombinacje na PS5 / Xbox / PC oraz numery telefonów z kopiowaniem jednym kliknięciem.",
+      "description": "Kombinacje na PS5 / Xbox / PC / Telefon z kopiowaniem jednym kliknięciem i ostrzeżeniem o trofeach.",
       "previewHeading": "PRZYKŁADOWE KODY",
-      "phase4Note": "Przełącznik platformy (PS5 / Xbox / PC), wyszukiwarka i szybkie kopiowanie pojawią się w Fazie 4.",
+      "phase4Note": "Wybierz platformę, przefiltruj kategorię i skopiuj dowolny kod lub numer telefonu jednym kliknięciem.",
       "columns": {
         "effect": "Efekt",
         "category": "Kategoria",
+        "input": "Kombinacja / Kod",
         "pc": "Kod PC",
         "phone": "Telefon",
-        "trophies": "Trofea"
+        "trophies": "Trofea",
+        "action": "Kopiuj"
+      },
+      "ui": {
+        "searchPlaceholder": "Szukaj efektu lub kodu...",
+        "platformLabel": "Platforma",
+        "platforms": {
+          "ps5": "PS5",
+          "xbox": "Xbox",
+          "pc": "PC",
+          "phone": "Telefon"
+        },
+        "categories": {
+          "all": "Wszystkie",
+          "player": "Gracz",
+          "weapons": "Bronie",
+          "vehicles": "Pojazdy",
+          "world": "Świat",
+          "weather": "Pogoda"
+        },
+        "showingCount": "Wyświetlono {shown} z {total} kodów",
+        "emptyState": "Brak kodów pasujących do wyszukiwania lub kategorii.",
+        "clearFilters": "Wyczyść filtry",
+        "copy": "Kopiuj",
+        "copied": "Skopiowano!",
+        "disablesTrophiesBadge": "Blokuje trofea",
+        "safeTrophiesBadge": "Bezpieczne dla trofeów",
+        "notAvailable": "Brak kodu dla tej platformy"
       }
     },
     "roi": {
@@ -121,11 +235,13 @@
     "backToHub": "Wróć do Startu",
     "yes": "Tak",
     "no": "Nie",
-    "streetOnly": "Tylko ulica",
+    "streetOnly": "Tylko z ulicy",
     "disablesTrophies": "Blokuje",
     "safeTrophies": "Bezpieczne",
     "hoursShort": "godz.",
+    "secUnit": "s",
     "mphUnit": "mph",
+    "kmhUnit": "km/h",
     "none": "—"
   }
 }

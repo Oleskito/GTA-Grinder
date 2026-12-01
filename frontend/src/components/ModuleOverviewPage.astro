@@ -1,6 +1,9 @@
 ---
 import { ArrowLeft, Database } from "lucide-react";
 
+import CheatsDirectory from "@/components/islands/CheatsDirectory";
+import VehicleDirectory from "@/components/islands/VehicleDirectory";
+import WeaponsBuilder from "@/components/islands/WeaponsBuilder";
 import cheatsRaw from "@/data/cheats.json";
 import roiRaw from "@/data/roi.json";
 import trackerRaw from "@/data/tracker.json";
@@ -48,6 +51,8 @@ const countMap: Record<ModuleKey, number> = {
 
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
+const isInteractive =
+  moduleKey === "weapons" || moduleKey === "vehicles" || moduleKey === "cheats";
 ---
 
 <BaseLayout
@@ -65,8 +70,13 @@ const currentPath = `/${moduleKey}`;
       <span>{t.common.backToHub}</span>
     </a>
 
-    <span class="font-mono-num border border-[#18181B] bg-[#F59E0B] px-2.5 py-1 text-[11px] font-bold uppercase text-[#18181B]">
-      {t.hub.phaseBadge}
+    <span
+      class:list={[
+        "font-mono-num border border-[#18181B] px-2.5 py-1 text-[11px] font-bold uppercase text-[#18181B]",
+        isInteractive ? "bg-[#14B8A6]" : "bg-[#F59E0B]",
+      ]}
+    >
+      {isInteractive ? t.hub.interactiveBadge : t.hub.phaseBadge}
     </span>
   </div>
 
@@ -90,158 +100,99 @@ const currentPath = `/${moduleKey}`;
     </div>
   </section>
 
-  <section class="mt-6 editorial-panel overflow-hidden">
-    <div class="border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5 flex items-center justify-between">
-      <h2 class="font-mono-num text-xs font-bold uppercase tracking-widest text-[#18181B]">
-        {mod.previewHeading}
-      </h2>
-      <span class="font-mono-num text-[11px] text-[#52525B]">
-        3 / {totalCount}
-      </span>
-    </div>
+  {
+    moduleKey === "weapons" && (
+      <div class="mt-6">
+        <WeaponsBuilder client:load weapons={weapons} locale={locale} />
+      </div>
+    )
+  }
 
-    <div class="overflow-x-auto">
-      {
-        moduleKey === "weapons" && (
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                <th class="px-4 py-2.5">{t.modules.weapons.columns.name}</th>
-                <th class="px-4 py-2.5">{t.modules.weapons.columns.category}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.weapons.columns.dps}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.weapons.columns.price}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.weapons.columns.attachments}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {weapons.slice(0, 3).map((item) => (
-                <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                  <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.name_en, item.name_pl)}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num">{item.dps ?? t.common.none}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num font-bold">{formatCurrency(item.base_price)}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num">{item.attachments.length}</td>
+  {
+    moduleKey === "vehicles" && (
+      <div class="mt-6">
+        <VehicleDirectory client:load vehicles={vehicles} locale={locale} />
+      </div>
+    )
+  }
+
+  {
+    moduleKey === "cheats" && (
+      <div class="mt-6">
+        <CheatsDirectory client:load cheats={cheats} locale={locale} />
+      </div>
+    )
+  }
+
+  {
+    !isInteractive && (
+      <section class="mt-6 editorial-panel overflow-hidden">
+        <div class="border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5 flex items-center justify-between">
+          <h2 class="font-mono-num text-xs font-bold uppercase tracking-widest text-[#18181B]">
+            {mod.previewHeading}
+          </h2>
+          <span class="font-mono-num text-[11px] text-[#52525B]">
+            3 / {totalCount}
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          {moduleKey === "tracker" && (
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
+                  <th class="px-4 py-2.5">{t.modules.tracker.columns.id}</th>
+                  <th class="px-4 py-2.5">{t.modules.tracker.columns.title}</th>
+                  <th class="px-4 py-2.5">{t.modules.tracker.columns.category}</th>
+                  <th class="px-4 py-2.5">{t.modules.tracker.columns.region}</th>
+                  <th class="px-4 py-2.5 text-right">{t.modules.tracker.columns.required}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )
-      }
-
-      {
-        moduleKey === "vehicles" && (
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                <th class="px-4 py-2.5">{t.modules.vehicles.columns.name}</th>
-                <th class="px-4 py-2.5">{t.modules.vehicles.columns.class}</th>
-                <th class="px-4 py-2.5">{t.modules.vehicles.columns.dealership}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.vehicles.columns.speed}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.vehicles.columns.price}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {vehicles.slice(0, 3).map((item) => (
-                <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                  <td class="px-4 py-2.5 font-semibold">{item.manufacturer} {item.model_name}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.vehicle_class}</td>
-                  <td class="px-4 py-2.5 text-xs">{item.dealership === "street_only" ? t.common.streetOnly : item.dealership}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num">{item.top_speed_mph.toFixed(1)} {t.common.mphUnit}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num font-bold">{formatCurrency(item.base_price, t.common.streetOnly)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )
-      }
-
-      {
-        moduleKey === "tracker" && (
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                <th class="px-4 py-2.5">{t.modules.tracker.columns.id}</th>
-                <th class="px-4 py-2.5">{t.modules.tracker.columns.title}</th>
-                <th class="px-4 py-2.5">{t.modules.tracker.columns.category}</th>
-                <th class="px-4 py-2.5">{t.modules.tracker.columns.region}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.tracker.columns.required}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trackerItems.slice(0, 3).map((item) => (
-                <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                  <td class="px-4 py-2.5 font-mono-num font-bold">#{item.id}</td>
-                  <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.title_en, item.title_pl)}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                  <td class="px-4 py-2.5 text-xs">{item.region ?? t.common.none}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num">{item.required_for_100 ? t.common.yes : t.common.no}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )
-      }
-
-      {
-        moduleKey === "cheats" && (
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                <th class="px-4 py-2.5">{t.modules.cheats.columns.effect}</th>
-                <th class="px-4 py-2.5">{t.modules.cheats.columns.category}</th>
-                <th class="px-4 py-2.5">{t.modules.cheats.columns.pc}</th>
-                <th class="px-4 py-2.5">{t.modules.cheats.columns.phone}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.cheats.columns.trophies}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {cheats.slice(0, 3).map((item) => (
-                <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                  <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.effect_en, item.effect_pl)}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs font-bold">{item.code_pc ?? t.common.none}</td>
-                  <td class="px-4 py-2.5 font-mono-num text-xs">{item.phone_number ?? t.common.none}</td>
-                  <td class="px-4 py-2.5 text-right font-mono-num text-xs">
-                    {item.disables_trophies ? t.common.disablesTrophies : t.common.safeTrophies}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )
-      }
-
-      {
-        moduleKey === "roi" && (
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                <th class="px-4 py-2.5">{t.modules.roi.columns.name}</th>
-                <th class="px-4 py-2.5">{t.modules.roi.columns.category}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.setup}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.hourly}</th>
-                <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.payback}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {businesses.slice(0, 3).map((item) => {
-                const totalSetup = item.base_setup_cost + item.upgrades_cost;
-                const paybackHours =
-                  item.hourly_income > 0 ? (totalSetup / item.hourly_income).toFixed(1) : t.common.none;
-                return (
+              </thead>
+              <tbody>
+                {trackerItems.slice(0, 3).map((item) => (
                   <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                    <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.name_en, item.name_pl)}</td>
+                    <td class="px-4 py-2.5 font-mono-num font-bold">#{item.id}</td>
+                    <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.title_en, item.title_pl)}</td>
                     <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                    <td class="px-4 py-2.5 text-right font-mono-num">{formatCurrency(totalSetup)}</td>
-                    <td class="px-4 py-2.5 text-right font-mono-num font-bold text-[#14B8A6]">{formatCurrency(item.hourly_income)}</td>
-                    <td class="px-4 py-2.5 text-right font-mono-num">{paybackHours} {t.common.hoursShort}</td>
+                    <td class="px-4 py-2.5 text-xs">{item.region ?? t.common.none}</td>
+                    <td class="px-4 py-2.5 text-right font-mono-num">{item.required_for_100 ? t.common.yes : t.common.no}</td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        )
-      }
-    </div>
-  </section>
+                ))}
+              </tbody>
+            </table>
+          )}
+
+          {moduleKey === "roi" && (
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
+                  <th class="px-4 py-2.5">{t.modules.roi.columns.name}</th>
+                  <th class="px-4 py-2.5">{t.modules.roi.columns.category}</th>
+                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.setup}</th>
+                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.hourly}</th>
+                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.payback}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {businesses.slice(0, 3).map((item) => {
+                  const totalSetup = item.base_setup_cost + item.upgrades_cost;
+                  const paybackHours =
+                    item.hourly_income > 0 ? (totalSetup / item.hourly_income).toFixed(1) : t.common.none;
+                  return (
+                    <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
+                      <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.name_en, item.name_pl)}</td>
+                      <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
+                      <td class="px-4 py-2.5 text-right font-mono-num">{formatCurrency(totalSetup)}</td>
+                      <td class="px-4 py-2.5 text-right font-mono-num font-bold text-[#14B8A6]">{formatCurrency(item.hourly_income)}</td>
+                      <td class="px-4 py-2.5 text-right font-mono-num">{paybackHours} {t.common.hoursShort}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
