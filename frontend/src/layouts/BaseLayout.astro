@@ -27,6 +27,7 @@ const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://gtagrinde
 const canonicalUrl = `${siteBase}${canonicalPath}`;
 const enUrl = `${siteBase}${enPath}`;
 const plUrl = `${siteBase}${plPath}`;
+const adsEnabled = import.meta.env.PUBLIC_ENABLE_ADS === "true";
 
 const navItems = [
   { key: "hub", label: t.nav.hub, basePath: "/" },
@@ -168,28 +169,45 @@ const navItems = [
     </header>
 
     <div class="flex-1 w-full px-4 py-6">
-      <div class="mx-auto flex w-full max-w-[1520px] items-start justify-center gap-6">
-        <AdSlot variant="rail" position="left" locale={locale} />
+      {
+        adsEnabled ? (
+          <div class="mx-auto flex w-full max-w-[1520px] items-start justify-center gap-6">
+            <AdSlot variant="rail" position="left" locale={locale} enabled={adsEnabled} />
 
-        <div class="w-full max-w-6xl min-w-0 space-y-6">
-          <AdSlot variant="banner" position="top" locale={locale} />
+            <div class="w-full max-w-6xl min-w-0 space-y-6">
+              <AdSlot variant="banner" position="top" locale={locale} enabled={adsEnabled} />
 
-          <main class="min-w-0">
-            <slot />
-          </main>
+              <main class="min-w-0">
+                <slot />
+              </main>
 
-          <AdSlot variant="banner" position="bottom" locale={locale} />
-        </div>
+              <AdSlot variant="banner" position="bottom" locale={locale} enabled={adsEnabled} />
+            </div>
 
-        <AdSlot variant="rail" position="right" locale={locale} />
-      </div>
+            <AdSlot variant="rail" position="right" locale={locale} enabled={adsEnabled} />
+          </div>
+        ) : (
+          <div class="mx-auto w-full max-w-6xl min-w-0">
+            <main class="min-w-0">
+              <slot />
+            </main>
+          </div>
+        )
+      }
     </div>
 
     <footer class="border-t-[1.5px] border-[#18181B] bg-[#EBE8E0]">
       <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div class="space-y-1 max-w-2xl">
+        <div class="space-y-1.5 max-w-2xl">
           <p class="text-xs font-bold uppercase tracking-wider text-[#18181B]">
-            {t.site.brand} — {t.site.staticNote}
+            <a
+              href="https://github.com/Oleskito/GTA-Grinder"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-[1.5px] hover:text-[#FF3B7F] transition-colors"
+            >
+              © 2026 Aleksander Ostrycharz • GTAGrinder.com
+            </a>
           </p>
           <p class="text-xs text-[#52525B] leading-relaxed">
             {t.site.disclaimer}

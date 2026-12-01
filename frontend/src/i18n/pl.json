@@ -3,7 +3,6 @@
     "brand": "GTAGRINDER.COM",
     "tagline": "PRZEWODNIK TAKTYCZNY LEONIDA & VICE CITY",
     "disclaimer": "GTAGRINDER.COM jest nieoficjalnym, niezależnym projektem fanowskim i nie jest powiązany ani wspierany przez Rockstar Games lub Take-Two Interactive.",
-    "staticNote": "Statyczna kompilacja zasilana eksportem JSON z bazy PostgreSQL + Pydantic.",
     "languageLabel": "Język"
   },
   "nav": {
@@ -23,18 +22,17 @@
   "hub": {
     "metaTitle": "GTAGRINDER.COM — Baza Wiedzy i Narzędzia do GTA VI",
     "metaDescription": "Szybka, dwujęzyczna baza wiedzy do Grand Theft Auto VI: konfigurator broni, katalog pojazdów, tracker 100%, kody i kalkulator opłacalności biznesów.",
-    "badge": "EDYCJA 01 // STATYCZNY PIPELINE DANYCH AKTYWNY",
-    "heroTitle": "KONKRETNA BAZA DANYCH I KALKULATOR DLA LEONIDY",
-    "heroSubtitle": "Zweryfikowane statystyki, koszty dodatków, prędkości pojazdów, listy zadań do 100%, kody na konsole/PC oraz wyliczenia zwrotu z biznesów — eksportowane prosto z PostgreSQL.",
+    "badge": "EDYCJA 01 // PRZEWODNIK PO LEONIDZIE",
+    "heroTitle": "KONKRETNA BAZA DANYCH I NARZĘDZIA DLA LEONIDY",
+    "heroSubtitle": "Zweryfikowane statystyki broni, prędkości pojazdów, listy zadań do 100%, kody oraz kalkulator opłacalności biznesów dla Leonidy i Vice City.",
     "totalsLabel": "ZAINDEKSOWANE REKORDY",
     "trackerBannerTitle": "PODGLĄD POSTĘPU 100%",
     "trackerBannerSubtitle": "Postęp zapisuje się lokalnie w przeglądarce wraz z kodami synchronizacji Base64.",
     "trackerItemsLabel": "ZADANIA NA LIŚCIE",
     "openTracker": "Otwórz Tracker 100%",
-    "openModule": "Otwórz moduł",
+    "openModule": "Otwórz narzędzie",
     "recordsUnit": "REKORDÓW",
-    "phaseBadge": "PODGLĄD FAZY 3",
-    "interactiveBadge": "INTERAKTYWNE NARZĘDZIE"
+    "interactiveBadge": "NARZĘDZIE ONLINE"
   },
   "modules": {
     "weapons": {
@@ -287,7 +285,7 @@
         "upgradesLabel": "Ulepszenia",
         "upgradesOn": "Z ulepszeniami (100% wydajności)",
         "upgradesOff": "Wersja bazowa (70% wydajności, bez kosztu ulepszeń)",
-        "upgradeEfficiencyNote": "Wyłączenie ulepszeń odejmuje upgrades_cost od inwestycji i skaluje zysk godzinowy do 70% bazy.",
+        "upgradeEfficiencyNote": "Wyłączenie ulepszeń odejmuje koszt ulepszeń od inwestycji i skaluje zysk godzinowy do 70% wydajności bazowej.",
         "passiveOnly": "Tylko pasywne",
         "soloOnly": "Przyjazne solo",
         "sortBy": "Sortuj wg",

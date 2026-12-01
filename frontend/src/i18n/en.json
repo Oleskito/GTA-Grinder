@@ -3,7 +3,6 @@
     "brand": "GTAGRINDER.COM",
     "tagline": "LEONIDA & VICE CITY FIELD MANUAL",
     "disclaimer": "GTAGRINDER.COM is an unofficial, independent fan-made companion project and is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive.",
-    "staticNote": "Static edge-ready build powered by PostgreSQL + Pydantic JSON exports.",
     "languageLabel": "Language"
   },
   "nav": {
@@ -23,18 +22,17 @@
   "hub": {
     "metaTitle": "GTAGRINDER.COM — GTA VI Companion Database & Tools",
     "metaDescription": "Fast, bilingual companion database for Grand Theft Auto VI: weapons loadout builder, vehicle directory, 100% completion tracker, cheat codes, and business ROI calculator.",
-    "badge": "EDITION 01 // STATIC DATA PIPELINE LIVE",
+    "badge": "EDITION 01 // LEONIDA FIELD MANUAL",
     "heroTitle": "THE NO-NONSENSE COMPANION DATABASE FOR LEONIDA",
-    "heroSubtitle": "Verified stats, loadout costs, vehicle speeds, 100% completion checklists, cheat inputs, and business payback math — exported straight from PostgreSQL to static HTML.",
+    "heroSubtitle": "Verified weapon stats, vehicle speeds, 100% completion checklists, cheat codes, and business payback math for Leonida & Vice City.",
     "totalsLabel": "INDEXED RECORDS",
     "trackerBannerTitle": "100% COMPLETION SNAPSHOT",
     "trackerBannerSubtitle": "Progress persists locally in your browser with Base64 cross-device sync codes.",
     "trackerItemsLabel": "CHECKLIST ITEMS",
     "openTracker": "Open 100% Tracker",
-    "openModule": "Open Module",
+    "openModule": "Open Tool",
     "recordsUnit": "RECORDS",
-    "phaseBadge": "PHASE 3 PREVIEW",
-    "interactiveBadge": "LIVE INTERACTIVE TOOL"
+    "interactiveBadge": "INTERACTIVE TOOL"
   },
   "modules": {
     "weapons": {
@@ -287,7 +285,7 @@
         "upgradesLabel": "Upgrades",
         "upgradesOn": "Upgrades Included (100% output)",
         "upgradesOff": "Stock Only (70% output, saves upgrades)",
-        "upgradeEfficiencyNote": "Toggling upgrades off removes upgrades_cost from setup and scales hourly profit to 70% stock output.",
+        "upgradeEfficiencyNote": "Toggling upgrades off removes upgrade costs from setup and scales hourly profit to 70% stock output.",
         "passiveOnly": "Passive Only",
         "soloOnly": "Solo Friendly",
         "sortBy": "Rank by",
