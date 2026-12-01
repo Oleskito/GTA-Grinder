@@ -2,6 +2,8 @@
 import { ArrowLeft, Database } from "lucide-react";
 
 import CheatsDirectory from "@/components/islands/CheatsDirectory";
+import ProgressTracker from "@/components/islands/ProgressTracker";
+import RoiCalculator from "@/components/islands/RoiCalculator";
 import VehicleDirectory from "@/components/islands/VehicleDirectory";
 import WeaponsBuilder from "@/components/islands/WeaponsBuilder";
 import cheatsRaw from "@/data/cheats.json";
@@ -10,10 +12,8 @@ import trackerRaw from "@/data/tracker.json";
 import vehiclesRaw from "@/data/vehicles.json";
 import weaponsRaw from "@/data/weapons.json";
 import {
-  formatCurrency,
   getTranslations,
   localizePath,
-  pickLocalized,
   type Locale,
   type ModuleKey,
 } from "@/i18n/utils";
@@ -51,8 +51,6 @@ const countMap: Record<ModuleKey, number> = {
 
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
-const isInteractive =
-  moduleKey === "weapons" || moduleKey === "vehicles" || moduleKey === "cheats";
 ---
 
 <BaseLayout
@@ -70,13 +68,8 @@ const isInteractive =
       <span>{t.common.backToHub}</span>
     </a>
 
-    <span
-      class:list={[
-        "font-mono-num border border-[#18181B] px-2.5 py-1 text-[11px] font-bold uppercase text-[#18181B]",
-        isInteractive ? "bg-[#14B8A6]" : "bg-[#F59E0B]",
-      ]}
-    >
-      {isInteractive ? t.hub.interactiveBadge : t.hub.phaseBadge}
+    <span class="font-mono-num border border-[#18181B] bg-[#14B8A6] px-2.5 py-1 text-[11px] font-bold uppercase text-[#18181B]">
+      {t.hub.interactiveBadge}
     </span>
   </div>
 
@@ -117,6 +110,14 @@ const isInteractive =
   }
 
   {
+    moduleKey === "tracker" && (
+      <div class="mt-6">
+        <ProgressTracker client:load items={trackerItems} locale={locale} />
+      </div>
+    )
+  }
+
+  {
     moduleKey === "cheats" && (
       <div class="mt-6">
         <CheatsDirectory client:load cheats={cheats} locale={locale} />
@@ -125,74 +126,10 @@ const isInteractive =
   }
 
   {
-    !isInteractive && (
-      <section class="mt-6 editorial-panel overflow-hidden">
-        <div class="border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5 flex items-center justify-between">
-          <h2 class="font-mono-num text-xs font-bold uppercase tracking-widest text-[#18181B]">
-            {mod.previewHeading}
-          </h2>
-          <span class="font-mono-num text-[11px] text-[#52525B]">
-            3 / {totalCount}
-          </span>
-        </div>
-
-        <div class="overflow-x-auto">
-          {moduleKey === "tracker" && (
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                  <th class="px-4 py-2.5">{t.modules.tracker.columns.id}</th>
-                  <th class="px-4 py-2.5">{t.modules.tracker.columns.title}</th>
-                  <th class="px-4 py-2.5">{t.modules.tracker.columns.category}</th>
-                  <th class="px-4 py-2.5">{t.modules.tracker.columns.region}</th>
-                  <th class="px-4 py-2.5 text-right">{t.modules.tracker.columns.required}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {trackerItems.slice(0, 3).map((item) => (
-                  <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                    <td class="px-4 py-2.5 font-mono-num font-bold">#{item.id}</td>
-                    <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.title_en, item.title_pl)}</td>
-                    <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                    <td class="px-4 py-2.5 text-xs">{item.region ?? t.common.none}</td>
-                    <td class="px-4 py-2.5 text-right font-mono-num">{item.required_for_100 ? t.common.yes : t.common.no}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-
-          {moduleKey === "roi" && (
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="border-b border-[#18181B] bg-[#F5F3EE] font-mono-num text-[11px] uppercase tracking-wider text-[#52525B]">
-                  <th class="px-4 py-2.5">{t.modules.roi.columns.name}</th>
-                  <th class="px-4 py-2.5">{t.modules.roi.columns.category}</th>
-                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.setup}</th>
-                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.hourly}</th>
-                  <th class="px-4 py-2.5 text-right">{t.modules.roi.columns.payback}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {businesses.slice(0, 3).map((item) => {
-                  const totalSetup = item.base_setup_cost + item.upgrades_cost;
-                  const paybackHours =
-                    item.hourly_income > 0 ? (totalSetup / item.hourly_income).toFixed(1) : t.common.none;
-                  return (
-                    <tr class="border-b border-[#18181B]/20 last:border-b-0 hover:bg-[#F5F3EE]">
-                      <td class="px-4 py-2.5 font-semibold">{pickLocalized(locale, item.name_en, item.name_pl)}</td>
-                      <td class="px-4 py-2.5 font-mono-num text-xs uppercase">{item.category}</td>
-                      <td class="px-4 py-2.5 text-right font-mono-num">{formatCurrency(totalSetup)}</td>
-                      <td class="px-4 py-2.5 text-right font-mono-num font-bold text-[#14B8A6]">{formatCurrency(item.hourly_income)}</td>
-                      <td class="px-4 py-2.5 text-right font-mono-num">{paybackHours} {t.common.hoursShort}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-      </section>
+    moduleKey === "roi" && (
+      <div class="mt-6">
+        <RoiCalculator client:load businesses={businesses} locale={locale} />
+      </div>
     )
   }
 </BaseLayout>

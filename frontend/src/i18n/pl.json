@@ -161,13 +161,62 @@
       "metaDescription": "Śledź misje fabularne, znajdźki, skoki kaskaderskie i trofea z zapisem w localStorage i kodem Base64.",
       "description": "Kategoryzowana lista zadań do 100% z zapisem localStorage i kodami synchronizacji Base64.",
       "previewHeading": "PRZYKŁADOWE ZADANIA",
-      "phase4Note": "Interaktywne pola wyboru, pasek postępu oraz eksport/import kodu Base64 pojawią się w Fazie 4.",
+      "phase4Note": "Odznaczaj ukończone zadania poniżej. Postęp zapisuje się automatycznie w przeglądarce i można go przenieść kodem Base64.",
       "columns": {
         "id": "ID",
         "title": "Zadanie",
         "category": "Kategoria",
         "region": "Region",
         "required": "Wym. 100%"
+      },
+      "ui": {
+        "requiredProgressTitle": "Wymagane do 100%",
+        "allProgressTitle": "Wszystkie zadania z listy",
+        "progressCount": "Ukończono {done} / {total} ({pct}%)",
+        "searchPlaceholder": "Szukaj nazwy zadania, regionu lub opisu...",
+        "statusLabel": "Status",
+        "statuses": {
+          "all": "Wszystkie",
+          "completed": "Ukończone",
+          "remaining": "Pozostałe"
+        },
+        "missableOnly": "Tylko pomijalne",
+        "missableBadge": "Pomijalne",
+        "requiredBadge": "Wym. 100%",
+        "optionalBadge": "Bonus",
+        "showingCount": "Wyświetlono {shown} z {total} zadań",
+        "emptyState": "Brak zadań pasujących do wybranych filtrów.",
+        "clearFilters": "Wyczyść filtry",
+        "syncTitle": "Synchronizacja Base64 między urządzeniami",
+        "syncSubtitle": "Skopiuj krótki kod Base64, aby zapisać kopię zapasową lub przenieść postęp na inne urządzenie.",
+        "exportLabel": "Twój aktualny kod synchronizacji",
+        "copyCode": "Kopiuj kod",
+        "copiedCode": "Skopiowano!",
+        "importLabel": "Przywróć z kodu synchronizacji",
+        "importPlaceholder": "Wklej kod Base64 (np. eyJ2IjoxLCJkb25lIjpbMV19)...",
+        "importButton": "Importuj kod",
+        "resetButton": "Resetuj postęp",
+        "resetConfirmPrompt": "Wyczyścić cały zapisany postęp?",
+        "resetConfirmYes": "Potwierdź reset",
+        "resetConfirmCancel": "Anuluj",
+        "resetSuccess": "Wyczyszczono cały postęp trackera.",
+        "importSuccess": "Przywrócono ukończone zadania ({count}).",
+        "importSuccessIgnored": "Przywrócono {count} zadań (pominięto {ignored} nieznanych ID).",
+        "importErrors": {
+          "empty": "Wklej kod Base64 przed importem.",
+          "invalidBase64": "Nieprawidłowy format Base64. Sprawdź, czy skopiowano cały kod.",
+          "invalidSchema": "Niepoprawny format danych. Oczekiwano schematu v1 z listą liczbowych ID.",
+          "noValidIds": "Żadne ID z tego kodu nie pasuje do aktualnych zadań trackera."
+        },
+        "categories": {
+          "all": "Wszystkie",
+          "story_mission": "Misje fabularne",
+          "strangers_freaks": "Nieznajomi i dziwacy",
+          "collectible": "Znajdźki",
+          "stunt_jump": "Skoki kaskaderskie",
+          "random_event": "Zdarzenia losowe",
+          "trophy": "Trofea"
+        }
       }
     },
     "cheats": {
@@ -219,15 +268,58 @@
       "shortTitle": "ROI",
       "metaTitle": "Kalkulator ROI i Opłacalności Biznesów — GTAGRINDER.COM",
       "metaDescription": "Porównuj koszty zakupu, ulepszenia, godzinowy przychód i czas zwrotu inwestycji w biznesy.",
-      "description": "Porównanie kosztów startowych, ulepszeń, zarobku na godzinę i czasu zwrotu inwestycji.",
+      "description": "Porównanie kosztów startowych, ulepszeń, zysku na godzinę, czasu zwrotu i godzin do celu finansowego.",
       "previewHeading": "PRZYKŁADOWE BIZNESY",
-      "phase4Note": "Interaktywne przełączniki ulepszeń, symulacja przychodu i ranking zwrotu pojawią się w Fazie 4.",
+      "phase4Note": "Przełączaj ulepszenia biznesów, wpisz cel gotówkowy i porównuj aktywności według czasu zwrotu lub zysku na godzinę.",
       "columns": {
         "name": "Biznes / Aktywność",
         "category": "Typ",
-        "setup": "Zakup + Ulepszenia",
+        "setup": "Koszt całkowity",
         "hourly": "Zysk / godz.",
-        "payback": "Szac. zwrot"
+        "payback": "Czas zwrotu",
+        "goalHours": "Czas do celu"
+      },
+      "ui": {
+        "goalLabel": "Cel gotówkowy",
+        "goalPlaceholder": "Wpisz własny cel ($)...",
+        "allUpgradesOn": "Wszystkie ulepszenia WŁ.",
+        "allUpgradesOff": "Wszystkie ulepszenia WYŁ.",
+        "upgradesLabel": "Ulepszenia",
+        "upgradesOn": "Z ulepszeniami (100% wydajności)",
+        "upgradesOff": "Wersja bazowa (70% wydajności, bez kosztu ulepszeń)",
+        "upgradeEfficiencyNote": "Wyłączenie ulepszeń odejmuje upgrades_cost od inwestycji i skaluje zysk godzinowy do 70% bazy.",
+        "passiveOnly": "Tylko pasywne",
+        "soloOnly": "Przyjazne solo",
+        "sortBy": "Sortuj wg",
+        "sortAsc": "Rosnąco",
+        "sortDesc": "Malejąco",
+        "sortOptions": {
+          "payback": "Czas zwrotu",
+          "hourly_income": "Zysk na godzinę",
+          "total_cost": "Koszt inwestycji"
+        },
+        "showingCount": "Wyświetlono {shown} z {total} biznesów",
+        "emptyState": "Brak biznesów spełniających wybrane filtry.",
+        "clearFilters": "Wyczyść filtry",
+        "inspectorTitle": "Szczegóły Biznesu",
+        "baseSetupLabel": "Koszt zakupu",
+        "upgradesCostLabel": "Koszt ulepszeń",
+        "totalSetupLabel": "Łączny koszt startowy",
+        "netHourlyLabel": "Zysk netto / godz.",
+        "paybackLabel": "Czas zwrotu (Break-even)",
+        "goalPureLabel": "Godziny do celu (sam zysk)",
+        "goalWithSetupLabel": "Godziny do celu + zwrot inwestycji",
+        "passiveBadge": "Pasywny",
+        "activeBadge": "Aktywny",
+        "soloBadge": "Solo OK",
+        "coopBadge": "Co-op",
+        "categories": {
+          "all": "Wszystkie",
+          "passive": "Pasywne",
+          "active": "Aktywne",
+          "heist": "Napady",
+          "side_activity": "Aktywności poboczne"
+        }
       }
     }
   },

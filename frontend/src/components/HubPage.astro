@@ -48,7 +48,10 @@ const totalRecords =
   cheats.length +
   businesses.length;
 
-const required100Count = trackerItems.filter((item) => item.required_for_100).length;
+const requiredIds = trackerItems
+  .filter((item) => item.required_for_100)
+  .map((item) => item.id);
+const required100Count = requiredIds.length;
 
 const modules: Array<{
   key: ModuleKey;
@@ -144,8 +147,12 @@ const modules: Array<{
     </div>
 
     <div class="flex flex-wrap items-center gap-3">
-      <div class="border border-[#18181B] bg-[#FFFFFF] px-3 py-1.5 font-mono-num text-xs font-bold">
-        0 / {required100Count} {t.hub.trackerItemsLabel}
+      <div
+        id="hub-tracker-summary"
+        data-required-ids={JSON.stringify(requiredIds)}
+        class="border border-[#18181B] bg-[#FFFFFF] px-3 py-1.5 font-mono-num text-xs font-bold"
+      >
+        <span id="hub-tracker-done">0</span> / {required100Count} {t.hub.trackerItemsLabel}
       </div>
       <a
         href={localizePath("/tracker", locale)}
@@ -156,6 +163,23 @@ const modules: Array<{
       </a>
     </div>
   </section>
+
+  <script>
+    import { loadCompletedIds } from "@/lib/trackerSync";
+
+    const summaryEl = document.getElementById("hub-tracker-summary");
+    const doneEl = document.getElementById("hub-tracker-done");
+    if (summaryEl && doneEl) {
+      try {
+        const requiredIds = JSON.parse(summaryEl.dataset.requiredIds ?? "[]") as number[];
+        const validSet = new Set(requiredIds);
+        const completed = loadCompletedIds(validSet);
+        doneEl.textContent = String(completed.length);
+      } catch {
+        // Keep initial 0 fallback.
+      }
+    }
+  </script>
 
   <section aria-label="Core Modules" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
     {
