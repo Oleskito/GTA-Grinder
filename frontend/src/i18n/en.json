@@ -1,0 +1,131 @@
+{
+  "site": {
+    "brand": "GTAGRINDER.COM",
+    "tagline": "LEONIDA & VICE CITY FIELD MANUAL",
+    "disclaimer": "GTAGRINDER.COM is an unofficial, independent fan-made companion project and is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive.",
+    "staticNote": "Static edge-ready build powered by PostgreSQL + Pydantic JSON exports.",
+    "languageLabel": "Language"
+  },
+  "nav": {
+    "hub": "Hub",
+    "weapons": "Weapons",
+    "vehicles": "Vehicles",
+    "tracker": "100% Tracker",
+    "cheats": "Cheats",
+    "roi": "ROI Calc",
+    "menuToggle": "Modules"
+  },
+  "ads": {
+    "railLabel": "AD SLOT // 160x600",
+    "bannerLabel": "AD SLOT // SPONSOR BANNER",
+    "reserved": "Reserved static placement (0 CLS)"
+  },
+  "hub": {
+    "metaTitle": "GTAGRINDER.COM — GTA VI Companion Database & Tools",
+    "metaDescription": "Fast, bilingual companion database for Grand Theft Auto VI: weapons loadout builder, vehicle directory, 100% completion tracker, cheat codes, and business ROI calculator.",
+    "badge": "EDITION 01 // STATIC DATA PIPELINE LIVE",
+    "heroTitle": "THE NO-NONSENSE COMPANION DATABASE FOR LEONIDA",
+    "heroSubtitle": "Verified stats, loadout costs, vehicle speeds, 100% completion checklists, cheat inputs, and business payback math — exported straight from PostgreSQL to static HTML.",
+    "totalsLabel": "INDEXED RECORDS",
+    "trackerBannerTitle": "100% COMPLETION SNAPSHOT",
+    "trackerBannerSubtitle": "Progress persists locally in your browser with Base64 cross-device sync codes.",
+    "trackerItemsLabel": "CHECKLIST ITEMS",
+    "openTracker": "Open 100% Tracker",
+    "openModule": "Open Module",
+    "recordsUnit": "RECORDS",
+    "phaseBadge": "PHASE 3 PREVIEW"
+  },
+  "modules": {
+    "weapons": {
+      "title": "Weapons & Loadout Builder",
+      "shortTitle": "Weapons",
+      "metaTitle": "Weapons & Loadout Builder — GTAGRINDER.COM",
+      "metaDescription": "Browse GTA VI weapon stats, DPS, reload times, base prices, and compatible attachment cost overrides.",
+      "description": "Filterable arsenal table with DPS, reload time, and compatible attachment pricing.",
+      "previewHeading": "SAMPLE ARSENAL RECORDS",
+      "phase4Note": "Interactive category filters and live attachment loadout builder arrive in Phase 4.",
+      "columns": {
+        "name": "Weapon",
+        "category": "Class",
+        "dps": "DPS",
+        "price": "Base Price",
+        "attachments": "Attachments"
+      }
+    },
+    "vehicles": {
+      "title": "Vehicle Directory",
+      "shortTitle": "Vehicles",
+      "metaTitle": "Vehicle Directory — GTAGRINDER.COM",
+      "metaDescription": "Compare GTA VI vehicle classes, top speeds, lap times, dealerships, and stealability.",
+      "description": "Sortable price list comparing top speed, lap time, drivetrain, and dealership.",
+      "previewHeading": "SAMPLE VEHICLE RECORDS",
+      "phase4Note": "Interactive class filters, drivetrain toggles, and speed sorting arrive in Phase 4.",
+      "columns": {
+        "name": "Model",
+        "class": "Class",
+        "dealership": "Dealership",
+        "speed": "Top Speed",
+        "price": "Base Price"
+      }
+    },
+    "tracker": {
+      "title": "100% Progress Tracker",
+      "shortTitle": "Tracker",
+      "metaTitle": "100% Completion Tracker — GTAGRINDER.COM",
+      "metaDescription": "Track story missions, collectibles, stunt jumps, and trophies with localStorage persistence and Base64 sync codes.",
+      "description": "Categorized completion checklist with localStorage persistence and Base64 sync codes.",
+      "previewHeading": "SAMPLE CHECKLIST ITEMS",
+      "phase4Note": "Interactive checkboxes, segmented progress bar, and Base64 sync code export/import arrive in Phase 4.",
+      "columns": {
+        "id": "ID",
+        "title": "Objective",
+        "category": "Category",
+        "region": "Region",
+        "required": "100% Req"
+      }
+    },
+    "cheats": {
+      "title": "Cheats Directory",
+      "shortTitle": "Cheats",
+      "metaTitle": "Cheat Codes Directory — GTAGRINDER.COM",
+      "metaDescription": "Searchable GTA VI cheat codes for PS5, Xbox, and PC with phone dial numbers and trophy warnings.",
+      "description": "Platform-specific button inputs (PS5 / Xbox / PC) and dial numbers with one-click copy.",
+      "previewHeading": "SAMPLE CHEAT CODES",
+      "phase4Note": "Platform switcher (PS5 / Xbox / PC), live search, and one-click copy arrive in Phase 4.",
+      "columns": {
+        "effect": "Effect",
+        "category": "Category",
+        "pc": "PC Code",
+        "phone": "Phone",
+        "trophies": "Trophies"
+      }
+    },
+    "roi": {
+      "title": "ROI / Business Calculator",
+      "shortTitle": "ROI",
+      "metaTitle": "Business ROI & Payback Calculator — GTAGRINDER.COM",
+      "metaDescription": "Calculate setup costs, upgrade expenses, hourly income, and payback hours for in-game businesses.",
+      "description": "Compare setup costs, upgrade expenses, hourly income, and payback hours.",
+      "previewHeading": "SAMPLE BUSINESS RECORDS",
+      "phase4Note": "Interactive upgrade toggles, hourly income simulation, and payback ranking arrive in Phase 4.",
+      "columns": {
+        "name": "Business / Activity",
+        "category": "Type",
+        "setup": "Setup + Upgrades",
+        "hourly": "Hourly Income",
+        "payback": "Est. Payback"
+      }
+    }
+  },
+  "common": {
+    "backToHub": "Back to Hub",
+    "yes": "Yes",
+    "no": "No",
+    "streetOnly": "Street Only",
+    "disablesTrophies": "Disabled",
+    "safeTrophies": "Safe",
+    "hoursShort": "hrs",
+    "mphUnit": "mph",
+    "none": "—"
+  }
+}

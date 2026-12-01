@@ -1,0 +1,39 @@
+---
+import { getTranslations, type Locale } from "@/i18n/utils";
+
+interface Props {
+  variant: "rail" | "banner";
+  position?: "left" | "right" | "top" | "bottom";
+  locale: Locale;
+}
+
+const { variant, position = "top", locale } = Astro.props;
+const t = getTranslations(locale);
+const isRail = variant === "rail";
+---
+
+{
+  isRail ? (
+    <aside
+      aria-label={`${t.ads.railLabel} (${position})`}
+      class="hidden xl:flex w-[160px] shrink-0 flex-col items-center justify-center min-h-[600px] border-[1.5px] border-[#18181B] bg-[#EBE8E0] p-3 text-center self-start sticky top-6"
+    >
+      <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#18181B]">
+        {t.ads.railLabel}
+      </span>
+      <span class="mt-2 text-[11px] leading-snug text-[#52525B]">
+        {t.ads.reserved}
+      </span>
+    </aside>
+  ) : (
+    <div
+      aria-label={`${t.ads.bannerLabel} (${position})`}
+      class="xl:hidden flex w-full min-h-[90px] flex-col items-center justify-center border-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-3 text-center"
+    >
+      <span class="font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#18181B]">
+        {t.ads.bannerLabel}
+      </span>
+      <span class="mt-1 text-[11px] text-[#52525B]">{t.ads.reserved}</span>
+    </div>
+  )
+}

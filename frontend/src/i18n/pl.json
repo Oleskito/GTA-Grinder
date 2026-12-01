@@ -1,0 +1,131 @@
+{
+  "site": {
+    "brand": "GTAGRINDER.COM",
+    "tagline": "PRZEWODNIK TAKTYCZNY LEONIDA & VICE CITY",
+    "disclaimer": "GTAGRINDER.COM jest nieoficjalnym, niezależnym projektem fanowskim i nie jest powiązany ani wspierany przez Rockstar Games lub Take-Two Interactive.",
+    "staticNote": "Statyczna kompilacja zasilana eksportem JSON z bazy PostgreSQL + Pydantic.",
+    "languageLabel": "Język"
+  },
+  "nav": {
+    "hub": "Start",
+    "weapons": "Bronie",
+    "vehicles": "Pojazdy",
+    "tracker": "Tracker 100%",
+    "cheats": "Kody",
+    "roi": "Kalkulator ROI",
+    "menuToggle": "Moduły"
+  },
+  "ads": {
+    "railLabel": "MIEJSCE REKLAMOWE // 160x600",
+    "bannerLabel": "MIEJSCE REKLAMOWE // BANER",
+    "reserved": "Zarezerwowany kontener (0 CLS)"
+  },
+  "hub": {
+    "metaTitle": "GTAGRINDER.COM — Baza Wiedzy i Narzędzia do GTA VI",
+    "metaDescription": "Szybka, dwujęzyczna baza wiedzy do Grand Theft Auto VI: konfigurator broni, katalog pojazdów, tracker 100%, kody i kalkulator opłacalności biznesów.",
+    "badge": "EDYCJA 01 // STATYCZNY PIPELINE DANYCH AKTYWNY",
+    "heroTitle": "KONKRETNA BAZA DANYCH I KALKULATOR DLA LEONIDY",
+    "heroSubtitle": "Zweryfikowane statystyki, koszty dodatków, prędkości pojazdów, listy zadań do 100%, kody na konsole/PC oraz wyliczenia zwrotu z biznesów — eksportowane prosto z PostgreSQL.",
+    "totalsLabel": "ZAINDEKSOWANE REKORDY",
+    "trackerBannerTitle": "PODGLĄD POSTĘPU 100%",
+    "trackerBannerSubtitle": "Postęp zapisuje się lokalnie w przeglądarce wraz z kodami synchronizacji Base64.",
+    "trackerItemsLabel": "ZADANIA NA LIŚCIE",
+    "openTracker": "Otwórz Tracker 100%",
+    "openModule": "Otwórz moduł",
+    "recordsUnit": "REKORDÓW",
+    "phaseBadge": "PODGLĄD FAZY 3"
+  },
+  "modules": {
+    "weapons": {
+      "title": "Bronie i Konfigurator Wyposażenia",
+      "shortTitle": "Bronie",
+      "metaTitle": "Bronie i Konfigurator Wyposażenia — GTAGRINDER.COM",
+      "metaDescription": "Przeglądaj statystyki broni w GTA VI, DPS, czas przeładowania, ceny bazowe oraz kompatybilne dodatki.",
+      "description": "Filtrowana tabela arsenału z DPS, czasem przeładowania i cenami kompatybilnych dodatków.",
+      "previewHeading": "PRZYKŁADOWE REKORDY BRONI",
+      "phase4Note": "Interaktywne filtry klas oraz konfigurator kosztów dodatków pojawią się w Fazie 4.",
+      "columns": {
+        "name": "Broń",
+        "category": "Klasa",
+        "dps": "DPS",
+        "price": "Cena bazowa",
+        "attachments": "Dodatki"
+      }
+    },
+    "vehicles": {
+      "title": "Katalog Pojazdów",
+      "shortTitle": "Pojazdy",
+      "metaTitle": "Katalog Pojazdów — GTAGRINDER.COM",
+      "metaDescription": "Porównuj klasy pojazdów w GTA VI, prędkość maksymalną, czasy okrążeń, salony i ceny.",
+      "description": "Sortowalny cennik porównujący prędkość maksymalną, czas okrążenia, napęd i salon.",
+      "previewHeading": "PRZYKŁADOWE REKORDY POJAZDÓW",
+      "phase4Note": "Interaktywne filtry klas, napędu i sortowanie po prędkości pojawią się w Fazie 4.",
+      "columns": {
+        "name": "Model",
+        "class": "Klasa",
+        "dealership": "Salon",
+        "speed": "Prędkość maks.",
+        "price": "Cena bazowa"
+      }
+    },
+    "tracker": {
+      "title": "Tracker Ukończenia 100%",
+      "shortTitle": "Tracker",
+      "metaTitle": "Tracker Ukończenia 100% — GTAGRINDER.COM",
+      "metaDescription": "Śledź misje fabularne, znajdźki, skoki kaskaderskie i trofea z zapisem w localStorage i kodem Base64.",
+      "description": "Kategoryzowana lista zadań do 100% z zapisem localStorage i kodami synchronizacji Base64.",
+      "previewHeading": "PRZYKŁADOWE ZADANIA",
+      "phase4Note": "Interaktywne pola wyboru, pasek postępu oraz eksport/import kodu Base64 pojawią się w Fazie 4.",
+      "columns": {
+        "id": "ID",
+        "title": "Zadanie",
+        "category": "Kategoria",
+        "region": "Region",
+        "required": "Wym. 100%"
+      }
+    },
+    "cheats": {
+      "title": "Katalog Kodów",
+      "shortTitle": "Kody",
+      "metaTitle": "Katalog Kodów (Cheats) — GTAGRINDER.COM",
+      "metaDescription": "Wyszukiwarka kodów do GTA VI na PS5, Xbox i PC wraz z numerami telefonów i ostrzeżeniem o trofeach.",
+      "description": "Kombinacje na PS5 / Xbox / PC oraz numery telefonów z kopiowaniem jednym kliknięciem.",
+      "previewHeading": "PRZYKŁADOWE KODY",
+      "phase4Note": "Przełącznik platformy (PS5 / Xbox / PC), wyszukiwarka i szybkie kopiowanie pojawią się w Fazie 4.",
+      "columns": {
+        "effect": "Efekt",
+        "category": "Kategoria",
+        "pc": "Kod PC",
+        "phone": "Telefon",
+        "trophies": "Trofea"
+      }
+    },
+    "roi": {
+      "title": "Kalkulator ROI / Biznesów",
+      "shortTitle": "ROI",
+      "metaTitle": "Kalkulator ROI i Opłacalności Biznesów — GTAGRINDER.COM",
+      "metaDescription": "Porównuj koszty zakupu, ulepszenia, godzinowy przychód i czas zwrotu inwestycji w biznesy.",
+      "description": "Porównanie kosztów startowych, ulepszeń, zarobku na godzinę i czasu zwrotu inwestycji.",
+      "previewHeading": "PRZYKŁADOWE BIZNESY",
+      "phase4Note": "Interaktywne przełączniki ulepszeń, symulacja przychodu i ranking zwrotu pojawią się w Fazie 4.",
+      "columns": {
+        "name": "Biznes / Aktywność",
+        "category": "Typ",
+        "setup": "Zakup + Ulepszenia",
+        "hourly": "Zysk / godz.",
+        "payback": "Szac. zwrot"
+      }
+    }
+  },
+  "common": {
+    "backToHub": "Wróć do Startu",
+    "yes": "Tak",
+    "no": "Nie",
+    "streetOnly": "Tylko ulica",
+    "disablesTrophies": "Blokuje",
+    "safeTrophies": "Bezpieczne",
+    "hoursShort": "godz.",
+    "mphUnit": "mph",
+    "none": "—"
+  }
+}

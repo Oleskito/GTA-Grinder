@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  /* Vice Editorial palette */
+  --bg-primary: #F5F3EE;
+  --surface-primary: #FFFFFF;
+  --surface-muted: #EBE8E0;
+  --ink-primary: #18181B;
+  --ink-muted: #52525B;
+  --accent-coral: #FF3B7F;
+  --accent-teal: #14B8A6;
+  --accent-amber: #F59E0B;
+
+  /* shadcn/ui compatible semantic tokens */
+  --background: #F5F3EE;
+  --foreground: #18181B;
+  --card: #FFFFFF;
+  --card-foreground: #18181B;
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
+  --primary: #18181B;
+  --primary-foreground: #F5F3EE;
+  --secondary: #EBE8E0;
+  --secondary-foreground: #18181B;
+  --muted: #EBE8E0;
+  --muted-foreground: #52525B;
+  --accent: #FF3B7F;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #18181B;
+  --input: #18181B;
+  --ring: #FF3B7F;
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-vice-sand: var(--bg-primary);
+  --color-vice-surface: var(--surface-muted);
+  --color-vice-ink: var(--ink-primary);
+  --color-vice-coral: var(--accent-coral);
+  --color-vice-teal: var(--accent-teal);
+  --color-vice-amber: var(--accent-amber);
+
+  --radius-sm: 2px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono-num {
+    font-family: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.editorial-panel {
+  background-color: var(--surface-primary);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 0;
+}
+
+.editorial-surface {
+  background-color: var(--surface-muted);
+  border: 1.5px solid var(--ink-primary);
+  border-radius: 0;
+}

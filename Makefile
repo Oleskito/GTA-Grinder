@@ -1,6 +1,6 @@
 COMPOSE := docker compose -f backend/docker-compose.yml $(if $(wildcard .env),--env-file .env,)
 
-.PHONY: up down logs migrate seed export lint test
+.PHONY: up down logs migrate seed export lint test fe-install fe-dev fe-build
 
 up:
 	$(COMPOSE) up -d --build
@@ -26,3 +26,12 @@ lint:
 
 test:
 	$(COMPOSE) run --rm --no-deps backend pytest
+
+fe-install:
+	npm --prefix frontend install
+
+fe-dev:
+	npm --prefix frontend run dev
+
+fe-build:
+	npm --prefix frontend run build

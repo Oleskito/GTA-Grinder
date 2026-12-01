@@ -1,0 +1,210 @@
+---
+import "@/styles/global.css";
+import AdSlot from "@/components/AdSlot.astro";
+import {
+  getTranslations,
+  localizePath,
+  stripLocalePrefix,
+  type Locale,
+} from "@/i18n/utils";
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  currentPath: string;
+}
+
+const { title, description, locale, currentPath } = Astro.props;
+const t = getTranslations(locale);
+const normalizedPath = stripLocalePrefix(currentPath);
+
+const enPath = localizePath(normalizedPath, "en");
+const plPath = localizePath(normalizedPath, "pl");
+const canonicalPath = locale === "pl" ? plPath : enPath;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://gtagrinder.com";
+const canonicalUrl = `${siteBase}${canonicalPath}`;
+const enUrl = `${siteBase}${enPath}`;
+const plUrl = `${siteBase}${plPath}`;
+
+const navItems = [
+  { key: "hub", label: t.nav.hub, basePath: "/" },
+  { key: "weapons", label: t.nav.weapons, basePath: "/weapons" },
+  { key: "vehicles", label: t.nav.vehicles, basePath: "/vehicles" },
+  { key: "tracker", label: t.nav.tracker, basePath: "/tracker" },
+  { key: "cheats", label: t.nav.cheats, basePath: "/cheats" },
+  { key: "roi", label: t.nav.roi, basePath: "/roi" },
+] as const;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="pl" href={plUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={locale === "pl" ? "pl_PL" : "en_US"} />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F5F3EE] text-[#18181B]">
+    <header class="border-b-[1.5px] border-[#18181B] bg-[#FFFFFF]">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <a
+          href={localizePath("/", locale)}
+          class="flex items-center gap-3 group shrink-0"
+        >
+          <img
+            src="/favicon.svg"
+            alt={t.site.brand}
+            width="32"
+            height="32"
+            class="h-8 w-8 shrink-0"
+          />
+          <div class="flex flex-col leading-none">
+            <span class="text-base font-black uppercase tracking-tight text-[#18181B] group-hover:text-[#FF3B7F] transition-colors">
+              {t.site.brand}
+            </span>
+            <span class="hidden sm:block font-mono-num text-[10px] font-semibold uppercase tracking-widest text-[#52525B] mt-0.5">
+              {t.site.tagline}
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+          {
+            navItems.map((item) => {
+              const href = localizePath(item.basePath, locale);
+              const isActive = normalizedPath === item.basePath;
+              return (
+                <a
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  class:list={[
+                    "px-3 py-1.5 text-xs font-bold uppercase tracking-wider border-[1.5px] transition-colors",
+                    isActive
+                      ? "bg-[#18181B] text-[#F5F3EE] border-[#18181B]"
+                      : "bg-transparent text-[#18181B] border-transparent hover:border-[#18181B] hover:bg-[#EBE8E0]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <div
+          role="group"
+          aria-label={t.site.languageLabel}
+          class="flex items-center border-[1.5px] border-[#18181B] bg-[#F5F3EE] shrink-0"
+        >
+          <a
+            href={enPath}
+            hreflang="en"
+            aria-current={locale === "en" ? "true" : undefined}
+            class:list={[
+              "font-mono-num px-2.5 py-1 text-xs font-bold uppercase transition-colors",
+              locale === "en"
+                ? "bg-[#FF3B7F] text-[#FFFFFF]"
+                : "text-[#18181B] hover:bg-[#EBE8E0]",
+            ]}
+          >
+            EN
+          </a>
+          <span class="w-[1.5px] self-stretch bg-[#18181B]" aria-hidden="true"></span>
+          <a
+            href={plPath}
+            hreflang="pl"
+            aria-current={locale === "pl" ? "true" : undefined}
+            class:list={[
+              "font-mono-num px-2.5 py-1 text-xs font-bold uppercase transition-colors",
+              locale === "pl"
+                ? "bg-[#FF3B7F] text-[#FFFFFF]"
+                : "text-[#18181B] hover:bg-[#EBE8E0]",
+            ]}
+          >
+            PL
+          </a>
+        </div>
+      </div>
+
+      <nav
+        aria-label="Mobile"
+        class="md:hidden border-t border-[#18181B] bg-[#EBE8E0] px-4 py-2 overflow-x-auto"
+      >
+        <div class="flex items-center gap-1.5 min-w-max">
+          {
+            navItems.map((item) => {
+              const href = localizePath(item.basePath, locale);
+              const isActive = normalizedPath === item.basePath;
+              return (
+                <a
+                  href={href}
+                  aria-current={isActive ? "page" : undefined}
+                  class:list={[
+                    "px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider border border-[#18181B] whitespace-nowrap",
+                    isActive
+                      ? "bg-[#18181B] text-[#F5F3EE]"
+                      : "bg-[#FFFFFF] text-[#18181B]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </div>
+      </nav>
+    </header>
+
+    <div class="flex-1 w-full px-4 py-6">
+      <div class="mx-auto flex w-full max-w-[1520px] items-start justify-center gap-6">
+        <AdSlot variant="rail" position="left" locale={locale} />
+
+        <div class="w-full max-w-6xl min-w-0 space-y-6">
+          <AdSlot variant="banner" position="top" locale={locale} />
+
+          <main class="min-w-0">
+            <slot />
+          </main>
+
+          <AdSlot variant="banner" position="bottom" locale={locale} />
+        </div>
+
+        <AdSlot variant="rail" position="right" locale={locale} />
+      </div>
+    </div>
+
+    <footer class="border-t-[1.5px] border-[#18181B] bg-[#EBE8E0]">
+      <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-1 max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#18181B]">
+            {t.site.brand} — {t.site.staticNote}
+          </p>
+          <p class="text-xs text-[#52525B] leading-relaxed">
+            {t.site.disclaimer}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 font-mono-num text-xs uppercase">
+          <a href={enPath} class="underline decoration-[1.5px] hover:text-[#FF3B7F]">
+            EN
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href={plPath} class="underline decoration-[1.5px] hover:text-[#FF3B7F]">
+            PL
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
