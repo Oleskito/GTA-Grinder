@@ -44,3 +44,10 @@ Avoid generic "AI-generated" aesthetics at all costs.
 - **Small, Focused Steps:** Implement only the requested phase or module. Do not refactor unrelated working files.
 - **Dependency Control:** Do NOT add new Python (`pyproject.toml`) or Node (`package.json`) packages without asking the user first.
 - **Verification:** After every change, state the exact verification command (`make test`, `make lint`, `npm run build`) and ensure it passes before finishing.
+
+## 5. Git & GitHub Workflow
+- **Default Branch:** The primary branch is `main`.
+- **Commit Style:** Follow Conventional Commits (`feat(backend): ...`, `feat(frontend): ...`, `fix(...): ...`, `chore: ...`, `docs: ...`). All commit messages must be in English.
+- **No Unattended Pushes:** NEVER run `git push`, `git push --force`, `git reset --hard`, or rewrite commit history automatically.
+- **Human-in-the-Loop Commits:** Do NOT commit changes automatically unless explicitly asked. At the end of a task, run `git status` to verify no secrets (`.env`) or build artifacts are untracked/staged, summarize changed files, and suggest an exact `git commit -m "..."` message for the user.
+- **Atomic Scope:** Keep changes strictly scoped to the current phase or module so `git diff` stays small and easy to review.

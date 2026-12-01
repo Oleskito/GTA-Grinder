@@ -1,13 +1,12 @@
-import os
-from collections.abc import Generator
-from functools import lru_cache
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, status
 from pydantic import BaseModel
-from sqlalchemy import Engine, create_engine, text
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import Session
+
+from app.db import get_db
 
 
 class HealthResponse(BaseModel):
@@ -15,30 +14,6 @@ class HealthResponse(BaseModel):
 
     status: str
     database: str
-
-
-def get_database_url() -> str:
-    """Return the database URL from environment variables."""
-    database_url = os.getenv("DATABASE_URL")
-    if not database_url:
-        raise RuntimeError("DATABASE_URL environment variable is not set.")
-    return database_url
-
-
-@lru_cache(maxsize=1)
-def get_engine() -> Engine:
-    """Create and cache the SQLAlchemy database engine."""
-    return create_engine(get_database_url(), pool_pre_ping=True)
-
-
-def get_db() -> Generator[Session, None, None]:
-    """Provide a transactional database session per request."""
-    session_factory = sessionmaker(bind=get_engine(), autoflush=False, autocommit=False)
-    db = session_factory()
-    try:
-        yield db
-    finally:
-        db.close()
 
 
 app = FastAPI(

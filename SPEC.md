@@ -86,12 +86,80 @@ The layout must reserve non-intrusive ad slots via a reusable `AdSlot` component
 
 ---
 
-## 5. Seed Data Policy (MVP)
+## 5. Database Schema (PostgreSQL / SQLAlchemy 2.0)
+All tables must use explicit types, primary keys, and unique `slug` identifiers for clean URLs and stable references. Localized text uses `_en` and `_pl` suffixes.
+
+### `weapons`
+- `id` (Integer, PK)
+- `slug` (String, unique, indexed)
+- `name_en`, `name_pl` (String)
+- `category` (String: `pistol`, `smg`, `rifle`, `shotgun`, `sniper`, `heavy`, `melee`, `throwable`)
+- `ammo_type` (String, nullable for melee)
+- `mag_size` (Integer, nullable for melee)
+- `base_price` (Integer)
+- `dps` (Float, nullable)
+- `damage`, `fire_rate`, `accuracy`, `range_stat` (Integer, 0–100 scale)
+- `reload_time_sec` (Float, nullable)
+- `unlock_requirement_en`, `unlock_requirement_pl` (String, nullable)
+
+### `attachments` & `weapon_attachments` (Many-to-Many)
+- **`attachments`**: `id` (PK), `slug` (unique), `name_en`, `name_pl`, `slot` (`muzzle`, `optic`, `magazine`, `grip`, `flashlight`, `finish`), `default_price` (Integer), `damage_delta` (Integer, default 0), `accuracy_delta` (Integer, default 0), `range_delta` (Integer, default 0), `mag_size_delta` (Integer, default 0)
+- **`weapon_attachments`**: `weapon_id` (FK -> `weapons.id`, PK), `attachment_id` (FK -> `attachments.id`, PK), `price_override` (Integer, nullable — overrides `default_price` when set)
+
+### `vehicles`
+- `id` (Integer, PK)
+- `slug` (String, unique, indexed)
+- `manufacturer` (String)
+- `model_name` (String)
+- `vehicle_class` (String: `super`, `sports`, `muscle`, `suv`, `sedan`, `motorcycle`, `offroad`, `boat`, `aircraft`, `utility`)
+- `dealership` (String, e.g. in-game website or `street_only`)
+- `base_price` (Integer, nullable for non-purchasable vehicles)
+- `top_speed_mph` (Float)
+- `lap_time_sec` (Float, nullable)
+- `drivetrain` (String: `RWD`, `AWD`, `FWD`, nullable for boats/aircraft)
+- `seats` (Integer)
+- `is_stealable` (Boolean, default false)
+
+### `progress_items`
+- `id` (Integer, PK — **must remain stable across re-seeds** for Base64 sync codes)
+- `slug` (String, unique, indexed)
+- `category` (String: `story_mission`, `strangers_freaks`, `collectible`, `stunt_jump`, `random_event`, `trophy`)
+- `title_en`, `title_pl` (String)
+- `description_en`, `description_pl` (Text, nullable)
+- `region` (String, nullable)
+- `required_for_100` (Boolean, default true)
+- `is_missable` (Boolean, default false)
+- `sort_order` (Integer)
+
+### `cheats`
+- `id` (Integer, PK)
+- `slug` (String, unique, indexed)
+- `category` (String: `player`, `weapons`, `vehicles`, `world`, `weather`)
+- `effect_en`, `effect_pl` (String)
+- `code_ps5`, `code_xbox`, `code_pc` (String, nullable)
+- `phone_number` (String, nullable)
+- `disables_trophies` (Boolean, default true)
+
+### `businesses`
+- `id` (Integer, PK)
+- `slug` (String, unique, indexed)
+- `name_en`, `name_pl` (String)
+- `category` (String: `passive`, `active`, `heist`, `side_activity`)
+- `base_setup_cost` (Integer)
+- `upgrades_cost` (Integer, default 0)
+- `hourly_income` (Integer)
+- `is_passive` (Boolean, default false)
+- `is_solo_friendly` (Boolean, default true)
+- `notes_en`, `notes_pl` (Text, nullable)
+
+---
+
+## 6. Seed Data Policy (MVP)
 For initial development, `backend/scripts/seed.py` must populate **10–15 realistic sample records per table** (with both `_en` and `_pl` fields) to verify the full `PostgreSQL -> Pydantic -> JSON -> Astro` pipeline. Real game values will be updated incrementally by the owner.
 
 ---
 
-## 6. Implementation Phases
+## 7. Implementation Phases
 Execute strictly one phase at a time:
 - **Phase 1:** Docker Compose (`postgres` + `backend`), FastAPI `/health` endpoint, `.env.example`, and `Makefile` (`up`, `down`, `test`, `lint`).
 - **Phase 2:** SQLAlchemy models, Alembic initial migration, `seed.py`, and `export_static.py` (Pydantic validation -> `frontend/src/data/*.json`).
