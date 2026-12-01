@@ -74,7 +74,7 @@ export function formatMessage(
   values: Record<string, string | number>,
 ): string {
   return Object.entries(values).reduce(
-    (acc, [key, value]) => acc.replaceAll(`{${key}}`, String(value)),
+    (acc, [key, value]) => acc.split(`{${key}}`).join(String(value)),
     template,
   );
 }

@@ -114,17 +114,12 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
     if (!value) {
       return;
     }
-    try {
-      await navigator.clipboard.writeText(value);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = value;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
+    if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        return;
+      }
     }
 
     if (copyTimerRef.current !== null) {
