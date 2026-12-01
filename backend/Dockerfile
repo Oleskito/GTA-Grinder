@@ -8,6 +8,7 @@ WORKDIR /app
 COPY pyproject.toml alembic.ini ./
 COPY alembic ./alembic
 COPY app ./app
+COPY data ./data
 COPY scripts ./scripts
 COPY tests ./tests
 

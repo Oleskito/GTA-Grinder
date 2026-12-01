@@ -10,10 +10,10 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "^4.2.1",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
     "@tailwindcss/vite": "^4.0.14",
-    "astro": "^5.5.2",
+    "astro": "^7.4.14",
     "clsx": "^2.1.1",
     "lucide-react": "^0.483.0",
     "react": "^19.0.0",
@@ -22,7 +22,7 @@
     "tailwindcss": "^4.0.14"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "typescript": "^5.8.2"

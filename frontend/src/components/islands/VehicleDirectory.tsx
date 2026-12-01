@@ -139,6 +139,22 @@ export default function VehicleDirectory({
 
   const speedUnitLabel = speedUnit === "kmh" ? t.common.kmhUnit : t.common.mphUnit;
 
+  if (vehicles.length === 0) {
+    return (
+      <div className="editorial-panel p-6 sm:p-8 space-y-2">
+        <div className="inline-block border border-[#18181B] bg-[#F59E0B] px-2.5 py-0.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
+          {t.hub.verifyingBadge}
+        </div>
+        <h2 className="text-lg font-black uppercase tracking-tight text-[#18181B]">
+          {t.modules.vehicles.emptyNoticeTitle}
+        </h2>
+        <p className="text-sm text-[#52525B] max-w-2xl">
+          {t.modules.vehicles.emptyNoticeBody}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <div className="editorial-panel p-4 space-y-3">

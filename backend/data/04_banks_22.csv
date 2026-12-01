@@ -1,0 +1,23 @@
+bank_id,bank_type,bank_name,district_or_town,county,unlock_chapter,unlock_mission,required_targets,estimated_payout_usd,data_status
+1,Small Bank,Fleeca,Key Lento,Mariana County,3,Credit Check,Cash Drawer + Safe,5000-20000,verified
+2,Small Bank,Shorefront,Watson Bay,Mariana County,3,Credit Check,Cash Drawer + Safe,5000-20000,verified
+3,Small Bank,Gibson Brothers Bank,To verify on map,To verify,3,Credit Check,Cash Drawer + Safe,10000-30000,partial_location
+4,Small Bank,Lombank,Peacock Bay,Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-20000,verified
+5,Small Bank,Fleeca,Peacock Bay,Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-20000,verified
+6,Small Bank,Shorefront,Downtown,Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-15000,verified
+7,Small Bank,Shorefront,Rockridge,Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-20000,verified
+8,Small Bank,Lombank,Bayside,Vice-Dale,3,Credit Check,Cash Drawer + Safe,15000-45000,verified
+9,Small Bank,Fleeca,Washington Beach,Vice-Dale,3,Credit Check,Cash Drawer + Safe,10000-30000,verified
+10,Small Bank,Lombank,Ocean Beach,Vice-Dale,3,Credit Check,Cash Drawer + Safe,15000-45000,verified
+11,Small Bank,Fleeca,Ocean Beach,Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-15000,verified
+12,Small Bank,Druthers State Bank,To verify on map,Leonard County,3,Credit Check,Cash Drawer + Safe,15000-45000,partial_location
+13,Small Bank,Ambrosia Bank (Shorefront/Fleeca),Ambrosia,Kelly County,3,Credit Check,Cash Drawer + Safe,5000-15000,partial_name
+14,Small Bank,9th Vice-Dale Small Bank,Vice-Dale (9th branch),Vice-Dale,3,Credit Check,Cash Drawer + Safe,5000-20000,partial_name
+15,Large Bank Vault,Lombank,Downtown,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,135000-205000,verified
+16,Large Bank Vault,Lombank (Branch 1),Ocean Beach,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,135000-205000,verified
+17,Large Bank Vault,Fleeca,VCIA (Airport),Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,100000-150000,verified
+18,Large Bank Vault,Fleeca,Downtown,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,100000-150000,verified
+19,Large Bank Vault,Shorefront,Ocean Beach,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,95000-140000,verified
+20,Large Bank Vault,Fleeca,Ocean Beach,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,75000-135000,verified
+21,Large Bank Vault,Lombank (Branch 2),Ocean Beach,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,75000-135000,verified
+22,Large Bank Vault,Fleeca,Tequesta,Vice-Dale,4,That's Where The Money Is...,Vault + Cash Drawer + Safe,65000-110000,verified

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Award,
   Check,
   Copy,
   Download,
@@ -29,15 +30,27 @@ type StatusFilter = "all" | "completed" | "remaining";
 
 const CATEGORY_ORDER: readonly ("all" | ProgressCategory)[] = [
   "all",
-  "story_mission",
-  "strangers_freaks",
-  "collectible",
-  "stunt_jump",
-  "random_event",
-  "trophy",
+  "trophies_checklist",
+  "story_missions",
+  "side_quests",
+  "banks",
+  "collectibles",
 ];
 
 const STATUS_OPTIONS: readonly StatusFilter[] = ["all", "completed", "remaining"];
+
+function getTrophyGradeStyle(grade: string): string {
+  switch (grade) {
+    case "Platinum":
+      return "bg-[#14B8A6] text-[#18181B]";
+    case "Gold":
+      return "bg-[#F59E0B] text-[#18181B]";
+    case "Silver":
+      return "bg-[#EBE8E0] text-[#18181B]";
+    default:
+      return "bg-[#FFFFFF] text-[#18181B]";
+  }
+}
 
 export default function ProgressTracker({ items, locale }: ProgressTrackerProps) {
   const t = getTranslations(locale);
@@ -73,21 +86,42 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   const completedSet = useMemo(() => new Set(completedIds), [completedIds]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<ProgressCategory, number> = {
+      trophies_checklist: 0,
+      story_missions: 0,
+      side_quests: 0,
+      banks: 0,
+      collectibles: 0,
+    };
+    for (const item of items) {
+      counts[item.category] += 1;
+    }
+    return counts;
+  }, [items]);
+
   const progressStats = useMemo(() => {
-    const requiredItems = items.filter((item) => item.required_for_100);
-    const requiredDone = requiredItems.filter((item) => completedSet.has(item.id)).length;
-    const requiredTotal = requiredItems.length;
-    const requiredPct =
-      requiredTotal > 0 ? Math.round((requiredDone / requiredTotal) * 100) : 0;
+    const req100Items = items.filter((item) => item.required_for_100);
+    const req100Done = req100Items.filter((item) => completedSet.has(item.id)).length;
+    const req100Total = req100Items.length;
+    const req100Pct = req100Total > 0 ? Math.round((req100Done / req100Total) * 100) : 0;
+
+    const platItems = items.filter((item) => item.required_for_platinum);
+    const platDone = platItems.filter((item) => completedSet.has(item.id)).length;
+    const platTotal = platItems.length;
+    const platPct = platTotal > 0 ? Math.round((platDone / platTotal) * 100) : 0;
 
     const allTotal = items.length;
     const allDone = completedIds.length;
     const allPct = allTotal > 0 ? Math.round((allDone / allTotal) * 100) : 0;
 
     return {
-      requiredDone,
-      requiredTotal,
-      requiredPct,
+      req100Done,
+      req100Total,
+      req100Pct,
+      platDone,
+      platTotal,
+      platPct,
       allDone,
       allTotal,
       allPct,
@@ -116,26 +150,31 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         if (statusFilter === "remaining" && isDone) {
           return false;
         }
-        if (missableOnly && !item.is_missable) {
+        if (missableOnly && !item.is_missable && !item.time_sensitive_note) {
           return false;
         }
         if (!query) {
           return true;
         }
-        const title = pickLocalized(locale, item.title_en, item.title_pl).toLowerCase();
-        const desc = (
-          pickLocalized(locale, item.description_en, item.description_pl) ?? ""
-        ).toLowerCase();
-        const region = (item.region ?? "").toLowerCase();
-        return (
-          title.includes(query) ||
-          item.title_en.toLowerCase().includes(query) ||
-          item.title_pl.toLowerCase().includes(query) ||
-          desc.includes(query) ||
-          region.includes(query)
-        );
+        const searchableText = [
+          item.title_en,
+          item.title_pl,
+          item.description_en ?? "",
+          item.description_pl ?? "",
+          item.subcategory ?? "",
+          item.region ?? "",
+          item.chapter_name_en ?? "",
+          item.chapter_name_pl ?? "",
+          item.quest_giver ?? "",
+          item.district ?? "",
+          item.county ?? "",
+          item.unlock_mission ?? "",
+        ]
+          .join(" ")
+          .toLowerCase();
+        return searchableText.includes(query);
       });
-  }, [items, category, statusFilter, missableOnly, search, completedSet, locale]);
+  }, [items, category, statusFilter, missableOnly, search, completedSet]);
 
   function updateCompleted(nextIds: number[]) {
     setCompletedIds(nextIds);
@@ -220,74 +259,80 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     statusFilter !== "all" ||
     missableOnly;
 
+  const progressBars = [
+    {
+      key: "100",
+      title: ui.completion100Title,
+      done: hydrated ? progressStats.req100Done : 0,
+      total: progressStats.req100Total,
+      pct: hydrated ? progressStats.req100Pct : 0,
+      badgeClass: "bg-[#14B8A6] text-[#18181B]",
+      fillClass: "bg-[#14B8A6]",
+    },
+    {
+      key: "platinum",
+      title: ui.platinumProgressTitle,
+      done: hydrated ? progressStats.platDone : 0,
+      total: progressStats.platTotal,
+      pct: hydrated ? progressStats.platPct : 0,
+      badgeClass: "bg-[#F59E0B] text-[#18181B]",
+      fillClass: "bg-[#F59E0B]",
+    },
+    {
+      key: "overall",
+      title: ui.overallProgressTitle,
+      done: hydrated ? progressStats.allDone : 0,
+      total: progressStats.allTotal,
+      pct: hydrated ? progressStats.allPct : 0,
+      badgeClass: "bg-[#FF3B7F] text-[#FFFFFF]",
+      fillClass: "bg-[#FF3B7F]",
+    },
+  ] as const;
+
   return (
     <div className="space-y-4">
-      {/* Dual Progress Bars */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="editorial-panel p-4 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
-              {ui.requiredProgressTitle}
-            </h2>
-            <span className="font-mono-num border border-[#18181B] bg-[#14B8A6] px-2 py-0.5 text-xs font-black text-[#18181B]">
-              {hydrated ? `${progressStats.requiredPct}%` : "0%"}
-            </span>
-          </div>
-          <div
-            className="h-4 w-full border-[1.5px] border-[#18181B] bg-[#F5F3EE]"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={hydrated ? progressStats.requiredPct : 0}
-            aria-label={ui.requiredProgressTitle}
-          >
+      {/* Triple Progress Bars: 100%, Platinum, Overall (299) */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {progressBars.map((bar) => (
+          <div key={bar.key} className="editorial-panel p-4 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+                {bar.title}
+              </h2>
+              <span
+                className={cn(
+                  "font-mono-num border border-[#18181B] px-2 py-0.5 text-xs font-black shrink-0",
+                  bar.badgeClass,
+                )}
+              >
+                {bar.pct}%
+              </span>
+            </div>
             <div
-              className="h-full bg-[#14B8A6] transition-all duration-200"
-              style={{ width: `${hydrated ? progressStats.requiredPct : 0}%` }}
-            />
+              className="h-3.5 w-full border-[1.5px] border-[#18181B] bg-[#F5F3EE]"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={bar.pct}
+              aria-label={bar.title}
+            >
+              <div
+                className={cn("h-full transition-all duration-200", bar.fillClass)}
+                style={{ width: `${bar.pct}%` }}
+              />
+            </div>
+            <div className="font-mono-num text-[11px] text-[#52525B]">
+              {formatMessage(ui.progressCount, {
+                done: bar.done,
+                total: bar.total,
+                pct: bar.pct,
+              })}
+            </div>
           </div>
-          <div className="font-mono-num text-xs text-[#52525B]">
-            {formatMessage(ui.progressCount, {
-              done: hydrated ? progressStats.requiredDone : 0,
-              total: progressStats.requiredTotal,
-              pct: hydrated ? progressStats.requiredPct : 0,
-            })}
-          </div>
-        </div>
-
-        <div className="editorial-panel p-4 space-y-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
-              {ui.allProgressTitle}
-            </h2>
-            <span className="font-mono-num border border-[#18181B] bg-[#FF3B7F] px-2 py-0.5 text-xs font-black text-[#FFFFFF]">
-              {hydrated ? `${progressStats.allPct}%` : "0%"}
-            </span>
-          </div>
-          <div
-            className="h-4 w-full border-[1.5px] border-[#18181B] bg-[#F5F3EE]"
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={hydrated ? progressStats.allPct : 0}
-            aria-label={ui.allProgressTitle}
-          >
-            <div
-              className="h-full bg-[#FF3B7F] transition-all duration-200"
-              style={{ width: `${hydrated ? progressStats.allPct : 0}%` }}
-            />
-          </div>
-          <div className="font-mono-num text-xs text-[#52525B]">
-            {formatMessage(ui.progressCount, {
-              done: hydrated ? progressStats.allDone : 0,
-              total: progressStats.allTotal,
-              pct: hydrated ? progressStats.allPct : 0,
-            })}
-          </div>
-        </div>
+        ))}
       </div>
 
-      {/* Filters & Search */}
+      {/* Filters & Category Tabs */}
       <div className="editorial-panel p-4 space-y-3">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 min-w-0">
@@ -345,22 +390,32 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t.modules.tracker.columns.category}>
-          {CATEGORY_ORDER.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={cn(
-                "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
-                category === cat
-                  ? "bg-[#18181B] text-[#F5F3EE]"
-                  : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
-              )}
-            >
-              {ui.categories[cat]}
-            </button>
-          ))}
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label={t.modules.tracker.columns.category}
+        >
+          {CATEGORY_ORDER.map((cat) => {
+            const label =
+              cat === "all"
+                ? ui.categories.all
+                : `${ui.categories[cat]} (${categoryCounts[cat]})`;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={cn(
+                  "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
+                  category === cat
+                    ? "bg-[#18181B] text-[#F5F3EE]"
+                    : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
+                )}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
 
         <div className="flex items-center justify-between border-t border-[#18181B]/20 pt-2 font-mono-num text-[11px] uppercase text-[#52525B]">
@@ -383,7 +438,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         </div>
       </div>
 
-      {/* Checklist */}
+      {/* Checklist Items */}
       <div className="editorial-panel overflow-hidden">
         {filteredItems.length === 0 ? (
           <div className="p-8 text-center space-y-3">
@@ -406,6 +461,11 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                 item.description_en,
                 item.description_pl,
               );
+              const chapterName = pickLocalized(
+                locale,
+                item.chapter_name_en,
+                item.chapter_name_pl,
+              );
 
               return (
                 <button
@@ -415,7 +475,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                   aria-checked={isDone}
                   onClick={() => handleToggleItem(item.id)}
                   className={cn(
-                    "w-full p-4 text-left transition-colors flex items-start gap-3.5",
+                    "w-full p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
                     isDone
                       ? "bg-[#EBE8E0] hover:bg-[#E4E0D5]"
                       : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
@@ -436,27 +496,70 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                       <span className="font-mono-num text-[11px] font-bold text-[#52525B]">
                         #{item.id}
                       </span>
+
                       <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
                         {ui.categories[item.category]}
                       </span>
-                      {item.required_for_100 ? (
+
+                      {item.trophy_grade && (
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                            getTrophyGradeStyle(item.trophy_grade),
+                          )}
+                        >
+                          <Award className="h-3 w-3" />
+                          <span>{item.trophy_grade}</span>
+                        </span>
+                      )}
+
+                      {item.required_for_100 && (
                         <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
                           {ui.requiredBadge}
                         </span>
-                      ) : (
-                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
-                          {ui.optionalBadge}
+                      )}
+
+                      {item.chapter_number !== null && (
+                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                          {formatMessage(ui.chapterLabel, { num: item.chapter_number })}
+                          {chapterName ? ` · ${chapterName}` : ""}
                         </span>
                       )}
-                      {item.is_missable && (
+
+                      {item.playable_character && (
+                        <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                          {item.playable_character}
+                        </span>
+                      )}
+
+                      {item.is_mandatory_91 === false && (
+                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                          {ui.optionalStoryBadge}
+                        </span>
+                      )}
+
+                      {item.quest_giver && (
+                        <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                          {item.quest_giver}
+                        </span>
+                      )}
+
+                      {item.estimated_payout_usd && (
+                        <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                          ${item.estimated_payout_usd}
+                        </span>
+                      )}
+
+                      {item.items_count !== null && (
+                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                          {formatMessage(ui.itemsCountLabel, { count: item.items_count })}
+                        </span>
+                      )}
+
+                      {(item.is_missable || item.time_sensitive_note) && (
                         <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
                           <AlertTriangle className="h-3 w-3" />
-                          <span>{ui.missableBadge}</span>
-                        </span>
-                      )}
-                      {item.region && (
-                        <span className="font-mono-num text-[11px] text-[#52525B]">
-                          · {item.region}
+                          <span>{item.time_sensitive_note ?? ui.missableBadge}</span>
                         </span>
                       )}
                     </div>
@@ -464,13 +567,35 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                     <h3
                       className={cn(
                         "text-sm sm:text-base font-bold",
-                        isDone
-                          ? "line-through text-[#52525B]"
-                          : "text-[#18181B]",
+                        isDone ? "line-through text-[#52525B]" : "text-[#18181B]",
                       )}
                     >
                       {title}
                     </h3>
+
+                    {(item.required_for_platinum_note ||
+                      item.required_for_100_note ||
+                      item.weight_100_percent ||
+                      item.region) && (
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono-num text-[11px] text-[#52525B]">
+                        {item.required_for_platinum_note && (
+                          <span>
+                            {ui.platinumBadge}: {item.required_for_platinum_note}
+                          </span>
+                        )}
+                        {item.required_for_100_note && (
+                          <span>
+                            {ui.requiredBadge}: {item.required_for_100_note}
+                          </span>
+                        )}
+                        {item.weight_100_percent && (
+                          <span>
+                            {ui.weightLabel}: {item.weight_100_percent}
+                          </span>
+                        )}
+                        {item.region && <span>{item.region}</span>}
+                      </div>
+                    )}
 
                     {description && (
                       <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">

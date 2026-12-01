@@ -1,0 +1,49 @@
+id,subcategory,name_en,name_pl,pl_translation_status,items_count,required_for_platinum,required_for_100_percent,region_or_location_notes_pl
+1,Collectible Card Set,Vice City Flamingos,Flamingi z Vice City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,Komplet odblokowuje filtr ekranu Bubblegum
+2,Collectible Card Set,Vice City Narcos,Kartel z Vice City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+3,Collectible Card Set,Vice City Manatees,Manaty z Vice City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+4,Collectible Card Set,Vice City Club De Fútbol,Klub Piłkarski Vice City,custom_to_verify,30,Part of 3 sets,Part of 15/18 sets,
+5,Collectible Card Set,Liberty City Swingers,Swingers z Liberty City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+6,Collectible Card Set,Liberty City Penetrators,Penetratorzy z Liberty City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+7,Collectible Card Set,Liberty City Wrath,Gniew Liberty City,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+8,Collectible Card Set,Los Santos Corkers,Corkersi z Los Santos,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+9,Collectible Card Set,Los Santos Panic,Panika z Los Santos,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+10,Collectible Card Set,Los Santos Pounders,Poundersi z Los Santos,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+11,Collectible Card Set,Backyard Wrestling,Wrestling podwórkowy,custom_to_verify,12,Part of 3 sets,Part of 15/18 sets,Najmniejszy i najszybszy zestaw (12 kart)
+12,Collectible Card Set,America's Next Top Hooker,Top Prostytutka Ameryki,custom_to_verify,24,Part of 3 sets,Part of 15/18 sets,
+13,Collectible Card Set,Delights Dancers,Tancerki z Delights,custom_to_verify,18,Part of 3 sets,Part of 15/18 sets,Drugi najmniejszy zestaw (18 kart)
+14,Collectible Card Set,Jack of Hearts Dancers,Tancerki z Jack of Hearts,custom_to_verify,36,Part of 3 sets,Part of 15/18 sets,
+15,Collectible Card Set,Nine1Nine Dancers,Tancerki z Nine1Nine,custom_to_verify,36,Part of 3 sets,Part of 15/18 sets,
+16,Collectible Card Set,The Legends of Ratface,Legendy Szczurzej Twarzy,custom_to_verify,36,Part of 3 sets,Part of 15/18 sets,
+17,Collectible Card Set,Right Wing: America's Hero,Prawicowiec: Bohater Ameryki,custom_to_verify,36,Part of 3 sets,Part of 15/18 sets,
+18,Collectible Card Set,Ed Comics Universe,Uniwersum Ed Comics,custom_to_verify,36,Part of 3 sets,Part of 15/18 sets,
+19,Meditation Spot,Tutorial Spot (Jason Balcony),Punkt startowy (Balkon Jasona),custom_to_verify,1,All 18 sessions,15 / 18 sessions,Leonida Keys - Rozdział 1 (zrób od razu w fabule)
+20,Meditation Spot,Smooth Sand,Gładki Piasek,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Mariana County (zachodni brzeg Capri) - Jason + Lucia (2 sesje)
+21,Meditation Spot,Swamp,Bagno,custom_to_verify,2,All 18 sessions,15 / 18 sessions,"Kelly County (Buckskin Swamp, pomost przy wieży) - Jason + Lucia (2 sesje)"
+22,Meditation Spot,Worn Stone,Wytarty Kamień,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Kelly County (Camp Moonflower nad Emerald River) - Jason + Lucia (2 sesje)
+23,Meditation Spot,Red Rocks,Czerwone Skały,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Kelly County (Manifest Canyon przy torach i moście) - Jason + Lucia (2 sesje)
+24,Meditation Spot,Seaside,Wybrzeże,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Leonard County (skalisty cypel na wschód od Waning Sands) - Jason + Lucia (2 sesje)
+25,Meditation Spot,Water Wheel,Koło Wodne,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Lummox County (stary młyn na południu Moreau) - Jason + Lucia (2 sesje)
+26,Meditation Spot,Jutting Cliff,Wystający Klif,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Lummox County (Mount Kalaga National Park przy wieży) - Jason + Lucia (2 sesje)
+27,Meditation Spot,Waterfall,Wodospad,custom_to_verify,2,All 18 sessions,15 / 18 sessions,Lummox County (płn.-zach. od Tallaloko nad wodospadem) - Jason + Lucia (2 sesje)
+28,Meditation Spot,Ascent Mountain,Góra Ascent,custom_to_verify,1,All 18 sessions,15 / 18 sessions,"Lummox County (szczyt Ascent Mountain - odblokowuje się na końcu, wspólnie)"
+29,Kenton's Treasure Set,Nuestra Señora del Ocio,Nuestra Señora del Ocio,official,10,Part of Kenton questline,Part of 5/7 sets,Wrak z 10 złotymi dublonami (odblokowane po misji Island Dreams)
+30,Kenton's Treasure Set,Nuestra Señora de la Ética Laxa,Nuestra Señora de la Ética Laxa,official,5,Part of Kenton questline,Part of 5/7 sets,Wrak (5 skarbów)
+31,Kenton's Treasure Set,Nuestra Señora de la Noche,Nuestra Señora de la Noche,official,7,Part of Kenton questline,Part of 5/7 sets,Wrak (7 skarbów)
+32,Kenton's Treasure Set,Urca de Cinco Torres,Urca de Cinco Torres,official,6,Part of Kenton questline,Part of 5/7 sets,Wrak (6 skarbów)
+33,Kenton's Treasure Set,Nuestra Señora Lujuriosa,Nuestra Señora Lujuriosa,official,6,Part of Kenton questline,Part of 5/7 sets,Wrak (6 skarbów)
+34,Kenton's Treasure Set,Urca de Santa Sierra,Urca de Santa Sierra,official,6,Part of Kenton questline,Part of 5/7 sets,Wrak (6 skarbów)
+35,Kenton's Treasure Set,Belpoint Strait / Bobcat Dive Site,Belpoint Strait / Bobcat Dive Site,official,11,Part of Kenton questline,Part of 5/7 sets,5 skarbów (Belpoint Strait) + 6 skarbów (Bobcat Dive Site)
+36,Stunts,Stunt Jumps,Skoki kaskaderskie,official,130,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
+37,Stunts,Under the Bridges,Loty pod mostami,official,202,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
+38,Stunts,Knife Flights,Loty na żyletkę,official,40,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
+39,Stunts,Base Jumps,Skoki base jump,official,25,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
+40,Other Collectibles,WAiNK Locations,Lokacje WAiNK,official,100,100,100,"Landmarks, Curiosities i Sculptures skanowane telefonem"
+41,Other Collectibles,Cocaine Flamingos,Kokainowe flamingi,official,125,0 (50 unlocks cheat),100,Różowe figurki do zestrzelenia
+42,Other Collectibles,"Magazines, Books & Comics","Czasopisma, książki i komiksy",official,34,0,30,27 magazynów/komiksów + 7 wymian książek
+43,Other Collectibles,Discovered Styles (Tattoos & Watches),Odkryte style (tatuaże i zegarki),official,79,0,70,Tatuaże z magazynów + luksusowe zegarki
+44,Other Collectibles,Basketball Hoops,Kosze do koszykówki,official,100,0,90,90 różnych obręczy na mapie
+45,Other Collectibles,No Flusher Tags,Tagi No Flusher,official,15,0 (unlocks Dr. Merle),0 (Optional),Odblokowuje zadanie poboczne The Final Flush
+46,Compendium,Animals Studied,Zbadane gatunki zwierząt,official,255,0,100,7 grup zwierząt badanych lornetką
+47,Compendium,Base Model Vehicles Scanned,Podstawowe modele pojazdów,official,277,100,200,Skanowane aplikacją WAiNK (280 aut specjalnych się nie liczy)
+48,Compendium,Standard Issue Weapons,Standardowe bronie,official,66,0,50,"53 palne, 9 białych, 4 materiały wybuchowe"

@@ -1,0 +1,62 @@
+cheat_id,category,name_en,effect_pl,unlock_requirement_pl,dpad_sequence_pl,dpad_sequence_en,verification_status
+1,Character & Money,"$250,000",Dodaje 250 000 $,Ukończ główny wątek fabularny,"G, P, D, L, G, L, D, P","U, R, D, L, U, L, D, R",verified
+2,Character & Money,Unlimited Focus,Nielimitowana umiejętność specjalna (Focus),Ukończ główny wątek fabularny,"D, G, G, D, G, D, G, D, G, P","D, U, U, D, U, D, U, D, U, R",verified
+3,Character & Money,Drunk,Tryb upojenia alkoholowego,Wydaj 2 500 $ na alkohol,"G, L, P, G, G, L, P, G, L, P","U, L, R, U, U, L, R, U, L, R",verified
+4,Character & Money,Raise Heat Level,Zwiększa poziom Heat w Leonidzie,Zgub pościg na 3 gwiazdkach 25 razy,"L, D, P, D, G, D, G","L, D, R, D, U, D, U",verified
+5,Character & Money,Raise Wanted Level,Zwiększa poziom poszukiwania (gwiazdki),Zgub pościg na 3 gwiazdkach 50 razy,"L, D, P, D, G, P, G","L, D, R, D, U, R, U",verified
+6,Character & Money,Body Armor,Dodaje pełny pancerz,Ukończ 100 treningów,"D, G, L, G, G, G, G, G, D, D","D, U, L, U, U, U, U, U, D, D",verified
+7,Character & Money,No Fall Damage,Brak obrażeń od upadku z wysokości,Przeżyj swobodny spadek z min. 40 stóp 20 razy,"D, G, G, G, G, G, G, G, D","D, U, U, U, U, U, U, U, D",single_source
+8,Character & Money,Parachute,Dodaje spadochron,Wykonaj 50 skoków spadochronowych/base jumpów z min. 300 stóp,"P, G, L, G, P, G, L, G, P","R, U, L, U, R, U, L, U, R",single_source
+9,Character & Money,Repair Vehicle,Naprawia aktualny pojazd,"Wygraj 10 wyścigów (Gellhorn, Thrillbilly, Boone)","P, D, D, P, D, P, P, D","R, D, D, R, D, R, R, D",single_source
+10,Character & Money,Unlimited Nitrous,Nieskończone nitro i paliwo,Ukończ 50 skoków kaskaderskich,"P, D, D, P, D, P, P, L","R, D, D, R, D, R, R, L",single_source
+11,Weapons & Combat,Max Ammo,Uzupełnia amunicję do maksimum,Zdobądź 25 brązowych medali na strzelnicy,"D, G, P, D, L, L, G, G, D, L","D, U, R, D, L, L, U, U, D, L",verified
+12,Weapons & Combat,Infinite Ammo,Nieskończona amunicja (z przeładowaniem),Zdobądź 25 srebrnych medali na strzelnicy,"D, G, P, D, L, L, G, D, D, D","D, U, R, D, L, L, U, D, D, D",verified
+13,Weapons & Combat,No Reload,Nieskończona amunicja bez przeładowywania,Zdobądź 25 złotych medali na strzelnicy,"D, G, P, D, L, L, G, D, D, G","D, U, R, D, L, L, U, D, D, U",verified
+14,Weapons & Combat,Attack Force,Pociski i ciosy odrzucają cele z ogromną siłą,Ukończ główny wątek fabularny,"D, G, L, L, P, D, D, G, D","D, U, L, L, R, D, D, U, D",verified
+15,Weapons & Combat,Exploding Balls,Piłki sportowe wybuchają przy uderzeniu,Traf 20 przeciwników obrażeniami od eksplozji,"D, G, L, L, P, D, D, G, P","D, U, L, L, R, D, D, U, R",verified
+16,Weapons & Combat,Vehicle Force,Zderzenia pojazdów odrzucają trafione cele,Zabij 25 przeciwników pojazdem,"D, G, L, L, P, D, L, G, D","D, U, L, L, R, D, L, U, D",verified
+17,Weapons & Combat,All Explosive Weapons,Dodaje wszystkie bronie wybuchowe,Rzuć 100 granatów,"P, G, L, G, P, G, L, G, L","R, U, L, U, R, U, L, U, L",single_source
+18,Weapons & Combat,Incendiary Ammo,Pociski podpalają cele,Podpal 100 przeciwników ogniem,"D, G, P, D, L, D, G, P, D, D","D, U, R, D, L, D, U, R, D, D",single_source
+19,Weapons & Combat,Exploding Bottles,Butelki wybuchają po uszkodzeniu,Rzuć 100 koktajli Mołotowa,"D, G, L, L, P, D, D, G, L","D, U, L, L, R, D, D, U, L",single_source
+20,Weapons & Combat,Explosive Shotgun,Strzelba Mason & Keen Shortstraw z amunicją wybuchową,Traf 100 przeciwników obrażeniami od eksplozji,"D, G, P, D, L, D, G, P, D, L","D, U, R, D, L, D, U, R, D, L",single_source
+21,Weapons & Combat,Hauners H-AT,Dodaje wyrzutnię Hauners H-AT,Zniszcz 100 pojazdów,"P, G, L, G, P, G, L, G, G","R, U, L, U, R, U, L, U, U",single_source
+22,Time & Weather,Cycle Weather,Zmienia pogodę,Ukończ główny wątek fabularny lub odkryj całą mapę,"D, P, G, D, P, G, P","D, R, U, D, R, U, R",verified
+23,Time & Weather,Move Time Forward,Przesuwa zegar do przodu,Znajdź 10 kolekcjonerskich zegarków,"D, P, G, D, P, G, G","D, R, U, D, R, U, U",single_source
+24,Time & Weather,Pause Time of Day,Zatrzymuje upływ czasu w grze,Znajdź 20 kolekcjonerskich zegarków,"D, P, G, D, P, G, L","D, R, U, D, R, U, L",single_source
+25,Vehicles,Maibatsu Boomazoom,Przywołuje pojazd Maibatsu Boomazoom,Ukończ 5 wyzwań zakupowych,"L, G, P, D, L, L, G, L","L, U, R, D, L, L, U, L",verified
+26,Vehicles,MTL Pumper,Przywołuje wóz strażacki MTL Pumper,Odkryj MTL Pumper w menu Postęp,"L, G, P, D, L, P, P, G","L, U, R, D, L, R, R, U",verified
+27,Vehicles,HVY Bulldozer,Przywołuje buldożer HVY Bulldozer,Odkryj HVY Bulldozer w menu Postęp,"L, G, P, D, L, P, P, D","L, U, R, D, L, R, R, D",verified
+28,Vehicles,Progen Emerus,Przywołuje supersamochód Progen Emerus,Ukończ wszystkie wyzwania pojazdów,"L, G, P, D, L, P, G, P","L, U, R, D, L, R, U, R",single_source
+29,Vehicles,Hauners Rhino Tank,Przywołuje czołg Rhino,Ukończ wszystkie wyzwania przetrwania,"L, G, P, D, L, P, L, G","L, U, R, D, L, R, L, U",single_source
+30,Vehicles,Hauners P-996 Lazer,Przywołuje myśliwiec P-996 Lazer,Ukończ wszystkie wyzwania w grze,"L, G, P, D, L, G, G, D","L, U, R, D, L, U, U, D",single_source
+31,Vehicles,Ambulance,Przywołuje karetkę,Odkryj Interstate Ambulance w menu Postęp,TBA,TBA,tba
+32,Vehicles,Airboat 09,Przywołuje poduszkowiec Airboat 09,Ukończ 5 wyzwań przetrwania,TBA,TBA,tba
+33,Vehicles,Bravado Banshee,Przywołuje Bravado Banshee,Ukończ wszystkie wyzwania bojowe,TBA,TBA,tba
+34,Vehicles,Tuff BMX,Przywołuje rower BMX,Ukończ 5 wyzwań fitness,TBA,TBA,tba
+35,Vehicles,Nagasaki Carbon RS,Przywołuje motocykl Nagasaki Carbon RS,Ukończ wszystkie wyzwania eksploracyjne,TBA,TBA,tba
+36,Vehicles,'65 Vapid Dominator,Przywołuje '65 Vapid Dominator,Ukończ wszystkie wyzwania fitness,TBA,TBA,tba
+37,Vehicles,Inflatable Flamingo,Przywołuje dmuchanego flaminga,Zniszcz 50 kokainowych flamingów,TBA,TBA,tba
+38,Vehicles,Vapid Stanier G2 Taxi,Przywołuje taksówkę Vapid Stanier G2,Ukończ 5 wyzwań sportowych,TBA,TBA,tba
+39,Vehicles,Lapwing Mallard,Przywołuje samolot akrobacyjny Mallard,Ukończ 5 wyzwań pojazdów,TBA,TBA,tba
+40,Vehicles,Brimstone Golfer,Przywołuje wózek golfowy,Ukończ wszystkie wyzwania sportowe,TBA,TBA,tba
+41,Vehicles,Maibatsu Sanchez,Przywołuje motocykl crossowy Sanchez,Ukończ 5 wyzwań kryminalnych,TBA,TBA,tba
+42,Vehicles,Nagasaki Sea Sparrow,Przywołuje śmigłowiec Sea Sparrow,Ukończ 5 wyzwań eksploracyjnych,TBA,TBA,tba
+43,Vehicles,Speeder 700 GT,Przywołuje łódź Speeder 700 GT,Ukończ 5 wyzwań bojowych,TBA,TBA,tba
+44,Vehicles,Truffade Thrax,Przywołuje hipersamochód Truffade Thrax,Ukończ wszystkie wyzwania zakupowe,TBA,TBA,tba
+45,Vehicles,Western Zombie Bobber,Przywołuje motocykl Western Zombie Bobber,Ukończ wszystkie wyzwania kryminalne,TBA,TBA,tba
+46,Screen Filters,Cataclysm,"Spowija świat gęstym, mętnym dymem",Odkryj pojazd Martha's Vamos w menu Postęp,"D, D, G, P, P, G, L, L, P, P","D, D, U, R, R, U, L, L, R, R",verified
+47,Screen Filters,Videotape,Wygląd nagrania z kasety VHS,Wykonaj 50 czynności wspólnie z partnerem,"D, D, G, P, P, G, L, L, P, D","D, D, U, R, R, U, L, L, R, D",verified
+48,Screen Filters,Dark Mirror,Czarny świat odwrócony do góry nogami,Zarób 500 000 $ na sprzedaży pojazdów,"D, D, G, P, P, G, L, L, P, L","D, D, U, R, R, U, L, L, R, L",verified
+49,Screen Filters,Dollhouse,Żywy filtr o wąskich proporcjach obrazu,Spędź 8 godzin wspólnie z partnerem,"D, D, G, P, P, G, L, L, D, P","D, D, U, R, R, U, L, L, D, R",verified
+50,Screen Filters,Faded Glory,Kolorowy filtr starego telewizora CRT,Obrabuj 50 sklepów wspólnie z partnerem,"D, D, G, P, P, G, L, L, L, P","D, D, U, R, R, U, L, L, L, R",verified
+51,Screen Filters,Golden Hour,Złoty filtr,Spędź 4 godz. trzymając się za rękę z partnerem,TBA,TBA,tba
+52,Screen Filters,Powdered Sugar,Biały świat z połyskującymi refleksami,Zeskanuj wszystkie kosmiczne szczątki za pomocą WAiNK,TBA,TBA,tba
+53,Screen Filters,Pinhole,Filtr aparatu otworkowego,Ukończ 25 operacji gangów z partnerem,TBA,TBA,tba
+54,Screen Filters,Neon Jungle,Neonowe refleksy świetlne,Odkryj wszystkie 16 pojazdów Girlypop,TBA,TBA,tba
+55,Screen Filters,Yesteryear,Czarno-biały filtr telewizora CRT,Odkryj pojazd Ridgway,TBA,TBA,tba
+56,Screen Filters,Migraine,"Rozmyty, zniekształcony obraz",Przeżyj 6 minut na 6 gwiazdkach poszukiwań,TBA,TBA,tba
+57,Screen Filters,Bubblegum,Fioletowo-żółta kolorystyka z połyskiem,Zbierz wszystkie 24 karty Vice City Flamingos,TBA,TBA,tba
+58,Screen Filters,Fast Forward,Rozmycie ruchu i przyspieszone chmury,Ukończ 50 medytacji,TBA,TBA,tba
+59,Screen Filters,Fisheye,Efekt rybiego oka,Złów 100 ryb,TBA,TBA,tba
+60,Screen Filters,Pixel Art,Obraz w stylu pixel art,Zarób 250 000 $ na sprzedaży przedmiotów kolekcjonerskich,TBA,TBA,tba
+61,Screen Filters,Hellscape,Czerwono-pomarańczowy świat i falujące powietrze,Ukradnij 100 pojazdów policyjnych,TBA,TBA,tba

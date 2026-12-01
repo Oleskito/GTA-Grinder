@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Check, Copy, Search, ShieldCheck, X } from "lucide-react";
+import { AlertTriangle, Check, Copy, Lock, Search, Smartphone, X } from "lucide-react";
 
 import {
   formatMessage,
@@ -15,60 +15,74 @@ interface CheatsDirectoryProps {
   locale: Locale;
 }
 
-type CheatPlatform = "ps5" | "xbox" | "pc" | "phone";
+type ConsolePlatform = "ps5" | "xbox";
 
 const CATEGORIES: readonly ("all" | CheatCategory)[] = [
   "all",
-  "player",
-  "weapons",
-  "vehicles",
-  "world",
-  "weather",
+  "Character & Money",
+  "Weapons & Combat",
+  "Time & Weather",
+  "Vehicles",
+  "Screen Filters",
 ];
 
-const PLATFORMS: readonly CheatPlatform[] = ["ps5", "xbox", "pc", "phone"];
+const PLATFORMS: readonly ConsolePlatform[] = ["ps5", "xbox"];
 
-const DIRECTION_SYMBOLS: Record<string, string> = {
-  LEFT: "← LEFT",
-  RIGHT: "→ RIGHT",
-  UP: "↑ UP",
-  DOWN: "↓ DOWN",
+const SYMBOL_NORMALIZER: Record<string, string> = {
+  G: "↑",
+  U: "↑",
+  UP: "↑",
+  "↑": "↑",
+  D: "↓",
+  DOWN: "↓",
+  "↓": "↓",
+  L: "←",
+  LEFT: "←",
+  "←": "←",
+  P: "→",
+  R: "→",
+  RIGHT: "→",
+  "→": "→",
+  TRIANGLE: "△",
+  "△": "△",
+  CIRCLE: "○",
+  "○": "○",
+  SQUARE: "□",
+  "□": "□",
+  CROSS: "✕",
+  X: "✕",
+  "✕": "✕",
 };
 
-function getPlatformValue(cheat: Cheat, platform: CheatPlatform): string | null {
-  switch (platform) {
-    case "ps5":
-      return cheat.code_ps5;
-    case "xbox":
-      return cheat.code_xbox;
-    case "pc":
-      return cheat.code_pc;
-    case "phone":
-      return cheat.phone_number;
+function normalizeTokens(sequence: string | null): string[] {
+  if (!sequence) {
+    return [];
   }
+  return sequence
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((token) => SYMBOL_NORMALIZER[token.toUpperCase()] ?? token);
 }
 
-function getButtonBadgeClass(token: string, platform: CheatPlatform): string {
-  if (platform === "ps5") {
-    if (token === "TRIANGLE") return "bg-[#14B8A6] text-[#18181B]";
-    if (token === "CIRCLE") return "bg-[#FF3B7F] text-[#FFFFFF]";
-    if (token === "SQUARE") return "bg-[#F59E0B] text-[#18181B]";
-    if (token === "X") return "bg-[#18181B] text-[#F5F3EE]";
+function getKeycapStyle(symbol: string): string {
+  switch (symbol) {
+    case "↑":
+    case "↓":
+    case "←":
+    case "→":
+      return "bg-[#FFFFFF] text-[#18181B]";
+    case "△":
+      return "bg-[#14B8A6] text-[#18181B]";
+    case "○":
+      return "bg-[#FF3B7F] text-[#FFFFFF]";
+    case "□":
+      return "bg-[#F59E0B] text-[#18181B]";
+    case "✕":
+      return "bg-[#18181B] text-[#F5F3EE]";
+    default:
+      return "bg-[#EBE8E0] text-[#18181B]";
   }
-  if (platform === "xbox") {
-    if (token === "A") return "bg-[#14B8A6] text-[#18181B]";
-    if (token === "B") return "bg-[#FF3B7F] text-[#FFFFFF]";
-    if (token === "Y") return "bg-[#F59E0B] text-[#18181B]";
-    if (token === "X") return "bg-[#18181B] text-[#F5F3EE]";
-  }
-  if (token in DIRECTION_SYMBOLS) {
-    return "bg-[#FFFFFF] text-[#18181B]";
-  }
-  return "bg-[#EBE8E0] text-[#18181B]";
-}
-
-function formatButtonToken(token: string): string {
-  return DIRECTION_SYMBOLS[token] ?? token;
 }
 
 export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps) {
@@ -78,7 +92,7 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<"all" | CheatCategory>("all");
-  const [platform, setPlatform] = useState<CheatPlatform>("ps5");
+  const [platform, setPlatform] = useState<ConsolePlatform>("ps5");
   const [copiedId, setCopiedId] = useState<number | null>(null);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -99,24 +113,31 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
       if (!query) {
         return true;
       }
+      const name = pickLocalized(locale, cheat.name_en, cheat.name_pl).toLowerCase();
       const effect = pickLocalized(locale, cheat.effect_en, cheat.effect_pl).toLowerCase();
+      const unlockReq = (
+        pickLocalized(locale, cheat.unlock_requirement_en, cheat.unlock_requirement_pl) ?? ""
+      ).toLowerCase();
       return (
+        name.includes(query) ||
+        cheat.name_en.toLowerCase().includes(query) ||
+        cheat.name_pl.toLowerCase().includes(query) ||
         effect.includes(query) ||
         cheat.effect_en.toLowerCase().includes(query) ||
         cheat.effect_pl.toLowerCase().includes(query) ||
-        (cheat.code_pc ?? "").toLowerCase().includes(query) ||
-        (cheat.phone_number ?? "").toLowerCase().includes(query)
+        unlockReq.includes(query)
       );
     });
   }, [cheats, search, category, locale]);
 
-  async function handleCopy(cheatId: number, value: string | null) {
-    if (!value) {
+  async function handleCopy(cheatId: number, tokens: string[]) {
+    if (tokens.length === 0) {
       return;
     }
+    const copyValue = tokens.join(" ");
     if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
       try {
-        await navigator.clipboard.writeText(value);
+        await navigator.clipboard.writeText(copyValue);
       } catch {
         return;
       }
@@ -139,6 +160,28 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
 
   return (
     <div className="space-y-4">
+      {/* 4-Step Activation Instruction & Warning Banner */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="lg:col-span-7 editorial-panel p-4 space-y-2">
+          <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+            <Smartphone className="h-4 w-4 text-[#FF3B7F]" />
+            <h2>{ui.activationTitle}</h2>
+          </div>
+          <p className="font-mono-num text-xs sm:text-sm font-bold leading-relaxed text-[#18181B] bg-[#EBE8E0] border border-[#18181B] p-3">
+            {ui.activationSteps}
+          </p>
+        </div>
+
+        <div className="lg:col-span-5 border-[1.5px] border-[#18181B] bg-[#F59E0B]/20 p-4 space-y-1.5">
+          <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+            <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
+            <h2>{ui.warningTitle}</h2>
+          </div>
+          <p className="text-xs leading-relaxed text-[#18181B]">{ui.warningBody}</p>
+        </div>
+      </div>
+
+      {/* Filters & Console Switcher */}
       <div className="editorial-panel p-4 space-y-3">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="relative flex-1 min-w-0">
@@ -224,6 +267,7 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
         </div>
       </div>
 
+      {/* Cheat List */}
       <div className="editorial-panel overflow-hidden">
         {filteredCheats.length === 0 ? (
           <div className="p-8 text-center space-y-3">
@@ -239,51 +283,69 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
         ) : (
           <div className="divide-y divide-[#18181B]/25">
             {filteredCheats.map((cheat) => {
-              const inputValue = getPlatformValue(cheat, platform);
-              const isButtonSequence = platform === "ps5" || platform === "xbox";
-              const tokens =
-                isButtonSequence && inputValue
-                  ? inputValue.split(",").map((part) => part.trim())
-                  : [];
+              const tokens = normalizeTokens(cheat.dpad_sequence);
               const isCopied = copiedId === cheat.id;
+              const unlockRequirement = pickLocalized(
+                locale,
+                cheat.unlock_requirement_en,
+                cheat.unlock_requirement_pl,
+              );
+              const statusBadgeClass =
+                cheat.verification_status === "verified"
+                  ? "bg-[#14B8A6] text-[#18181B]"
+                  : cheat.verification_status === "single_source"
+                    ? "bg-[#F59E0B] text-[#18181B]"
+                    : "bg-[#EBE8E0] text-[#52525B]";
 
               return (
                 <div
                   key={cheat.slug}
                   className="p-4 bg-[#FFFFFF] hover:bg-[#F5F3EE] transition-colors space-y-3"
                 >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="space-y-1 min-w-0">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="font-mono-num text-[11px] font-bold text-[#52525B]">
+                          #{cheat.id}
+                        </span>
                         <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
                           {ui.categories[cheat.category]}
                         </span>
-
-                        {cheat.disables_trophies ? (
-                          <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                            <AlertTriangle className="h-3 w-3" />
-                            <span>{ui.disablesTrophiesBadge}</span>
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                            <ShieldCheck className="h-3 w-3" />
-                            <span>{ui.safeTrophiesBadge}</span>
-                          </span>
-                        )}
+                        <span
+                          className={cn(
+                            "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                            statusBadgeClass,
+                          )}
+                        >
+                          {ui.verification[cheat.verification_status]}
+                        </span>
                       </div>
 
                       <h3 className="text-base font-black text-[#18181B]">
-                        {pickLocalized(locale, cheat.effect_en, cheat.effect_pl)}
+                        {pickLocalized(locale, cheat.name_en, cheat.name_pl)}
                       </h3>
+                      <p className="text-xs sm:text-sm text-[#52525B]">
+                        {pickLocalized(locale, cheat.effect_en, cheat.effect_pl)}
+                      </p>
+
+                      {unlockRequirement && (
+                        <div className="inline-flex items-center gap-1.5 border border-[#18181B] bg-[#F5F3EE] px-2 py-1 text-[11px] text-[#18181B]">
+                          <Lock className="h-3 w-3 shrink-0 text-[#FF3B7F]" />
+                          <span className="font-mono-num font-bold uppercase text-[#52525B]">
+                            {ui.unlockRequirementLabel}:
+                          </span>
+                          <span className="font-semibold">{unlockRequirement}</span>
+                        </div>
+                      )}
                     </div>
 
                     <button
                       type="button"
-                      disabled={!inputValue}
-                      onClick={() => handleCopy(cheat.id, inputValue)}
+                      disabled={tokens.length === 0}
+                      onClick={() => handleCopy(cheat.id, tokens)}
                       className={cn(
                         "inline-flex items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase transition-colors shrink-0",
-                        !inputValue
+                        tokens.length === 0
                           ? "bg-[#EBE8E0] text-[#52525B] cursor-not-allowed"
                           : isCopied
                             ? "bg-[#14B8A6] text-[#18181B]"
@@ -304,29 +366,29 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
                     </button>
                   </div>
 
-                  <div className="border border-[#18181B] bg-[#F5F3EE] p-2.5">
-                    {!inputValue ? (
-                      <span className="font-mono-num text-xs text-[#52525B]">
-                        {ui.notAvailable}
+                  <div className="border border-[#18181B] bg-[#F5F3EE] p-2.5 flex flex-wrap items-center gap-2">
+                    <span className="font-mono-num text-[10px] font-bold uppercase text-[#52525B] border border-[#18181B]/40 bg-[#FFFFFF] px-1.5 py-0.5">
+                      {platform === "ps5" ? "L1 + R1 →" : "LB + RB →"}
+                    </span>
+
+                    {tokens.length === 0 ? (
+                      <span className="font-mono-num text-xs font-semibold text-[#52525B]">
+                        {ui.tbaSequence}
                       </span>
-                    ) : isButtonSequence ? (
+                    ) : (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        {tokens.map((token, idx) => (
+                        {tokens.map((symbol, idx) => (
                           <kbd
-                            key={`${cheat.slug}-${idx}-${token}`}
+                            key={`${cheat.slug}-${idx}-${symbol}`}
                             className={cn(
-                              "border border-[#18181B] px-2 py-0.5 font-mono-num text-[11px] font-bold uppercase",
-                              getButtonBadgeClass(token, platform),
+                              "inline-flex h-8 min-w-[2rem] items-center justify-center border-[1.5px] border-[#18181B] px-2 font-mono-num text-sm font-black",
+                              getKeycapStyle(symbol),
                             )}
                           >
-                            {formatButtonToken(token)}
+                            {symbol}
                           </kbd>
                         ))}
                       </div>
-                    ) : (
-                      <code className="font-mono-num text-sm font-black tracking-wider text-[#18181B] break-all">
-                        {inputValue}
-                      </code>
                     )}
                   </div>
                 </div>

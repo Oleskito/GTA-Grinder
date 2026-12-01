@@ -51,6 +51,12 @@ const countMap: Record<ModuleKey, number> = {
 
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
+const badgeLabel =
+  totalCount > 0
+    ? `${totalCount} ${t.hub.recordsUnit}`
+    : moduleKey === "roi"
+      ? t.hub.onlineLaunchBadge
+      : t.hub.verifyingBadge;
 ---
 
 <BaseLayout
@@ -84,13 +90,17 @@ const currentPath = `/${moduleKey}`;
 
       <div class="inline-flex items-center gap-2 border-[1.5px] border-[#18181B] bg-[#EBE8E0] px-3.5 py-2 font-mono-num text-xs font-bold uppercase shrink-0">
         <Database className="h-4 w-4 text-[#FF3B7F]" />
-        <span>{totalCount} {t.hub.recordsUnit}</span>
+        <span>{badgeLabel}</span>
       </div>
     </div>
 
-    <div class="mt-4 border-l-[3px] border-[#FF3B7F] bg-[#F5F3EE] px-4 py-2.5 text-xs text-[#18181B]">
-      {mod.phase4Note}
-    </div>
+    {
+      totalCount > 0 && (
+        <div class="mt-4 border-l-[3px] border-[#FF3B7F] bg-[#F5F3EE] px-4 py-2.5 text-xs text-[#18181B]">
+          {mod.phase4Note}
+        </div>
+      )
+    }
   </section>
 
   {

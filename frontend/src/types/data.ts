@@ -81,45 +81,69 @@ export interface Vehicle {
 }
 
 export type ProgressCategory =
-  | "story_mission"
-  | "strangers_freaks"
-  | "collectible"
-  | "stunt_jump"
-  | "random_event"
-  | "trophy";
+  | "trophies_checklist"
+  | "story_missions"
+  | "side_quests"
+  | "banks"
+  | "collectibles";
 
 export interface ProgressItem {
   id: number;
   slug: string;
   category: ProgressCategory;
+  subcategory: string | null;
   title_en: string;
   title_pl: string;
   description_en: string | null;
   description_pl: string | null;
   region: string | null;
   required_for_100: boolean;
+  required_for_platinum: boolean;
   is_missable: boolean;
   sort_order: number;
+  trophy_grade: string | null;
+  trophy_visibility: string | null;
+  required_for_platinum_note: string | null;
+  required_for_100_note: string | null;
+  weight_100_percent: string | null;
+  chapter_number: number | null;
+  chapter_name_en: string | null;
+  chapter_name_pl: string | null;
+  playable_character: string | null;
+  is_mandatory_91: boolean | null;
+  quest_giver: string | null;
+  time_sensitive_note: string | null;
+  district: string | null;
+  county: string | null;
+  unlock_mission: string | null;
+  required_targets: string | null;
+  estimated_payout_usd: string | null;
+  items_count: number | null;
 }
 
 export type CheatCategory =
-  | "player"
-  | "weapons"
-  | "vehicles"
-  | "world"
-  | "weather";
+  | "Character & Money"
+  | "Weapons & Combat"
+  | "Time & Weather"
+  | "Vehicles"
+  | "Screen Filters";
+
+export type CheatVerificationStatus = "verified" | "single_source" | "tba";
 
 export interface Cheat {
   id: number;
   slug: string;
   category: CheatCategory;
+  name_en: string;
+  name_pl: string;
   effect_en: string;
   effect_pl: string;
-  code_ps5: string | null;
-  code_xbox: string | null;
-  code_pc: string | null;
-  phone_number: string | null;
+  unlock_requirement_en: string | null;
+  unlock_requirement_pl: string | null;
+  dpad_sequence: string | null;
+  verification_status: CheatVerificationStatus;
   disables_trophies: boolean;
+  disables_saving: boolean;
 }
 
 export type BusinessCategory =

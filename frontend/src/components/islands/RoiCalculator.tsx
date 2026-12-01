@@ -174,6 +174,22 @@ export default function RoiCalculator({ businesses, locale }: RoiCalculatorProps
 
   const hasActiveFilters = category !== "all" || passiveOnly || soloOnly;
 
+  if (businesses.length === 0) {
+    return (
+      <div className="editorial-panel p-6 sm:p-8 space-y-2">
+        <div className="inline-block border border-[#18181B] bg-[#14B8A6] px-2.5 py-0.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
+          {t.hub.onlineLaunchBadge}
+        </div>
+        <h2 className="text-lg font-black uppercase tracking-tight text-[#18181B]">
+          {t.modules.roi.emptyNoticeTitle}
+        </h2>
+        <p className="text-sm text-[#52525B] max-w-2xl">
+          {t.modules.roi.emptyNoticeBody}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       {/* Target Cash Goal & Filters */}

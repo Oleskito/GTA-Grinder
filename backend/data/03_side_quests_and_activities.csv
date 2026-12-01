@@ -1,0 +1,65 @@
+id,category,quest_giver_or_group,unlock_chapter,task_number,task_name_en,task_name_pl,pl_translation_status,character_restriction,counts_for_sf_trophy,time_sensitive_or_missable,reward_and_notes_pl
+1,Strangers & Freaks,Shirley,1,1,Get Shirley's Rum,Zdobądź rum Shirley,custom_to_verify,Jason / Lucia,True,No,Wprowadza zlecenia kradzieży
+2,Strangers & Freaks,Shirley,1,2,Steal the Scooter,Ukradnij skuter,custom_to_verify,Jason / Lucia,True,No,
+3,Strangers & Freaks,Kenton,1,1,Search the Dive Sites,Przeszukaj miejsca nurkowania,custom_to_verify,Jason / Lucia,True,No,Odblokowane po misji Island Dreams
+4,Strangers & Freaks,Kenton,1,2,Check in with Kenton,Zamelduj się u Kentona,custom_to_verify,Jason / Lucia,True,No,Kenton znika po Rozdz. 1 i wraca przed Rozdz. 3
+5,Strangers & Freaks,Kenton,3,3,Maritime Dispute,Spór morski,custom_to_verify,Jason / Lucia,True,No,Trofeum: This Was No Boat Accident / To nie był żaden wypadek
+6,Strangers & Freaks,Kirk (Skunk Ape),1,1,Search for the Skunk Ape (Skunk Apeology 101),Poszukiwanie Skunk Ape,custom_to_verify,Jason / Lucia,True,Night Only,Dostępne wyłącznie w nocy w Grassrivers
+7,Strangers & Freaks,Kirk (Skunk Ape),1,2,Search for Tree Effigies,Szukanie totemów na drzewach,custom_to_verify,Jason / Lucia,True,No,
+8,Strangers & Freaks,Kirk (Skunk Ape),1,3,Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics),Pomóż Kirkowi znaleźć Pana Mangrove,custom_to_verify,Jason / Lucia,True,Night Only,Dostępne wyłącznie w nocy w Grassrivers
+9,Strangers & Freaks,Alvan,2,1,Gellhorn's Missing Tourists,Zaginieni turyści z Gellhorn,custom_to_verify,Jason / Lucia,True,No,Port Gellhorn
+10,Strangers & Freaks,Alvan,2,2,Missing Person (Return to the Trophy Room),Zaginiona osoba,custom_to_verify,Jason / Lucia,True,No,
+11,Strangers & Freaks,Bret Vogel,2,1,Veteran Hunted (Meet Bret),Polowanie weterana,custom_to_verify,Jason Only,True,No,Odblokowane po misji Coffee Break
+12,Strangers & Freaks,Bret Vogel,2,2,Bret Vogel's Target Decks (15 hunts),Zlecenia łowieckie Breta (15 szt.),custom_to_verify,Jason Only,True,No,Trofeum: Fair Game / Zwierzyna łowna + 1% do 100%
+13,Strangers & Freaks,Moses,2,1,Steal Vehicles for Moses,Kradnij pojazdy dla Mosesa,custom_to_verify,Jason / Lucia,True,No,Po misji fabularnej Moses
+14,Strangers & Freaks,Moses,2,2,Collect Moses' Gift,Odbierz prezent od Mosesa,custom_to_verify,Jason / Lucia,True,No,
+15,Strangers & Freaks,Wyman,2,1,Find Cars for Wyman,Znajdź samochody dla Wymana,custom_to_verify,Jason / Lucia,True,No,
+16,Strangers & Freaks,Kyle,2,1,Check Out McKittrick Farm,Sprawdź farmę McKittrick,custom_to_verify,Jason / Lucia,True,No,Region Ambrosia
+17,Strangers & Freaks,Kyle,2,2,Collect Chemicals for Kyle,Zbierz chemikalia dla Kyle'a,custom_to_verify,Jason / Lucia,True,No,
+18,Strangers & Freaks,Kyle,3,3,Buddy? (Check on Kyle),Kolego? (Sprawdź co u Kyle'a),custom_to_verify,Jason / Lucia,True,No,
+19,Strangers & Freaks,Yago,3,1,Join a Street Race,Dołącz do wyścigu ulicznego,custom_to_verify,Jason / Lucia,True,No,
+20,Strangers & Freaks,Yago,3,2,Bumper to Bumper,Zderzak w zderzak,custom_to_verify,Jason Only,True,No,
+21,Strangers & Freaks,Yago,3,3,Race Against Yago,Wyścig przeciwko Yago,custom_to_verify,Jason / Lucia,True,Time-Sensitive!,Zrób od razu po pojawieniu się na mapie!
+22,Strangers & Freaks,Yago,3,4,Brother to Brother,Brat za brata,custom_to_verify,Jason Only,True,No,
+23,Strangers & Freaks,Yasmani,3,1,Yasmani's Jewelry Jobs,Skoki na jubilerów Yasmaniego,custom_to_verify,Jason / Lucia,True,No,Odblokowuje jubilerów do Smash N Grabs
+24,Strangers & Freaks,Yasmani,3,2,Yasmani's ATM Jobs,Skoki na bankomaty,custom_to_verify,Jason / Lucia,True,Optional,
+25,Strangers & Freaks,Yasmani,3,3,Yasmani's Payday Loan Jobs,Napady na pożyczkówki,custom_to_verify,Jason / Lucia,True,No,
+26,Strangers & Freaks,Yasmani,3,4,Steal the Gold Blammer,Ukradnij Gold Blammer,custom_to_verify,Jason / Lucia,True,Optional,
+27,Strangers & Freaks,Yasmani,3,5,Yasmani's Bank Jobs,Napady na banki Yasmaniego,custom_to_verify,Jason / Lucia,True,Optional,
+28,Strangers & Freaks,Yasmani,4,6,That's Where the Money Is…,Tam gdzie są pieniądze…,custom_to_verify,Jason / Lucia,True,No,Odblokowuje 8 skarbców dużych banków w Vice City
+29,Strangers & Freaks,Yasmani,4,7,Tail the Security Van,Śledź furgonetkę opancerzoną,custom_to_verify,Jason / Lucia,True,No,
+30,Strangers & Freaks,Randy,3,1,Randy's Wish List,Lista życzeń Randy'ego,custom_to_verify,Jason / Lucia,True,No,"Po misji Clonin Keys, Makin Gs"
+31,Strangers & Freaks,Randy,3,2,Dale Mamba,Dale Mamba,custom_to_verify,Jason / Lucia,True,No,
+32,Strangers & Freaks,Randy,3,3,Mansion Thrax,Thrax z rezydencji,custom_to_verify,Jason / Lucia,True,No,
+33,Strangers & Freaks,Randy,3,4,Delivery Day,Dzień dostawy,custom_to_verify,Jason / Lucia,True,No,
+34,Strangers & Freaks,Randy,3,5,Collect the Tempesta,Odbierz Tempeste,custom_to_verify,Jason / Lucia,True,No,Trofeum: Supply & Demand
+35,Strangers & Freaks,Tyrone,3,1,Take Out Kitty Litter (Kitty Litter Labs),Zlikwiduj laboratoria Kitty Litter,custom_to_verify,Jason Only,True,No,Po misji fabularnej Tyrone
+36,Strangers & Freaks,Tyrone,3,2,Spin On This (Shut Down the Labs),Zakręć tym (Zamknij laboratoria),custom_to_verify,Jason Only,True,No,Trofeum: Spin On This!
+37,Strangers & Freaks,Papa Audacity,3,1,The Unknown Stuntman,Nieznany kaskader,custom_to_verify,Jason / Lucia,True,No,
+38,Strangers & Freaks,Papa Audacity,3,2,Trial by Tire,Próba opon,custom_to_verify,Jason / Lucia,True,No,
+39,Strangers & Freaks,Papa Audacity,3,3,"Quit Your Job, Sell Your House","Rzuć pracę, sprzedaj dom",custom_to_verify,Jason / Lucia,True,No,
+40,Strangers & Freaks,Papa Audacity,3,4,AudaCity Stunts,Kaskaderka AudaCity,custom_to_verify,Jason / Lucia,True,No,
+41,Strangers & Freaks,Papa Audacity,3,5,Catching a Whale,Złapać grubą rybę,custom_to_verify,Jason / Lucia,True,No,
+42,Strangers & Freaks,Papa Audacity,3,6,The Audacity (Attend the Launch Party),Zuchwałość (Impreza premierowa),custom_to_verify,Jason / Lucia,True,No,
+43,Strangers & Freaks,Dodos Rising,3,1,Bring Out the Chimp,Wyprowadź szympansa,custom_to_verify,Jason / Lucia,True,No,
+44,Strangers & Freaks,Dodos Rising,3,2,Sisters of the Sea,Siostry morza,custom_to_verify,Jason / Lucia,True,No,
+45,Strangers & Freaks,Dodos Rising,3,3,Twin Flames,Bliźniacze płomienie,custom_to_verify,Jason / Lucia,True,No,
+46,Strangers & Freaks,Dodos Rising,3,4,Dodo Rise,Powstanie Dodo,custom_to_verify,Jason / Lucia,True,No,
+47,Strangers & Freaks,Pilot Pete,4,1,The Last Mile: Passing the Torch,Ostatnia mila: Przekazanie pałeczki,custom_to_verify,Jason Only,True,No,
+48,Strangers & Freaks,Pilot Pete,4,2,The Last Mile: Backseat Pilot,Ostatnia mila: Pilot na tylnym siedzeniu,custom_to_verify,Jason Only,True,No,
+49,Strangers & Freaks,Pilot Pete,4,3,Pete's Deliveries: Southpoint Airfield,Dostawy Pete'a: Lotnisko Southpoint,custom_to_verify,Jason Only,True,No,
+50,Strangers & Freaks,Pilot Pete,4,4,Pete's Deliveries: Avery Allen & Co.,Dostawy Pete'a: Avery Allen & Co.,custom_to_verify,Jason Only,True,No,
+51,Strangers & Freaks,Pilot Pete,4,5,Deliver Packages,Dostarcz paczki,custom_to_verify,Jason Only,True,No,
+52,Strangers & Freaks,Eddie Acosta,4,1,Attend Eddie Acosta's Party,Weź udział w imprezie Eddiego Acosty,custom_to_verify,Solo Only,True,Solo Only,Jedź bez partnera
+53,Strangers & Freaks,Dr. Merle (No Flushers),4,1,The Final Flush,Ostateczne spłukanie,custom_to_verify,Jason / Lucia,True,No,Odblokowane po zebraniu 15 tagów No Flusher
+54,Strangers & Freaks,Freddie,4,1,Retest Freddie's Defenses,Przetestuj ponownie obronę Freddiego,custom_to_verify,Jason / Lucia,True,No,
+55,Optional Questline,Billy,2,1,Thrillbillies (Check Out the Mud Club),Thrillbillies (Sprawdź Mud Club),custom_to_verify,Jason / Lucia,False,No,
+56,Optional Questline,Billy,2,2,"Twist Wrist, Smash, Grab","Przekręć, rozbij, zgarnij",custom_to_verify,Jason / Lucia,False,No,
+57,Optional Questline,Billy,2,3,Mall Rats,Szczury z galerii handlowej,custom_to_verify,Solo Only,False,Solo Only,
+58,Optional Questline,Billy,2,4,The Impaler,Palownik (Ukradnij Impalera),custom_to_verify,Jason / Lucia,False,No,
+59,Optional Questline,Billy,2,5,Hometown Heroes,Lokalni bohaterowie,custom_to_verify,Jason / Lucia,False,No,Trofeum: The Lone Rider / Samotny jeździec
+60,Optional Questline,Andy (Cellerica),3,1,Climbing the Cellerichain (Part 1-3),Wspinaczka po szczeblach Cellerica (1-3),custom_to_verify,Lucia Only,False,No,
+61,Optional Questline,Andy (Cellerica),3,2,Pay the Cellerica Fee,Opłać składkę Cellerica,custom_to_verify,Lucia Only,False,No,
+62,Optional Questline,Andy (Cellerica),3,3,Peach! (Join the Cellerica Initiation),Brzoskwinia! (Inicjacja),custom_to_verify,Lucia Only,False,No,
+63,Optional Questline,Andy (Cellerica),3,4,Read the Label,Przeczytaj etykietę,custom_to_verify,Lucia Only,False,No,
+64,Optional Questline,Andy (Cellerica),3,5,Puff Puff Pass,Buch za buchem,custom_to_verify,Lucia Only,False,No,Trofeum: Road to Rehabilitation / Droga do resocjalizacji

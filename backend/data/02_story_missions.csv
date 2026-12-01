@@ -1,0 +1,94 @@
+mission_number,chapter_number,chapter_name_en,chapter_name_pl,mission_name_en,mission_name_pl,pl_translation_status,is_mandatory_91,playable_character,unlocks_or_trophy_notes_pl
+1,1,Just Like Paradise,Raj na ziemi,Prologue,Prolog,official,True,Lucia,
+2,1,Just Like Paradise,Raj na ziemi,Gone Fishing,Łowienie okazji,official,True,Jason,Trofeum: Just Like Paradise / Raj na ziemi
+3,1,Just Like Paradise,Raj na ziemi,Gear Up,Doposażenie,official,True,Jason,
+4,1,Just Like Paradise,Raj na ziemi,Just a Scratch,To się wyklepie,official,True,Jason,Odblokowuje warsztaty / Coastal Auto Care
+5,1,Just Like Paradise,Raj na ziemi,Lab Fees,Opłata laboratoryjna,official,True,Jason,
+6,1,Just Like Paradise,Raj na ziemi,Unwanted Attention,Niepotrzebna uwaga,official,True,Jason,
+7,1,Just Like Paradise,Raj na ziemi,Pipework,Przepychanie rury Mandy,official,True,Jason,
+8,1,Just Like Paradise,Raj na ziemi,Hey Arnold!,"Hej, Arnold",official,True,Jason,
+9,1,Just Like Paradise,Raj na ziemi,Island Dreams,Island Dreams,official_or_custom,True,Jason,Odblokowuje poszukiwanie wraków dla Kentona
+10,1,Just Like Paradise,Raj na ziemi,Feng Shui,Feng shui,official,True,Jason,
+11,1,Just Like Paradise,Raj na ziemi,Coming Home,Powrót do domu,official,True,Jason,Wyjście Lucii z więzienia
+12,1,Just Like Paradise,Raj na ziemi,Buck Me,Jak w banku,official,True,Jason & Lucia,Odblokowuje aplikację bankową BuckMe
+13,1,Just Like Paradise,Raj na ziemi,Clean Up After Donnie,Posprzątaj po Donniem,official,True,Jason,
+14,1,Just Like Paradise,Raj na ziemi,Down to Earth,Przyziemne sprawy,official,True,Jason & Lucia,
+15,1,Just Like Paradise,Raj na ziemi,Clear Skies,Czyste niebo,official,True,Jason,
+16,1,Just Like Paradise,Raj na ziemi,Day Release,Bez nadzoru,official,True,Jason & Lucia,
+17,1,Just Like Paradise,Raj na ziemi,Swamped,Grząski grunt,official,True,Jason,
+18,1,Just Like Paradise,Raj na ziemi,Don Gone,Don widzenia,official,True,Jason,
+19,1,Just Like Paradise,Raj na ziemi,Recalibration,Rekalibracja,official,True,Jason & Lucia,
+20,1,Just Like Paradise,Raj na ziemi,Tourist Trap,Pułapka dla turystów,official,True,Jason & Lucia,Uwaga: blokuje czasowo część zadań w Keys
+21,1,Just Like Paradise,Raj na ziemi,Home Sweet Home,Nie ma to jak w domu,official,True,Lucia,
+22,1,Just Like Paradise,Raj na ziemi,Discharge Time,Szybki wypis,official,True,Lucia,Kończy Rozdział 1; Trofeum: Paradise Lost / Raj utracony
+23,2,Paradise Lost,Raj utracony,What's in the Bag?,Co jest w torbie,official,True,Lucia,
+24,2,Paradise Lost,Raj utracony,Ambulance Chaser,Polowanie na karetkę,official,True,Lucia,"Zrób przed Slam Dunk, inaczej policja znajdzie karetkę"
+25,2,Paradise Lost,Raj utracony,Just Moved In,Świeżo po przeprowadzce,official,True,Lucia,
+26,2,Paradise Lost,Raj utracony,Girls' Trip,Babski wypad,official,True,Lucia,
+27,2,Paradise Lost,Raj utracony,Moses,Moses,official,True,Lucia,Odblokowuje kradzieże i rejestrację aut z nadajnikami
+28,2,Paradise Lost,Raj utracony,Painkiller Supplier,Dostawca leków,custom_to_verify,True,Lucia,W części źródeł jako Got Pills?
+29,2,Paradise Lost,Raj utracony,Slam Dunk,Wsad,custom_to_verify,True,Lucia,
+30,2,Paradise Lost,Raj utracony,Daily Driver,Auto na co dzień,custom_to_verify,True,Lucia,
+31,2,Paradise Lost,Raj utracony,Breakfast Run,Wypad na śniadanie,custom_to_verify,True,Lucia & Jason,Przywraca przełączanie postaci; Trofeum: Trust / Zaufanie
+32,2,Paradise Lost,Raj utracony,Coffee Break,Przerwa na kawę,official,True,Jason & Lucia,Odblokowuje lombardy oraz zlecenia łowieckie Breta
+33,2,Paradise Lost,Raj utracony,Afternoon Delight,Wieczór w Delights,official,True,Lucia & Jason,
+34,2,Paradise Lost,Raj utracony,Checking Out,Wymeldowanie,official,True,Jason & Lucia,Wymaga 15 000 $; kończy Rozdział 2
+35,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Welcome to Vice City,Witamy w Vice City,official,True,Jason & Lucia,Trofeum: T**s Ass Drug Money
+36,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Dealer's Choice,Wybór dilera,custom_to_verify,True,Jason,
+37,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Meet the Heders,Spotkanie z Hederami,custom_to_verify,True,Jason & Lucia,Odblokowuje Cut-off Tool do kontenerów SCOOP
+38,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Dubious Provenance,Wątpliwe pochodzenie,custom_to_verify,True,Jason & Lucia,
+39,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Mami Knows Best,Mama wie najlepiej,custom_to_verify,True,Lucia,
+40,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",South Leonida Real Estate,Nieruchomości Południowej Leonidy,custom_to_verify,True,Lucia,
+41,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Tyrone,Tyrone,official,True,Jason,Odblokowuje wątek poboczny Tyrone'a
+42,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru","Here, Kitty Kitty","Kici, kici",custom_to_verify,True,Jason,
+43,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Car Service,Serwis samochodowy,custom_to_verify,True,Lucia,
+44,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Top Billing,Główna gwiazda,custom_to_verify,True,Jason & Lucia,
+45,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Boobie Time,Czas dla Boobiego,custom_to_verify,True,Jason,
+46,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",First Impressions,Pierwsze wrażenie,custom_to_verify,True,Jason & Lucia,
+47,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Caught Slipping,Przyczajeni,custom_to_verify,True,Jason & Lucia,
+48,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Crosstown Traffic,Przeprawa przez Crosstown,official,True,Jason & Lucia,Dwa oddzielne spotkania przygotowawcze
+49,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Credit Check,Zdolności kredytowe,official,True,Jason & Lucia,"Odblokowuje Dye Pack Jammer, 14 małych banków i 7 pożyczkówek"
+50,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru","Clonin' Keys, Makin' Gs",Ukradnij Zorrusso dla Randy'ego,official,True,Jason & Lucia,Odblokowuje listę aut Randy'ego
+51,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Sinfrontera National Bank,Bank krajowy Sinfrontera,official,True,Jason & Lucia,Rozpoznanie przed napadem
+52,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Security Expert,Ekspert od zabezpieczeń,custom_to_verify,True,Jason & Lucia,
+53,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Ride or Die,Na śmierć i życie,custom_to_verify,True,Jason,
+54,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Company Property,Własność firmy,custom_to_verify,True,Jason & Lucia,
+55,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",The Missing Link,Brakujące ogniwo,custom_to_verify,True,Lucia,
+56,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Safe Word,Hasło bezpieczeństwa,custom_to_verify,True,Lucia,
+57,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Cooties,Wszawica,custom_to_verify,True,Lucia,
+58,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Bricked Up,Zamurowani,custom_to_verify,True,Jason & Lucia,
+59,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",Hidden Charges,Ukryte ładunki,custom_to_verify,True,Jason & Lucia,
+60,3,"Tits, Ass, Drug Money","C**e, dupa, hajs z towaru",The Cartel Heist,Skok na kartel,custom_to_verify,True,Jason & Lucia,Finał Rozdziału 3; Trofeum: Break the Bank / Rozbić bank
+61,4,"Vice City, Baby","Vice City, skarbie!",Ocean Beach,Ocean Beach,official,True,Jason & Lucia,"Trofeum: Vice City, Baby! / Vice City, skarbie!"
+62,4,"Vice City, Baby","Vice City, skarbie!",Another Life,Inne życie,custom_to_verify,True,Lucia,
+63,4,"Vice City, Baby","Vice City, skarbie!",Company Cars,Auta służbowe,custom_to_verify,True,Jason & Lucia,
+64,4,"Vice City, Baby","Vice City, skarbie!",Lawyer Up,Czas na prawnika,custom_to_verify,True,Jason & Lucia,Poznanie Abe'a Gonzaleza
+65,4,"Vice City, Baby","Vice City, skarbie!",Party Hard,Ostra impreza,custom_to_verify,True,Jason & Lucia,
+66,4,"Vice City, Baby","Vice City, skarbie!",Heavy Lifting,Ciężka robota,custom_to_verify,True,Jason & Lucia,
+67,4,"Vice City, Baby","Vice City, skarbie!",Photo/Shoot,Sesja / Strzelanina,custom_to_verify,True,Jason & Lucia,
+68,4,"Vice City, Baby","Vice City, skarbie!",Making Gainz,Robienie masy,custom_to_verify,True,Lucia,
+69,4,"Vice City, Baby","Vice City, skarbie!",Watch It,Uważaj,custom_to_verify,True,Jason,
+70,4,"Vice City, Baby","Vice City, skarbie!",Cash Injections,Zastrzyki gotówki,custom_to_verify,True,Lucia,
+71,4,"Vice City, Baby","Vice City, skarbie!",Amateur Hour,Amatorzczyzna,custom_to_verify,True,Lucia,
+72,4,"Vice City, Baby","Vice City, skarbie!",Dirty Work,Brudna robota,custom_to_verify,True,Lucia & Jason,
+73,4,"Vice City, Baby","Vice City, skarbie!",Too Much Baggage,Za dużo bagażu,custom_to_verify,True,Jason,
+74,4,"Vice City, Baby","Vice City, skarbie!",Adventures in Babysitting,Przygody z niańką,custom_to_verify,True,Jason,
+75,4,"Vice City, Baby","Vice City, skarbie!",Fresh Evidence,Świeże dowody,custom_to_verify,True,Jason,
+76,4,"Vice City, Baby","Vice City, skarbie!",Power Play,Gra o władzę,custom_to_verify,True,Jason & Lucia,
+77,4,"Vice City, Baby","Vice City, skarbie!",Child's Play,Dziecinna igraszka,custom_to_verify,True,Jason & Lucia,Trofeum: Family Matters / Sprawy rodzinne
+78,4,"Vice City, Baby","Vice City, skarbie!",Headliners,Gwiazdy wieczoru,custom_to_verify,True,Jason & Lucia,Trofeum: DWNFALL / DWNPLASK
+79,4,"Vice City, Baby","Vice City, skarbie!",Close Surveillance,Ścisła obserwacja,custom_to_verify,True,Jason,
+80,4,"Vice City, Baby","Vice City, skarbie!",Delivery Method,Metoda dostawy,custom_to_verify,True,Jason,
+81,4,"Vice City, Baby","Vice City, skarbie!",Team Building,Integracja zespołu,custom_to_verify,True,Lucia,
+82,4,"Vice City, Baby","Vice City, skarbie!",Fully Catered,Pełny catering,custom_to_verify,True,Jason & Lucia,
+83,4,"Vice City, Baby","Vice City, skarbie!",VCIA Takedown,Skok na VCIA,custom_to_verify,True,Jason & Lucia,Trofeum: Hi-Jacked / Porwanie siłowe
+84,4,"Vice City, Baby","Vice City, skarbie!",Sunset,Zachód słońca,custom_to_verify,True,Jason & Lucia,
+85,4,"Vice City, Baby","Vice City, skarbie!",Starting From Zero,Zaczynając od zera,custom_to_verify,True,Jason & Lucia,"Finał Rozdziału 4; Trofeum: Top Of The World, Ma / Na szczycie świata"
+86,5,"Top of the World, Ma",Na szczycie świata,Bird in the Hand,Ptaszek w garści,official,True,Jason & Lucia,
+87,5,"Top of the World, Ma",Na szczycie świata,Taking Liberties,Kiedy nikogo nie ma w domu…,official,True,Jason & Lucia,
+88,5,"Top of the World, Ma",Na szczycie świata,Doggie Bag,Psu na budę,official,True,Jason & Lucia,
+89,5,"Top of the World, Ma",Na szczycie świata,VC Baby,"VC, dziecinko!",official,True,Jason & Lucia,Wybór: pomóc Mattii lub odmówić
+90,5,"Top of the World, Ma",Na szczycie świata,Operation Savage Glory,Operacja Dzika Chwała,official,True,Jason & Lucia,Trofeum: Snow Storm / Burza śnieżna
+91,5,"Top of the World, Ma",Na szczycie świata,Protective Custody,Pod ochroną,official,True,Jason & Lucia,Punkt bez powrotu przed finałem - zrób ręczny zapis!
+92,5,"Top of the World, Ma",Na szczycie świata,The End of the Road,Koniec drogi,official,True,Jason & Lucia,Finał gry (3 zakończenia); Trofeum: You Gotta Know When to Get Off
+93,5,"Top of the World, Ma",Na szczycie świata,Honest Abe (Story Task),Uczciwy Abe,custom_to_verify,False,Jason & Lucia,Opcjonalnie liczone zadanie fabularne (przelew 150 000 $ przez BuckMe)

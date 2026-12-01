@@ -10,6 +10,7 @@ from app.schemas import (
     WeaponAttachmentExportSchema,
     WeaponExportSchema,
 )
+from scripts.seed import format_dpad_sequence
 
 
 def test_attachment_effective_price_uses_default_when_override_is_none() -> None:
@@ -166,8 +167,18 @@ def test_weapon_export_schema_orders_attachments_and_validates_bounds() -> None:
         )
 
 
-def test_other_entity_export_schemas_validate_constraints() -> None:
-    """Vehicle, ProgressItem, Cheat, and Business schemas validate valid and invalid inputs."""
+def test_format_dpad_sequence_normalizes_symbols_and_tba() -> None:
+    """format_dpad_sequence maps directional and face buttons to visual symbols."""
+    assert format_dpad_sequence("U, R, D, L, Triangle, Circle, Square, X") == (
+        "↑, →, ↓, ←, △, ○, □, ✕"
+    )
+    assert format_dpad_sequence("G, P, D, L") == "↑, →, ↓, ←"
+    assert format_dpad_sequence("TBA") is None
+    assert format_dpad_sequence("") is None
+
+
+def test_real_entity_export_schemas_validate_constraints() -> None:
+    """Vehicle, ProgressItem, Cheat, and Business schemas validate real and invalid inputs."""
     vehicle = VehicleExportSchema(
         id=1,
         slug="pegassi-zenith-rs",
@@ -186,23 +197,33 @@ def test_other_entity_export_schemas_validate_constraints() -> None:
 
     progress_item = ProgressItemExportSchema(
         id=1,
-        slug="story-welcome-to-leonida",
-        category="story_mission",
-        title_en="Welcome to Leonida",
-        title_pl="Witamy w Leonidzie",
-        sort_order=10,
+        slug="trophy-1-vice-got-a-price",
+        category="trophies_checklist",
+        subcategory="Trophy",
+        title_en="Vice Got a Price!",
+        title_pl="Vice ma swoją cenę!",
+        required_for_100=False,
+        required_for_platinum=True,
+        trophy_grade="Platinum",
+        sort_order=1,
     )
-    assert progress_item.required_for_100 is True
+    assert progress_item.required_for_platinum is True
 
     cheat = CheatExportSchema(
         id=1,
-        slug="invincibility-5-min",
-        category="player",
-        effect_en="Invincibility (5 Minutes)",
-        effect_pl="Nieśmiertelność (5 minut)",
-        code_pc="PAINKILLER",
+        slug="cheat-1-250-000",
+        category="Character & Money",
+        name_en="$250,000",
+        name_pl="250 000 $",
+        effect_en="Adds $250,000 to your cash balance.",
+        effect_pl="Dodaje 250 000 $",
+        unlock_requirement_en="Complete the main story",
+        unlock_requirement_pl="Ukończ główny wątek fabularny",
+        dpad_sequence="↑, →, ↓, ←, ↑, ←, ↓, →",
+        verification_status="verified",
     )
     assert cheat.disables_trophies is True
+    assert cheat.disables_saving is True
 
     business = BusinessExportSchema(
         id=1,
@@ -219,13 +240,12 @@ def test_other_entity_export_schemas_validate_constraints() -> None:
     assert business.hourly_income == 115000
 
     with pytest.raises(ValidationError):
-        VehicleExportSchema(
-            id=2,
-            slug="bad-vehicle",
-            manufacturer="Test",
-            model_name="Zero",
-            vehicle_class="super",
-            dealership="street_only",
-            top_speed_mph=100.0,
-            seats=0,
+        CheatExportSchema(
+            id=99,
+            slug="bad-cheat",
+            category="Invalid Category",  # type: ignore[arg-type]
+            name_en="Bad",
+            name_pl="Zły",
+            effect_en="Bad",
+            effect_pl="Zły",
         )
