@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertTriangle,
   Award,
   Check,
   Copy,
   Download,
+  Lock,
   RotateCcw,
   Search,
   Share2,
@@ -15,11 +16,27 @@ import { formatMessage, getTranslations, pickLocalized, type Locale } from "@/i1
 import {
   decodeSyncCode,
   encodeSyncCode,
-  loadCompletedIds,
-  saveCompletedIds,
+  loadCompletedState,
+  saveCompletedState,
+  type CompletionMap,
 } from "@/lib/trackerSync";
+import {
+  buildTrackerSyncGraph,
+  completionMapToIds,
+  computeToggleWithSources,
+  getItemSubProgress,
+  getTrackerDisplaySortOrder,
+  HONEST_ABE_ITEM_ID,
+  isStrictAutoOnlyParent,
+  matchesTrackerTab,
+  parse100Weight,
+  reconcileDerivedUpwardMap,
+  TRACKER_TAB_ORDER,
+  type SubProgressInfo,
+  type TrackerTab,
+} from "@/lib/trackerSyncRules";
 import { cn } from "@/lib/utils";
-import type { ProgressCategory, ProgressItem } from "@/types/data";
+import type { ProgressItem } from "@/types/data";
 
 interface ProgressTrackerProps {
   items: ProgressItem[];
@@ -28,16 +45,52 @@ interface ProgressTrackerProps {
 
 type StatusFilter = "all" | "completed" | "remaining";
 
-const CATEGORY_ORDER: readonly ("all" | ProgressCategory)[] = [
-  "all",
-  "trophies_checklist",
-  "story_missions",
-  "side_quests",
-  "banks",
-  "collectibles",
-];
-
 const STATUS_OPTIONS: readonly StatusFilter[] = ["all", "completed", "remaining"];
+
+function formatSubProgressLabel(
+  info: SubProgressInfo,
+  subUi: Record<string, string>,
+): string {
+  switch (info.kind) {
+    case "meditationSpots":
+      return formatMessage(subUi.meditationSpots, {
+        done: info.done,
+        total: info.total,
+        sessions: info.sessionsDone ?? 0,
+        totalSessions: info.sessionsTotal ?? 0,
+      });
+    case "chapterMissions":
+      return formatMessage(subUi.chapterMissions, {
+        done: info.done,
+        total: info.total,
+        num: info.chapterNum ?? 1,
+      });
+    case "cardSets":
+    case "treasureSets":
+    case "sfQuestlines":
+    case "optionalTasks":
+      return formatMessage(subUi[info.kind], {
+        done: info.done,
+        total: info.total,
+        target: info.target ?? info.total,
+      });
+    default:
+      return formatMessage(subUi[info.kind], {
+        done: info.done,
+        total: info.total,
+      });
+  }
+}
+
+function translateMetaValue(
+  map: Record<string, string>,
+  raw: string | null | undefined,
+): string | null {
+  if (!raw) {
+    return null;
+  }
+  return map[raw] ?? raw;
+}
 
 function getTrophyGradeStyle(grade: string): string {
   switch (grade) {
@@ -56,12 +109,13 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   const t = getTranslations(locale);
   const ui = t.modules.tracker.ui;
 
+  const graph = useMemo(() => buildTrackerSyncGraph(items), [items]);
   const validIds = useMemo(() => new Set(items.map((item) => item.id)), [items]);
 
   const [hydrated, setHydrated] = useState(false);
-  const [completedIds, setCompletedIds] = useState<number[]>([]);
+  const [completedMap, setCompletedMap] = useState<CompletionMap>({});
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<"all" | ProgressCategory>("all");
+  const [activeTab, setActiveTab] = useState<TrackerTab>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [missableOnly, setMissableOnly] = useState(false);
 
@@ -72,61 +126,100 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   } | null>(null);
   const [copied, setCopied] = useState(false);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [pendingCascade, setPendingCascade] = useState<{
+    itemName: string;
+    addedCount: number;
+    nextMap: CompletionMap;
+  } | null>(null);
+  const [undoToast, setUndoToast] = useState<{
+    previousMap: CompletionMap;
+    count: number;
+  } | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const undoTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    setCompletedIds(loadCompletedIds(validIds));
+    const loadedMap = loadCompletedState(validIds);
+    setCompletedMap(reconcileDerivedUpwardMap(loadedMap, graph));
     setHydrated(true);
     return () => {
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
+      if (undoTimerRef.current !== null) {
+        window.clearTimeout(undoTimerRef.current);
+      }
     };
-  }, [validIds]);
+  }, [validIds, graph]);
 
+  useEffect(() => {
+    if (!pendingCascade) {
+      return;
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setPendingCascade(null);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [pendingCascade]);
+
+  const completedIds = useMemo(() => completionMapToIds(completedMap), [completedMap]);
   const completedSet = useMemo(() => new Set(completedIds), [completedIds]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<ProgressCategory, number> = {
-      trophies_checklist: 0,
-      story_missions: 0,
-      side_quests: 0,
-      banks: 0,
+  const tabCounts = useMemo(() => {
+    const counts: Record<TrackerTab, number> = {
+      all: graph.actionableItems.length,
+      checklist_100: graph.checklist100Items.length,
+      trophies: graph.trophyItems.length,
+      story_missions: graph.storyMandatoryItems.length,
+      side_quests: graph.sideQuestItems.length,
+      banks: graph.banksItems.length,
       collectibles: 0,
     };
     for (const item of items) {
-      counts[item.category] += 1;
+      if (item.category === "collectibles") {
+        counts.collectibles += 1;
+      }
     }
     return counts;
-  }, [items]);
+  }, [items, graph]);
 
   const progressStats = useMemo(() => {
-    const req100Items = items.filter((item) => item.required_for_100);
-    const req100Done = req100Items.filter((item) => completedSet.has(item.id)).length;
-    const req100Total = req100Items.length;
-    const req100Pct = req100Total > 0 ? Math.round((req100Done / req100Total) * 100) : 0;
+    const req100Done = graph.checklist100Items.filter((item) => completedSet.has(item.id)).length;
+    const req100Total = graph.checklist100Items.length;
+    const rawWeight = graph.concrete100Items.reduce((sum, item) => {
+      if (!completedSet.has(item.id)) {
+        return sum;
+      }
+      return sum + parse100Weight(item.weight_100_percent);
+    }, 0);
+    const req100WeightPct = Math.min(100, Math.round(rawWeight));
 
-    const platItems = items.filter((item) => item.required_for_platinum);
-    const platDone = platItems.filter((item) => completedSet.has(item.id)).length;
-    const platTotal = platItems.length;
+    const platDone = graph.trophyItems.filter((item) => completedSet.has(item.id)).length;
+    const platTotal = graph.trophyItems.length;
     const platPct = platTotal > 0 ? Math.round((platDone / platTotal) * 100) : 0;
 
-    const allTotal = items.length;
-    const allDone = completedIds.length;
-    const allPct = allTotal > 0 ? Math.round((allDone / allTotal) * 100) : 0;
+    const actionableDone = graph.actionableItems.filter((item) =>
+      completedSet.has(item.id),
+    ).length;
+    const actionableTotal = graph.actionableItems.length;
+    const actionablePct =
+      actionableTotal > 0 ? Math.round((actionableDone / actionableTotal) * 100) : 0;
 
     return {
       req100Done,
       req100Total,
-      req100Pct,
+      req100WeightPct,
       platDone,
       platTotal,
       platPct,
-      allDone,
-      allTotal,
-      allPct,
+      actionableDone,
+      actionableTotal,
+      actionablePct,
     };
-  }, [items, completedSet, completedIds.length]);
+  }, [graph, completedSet]);
 
   const syncCode = useMemo(() => {
     if (!hydrated) {
@@ -138,9 +231,9 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   const filteredItems = useMemo(() => {
     const query = search.trim().toLowerCase();
     return [...items]
-      .sort((a, b) => a.sort_order - b.sort_order || a.id - b.id)
+      .sort((a, b) => getTrackerDisplaySortOrder(a) - getTrackerDisplaySortOrder(b) || a.id - b.id)
       .filter((item) => {
-        if (category !== "all" && item.category !== category) {
+        if (!matchesTrackerTab(item, activeTab)) {
           return false;
         }
         const isDone = completedSet.has(item.id);
@@ -162,34 +255,111 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           item.description_en ?? "",
           item.description_pl ?? "",
           item.subcategory ?? "",
+          translateMetaValue(ui.metadata.subcategories, item.subcategory) ?? "",
           item.region ?? "",
+          translateMetaValue(ui.metadata.regions, item.region) ?? "",
           item.chapter_name_en ?? "",
           item.chapter_name_pl ?? "",
           item.quest_giver ?? "",
           item.district ?? "",
           item.county ?? "",
           item.unlock_mission ?? "",
+          translateMetaValue(ui.metadata.timeSensitiveNotes, item.time_sensitive_note) ?? "",
+          translateMetaValue(ui.metadata.trophyGrades, item.trophy_grade) ?? "",
+          item.id === HONEST_ABE_ITEM_ID ? ui.honestAbeChapterLabel : "",
+          item.id === HONEST_ABE_ITEM_ID ? ui.honestAbeDescription : "",
         ]
           .join(" ")
           .toLowerCase();
         return searchableText.includes(query);
       });
-  }, [items, category, statusFilter, missableOnly, search, completedSet]);
+  }, [
+    items,
+    activeTab,
+    statusFilter,
+    missableOnly,
+    search,
+    completedSet,
+    ui.metadata,
+    ui.honestAbeChapterLabel,
+    ui.honestAbeDescription,
+  ]);
 
-  function updateCompleted(nextIds: number[]) {
-    setCompletedIds(nextIds);
-    saveCompletedIds(nextIds);
+  function clearUndoToast() {
+    if (undoTimerRef.current !== null) {
+      window.clearTimeout(undoTimerRef.current);
+      undoTimerRef.current = null;
+    }
+    setUndoToast(null);
+  }
+
+  function updateCompletedMap(nextMap: CompletionMap) {
+    setCompletedMap(nextMap);
+    saveCompletedState(nextMap);
+  }
+
+  function commitCascadeMap(
+    previousMap: CompletionMap,
+    nextMap: CompletionMap,
+    addedAutoCount: number,
+  ) {
+    updateCompletedMap(nextMap);
+    setSyncAlert(null);
+
+    if (addedAutoCount > 2) {
+      if (undoTimerRef.current !== null) {
+        window.clearTimeout(undoTimerRef.current);
+      }
+      setUndoToast({ previousMap: { ...previousMap }, count: addedAutoCount });
+      undoTimerRef.current = window.setTimeout(() => {
+        setUndoToast(null);
+        undoTimerRef.current = null;
+      }, 8000);
+    } else {
+      clearUndoToast();
+    }
   }
 
   function handleToggleItem(id: number) {
-    const next = new Set(completedIds);
-    if (next.has(id)) {
-      next.delete(id);
-    } else {
-      next.add(id);
+    const { nextMap, addedAutoIds, willCheck } = computeToggleWithSources(
+      completedMap,
+      id,
+      graph,
+    );
+    if (nextMap === completedMap) {
+      return;
     }
-    updateCompleted(Array.from(next).sort((a, b) => a - b));
-    setSyncAlert(null);
+
+    if (willCheck && addedAutoIds.length > 15) {
+      const targetItem = graph.itemsById.get(id);
+      const itemName = targetItem
+        ? pickLocalized(locale, targetItem.title_en, targetItem.title_pl)
+        : `#${id}`;
+      setPendingCascade({
+        itemName,
+        addedCount: addedAutoIds.length,
+        nextMap,
+      });
+      return;
+    }
+
+    commitCascadeMap(completedMap, nextMap, addedAutoIds.length);
+  }
+
+  function handleConfirmPendingCascade() {
+    if (!pendingCascade) {
+      return;
+    }
+    commitCascadeMap(completedMap, pendingCascade.nextMap, pendingCascade.addedCount);
+    setPendingCascade(null);
+  }
+
+  function handleUndoCascade() {
+    if (!undoToast) {
+      return;
+    }
+    updateCompletedMap(undoToast.previousMap);
+    clearUndoToast();
   }
 
   async function handleCopySyncCode() {
@@ -223,7 +393,13 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
       return;
     }
 
-    updateCompleted(result.ids);
+    const importedMap: CompletionMap = {};
+    for (const id of result.ids) {
+      importedMap[id] = "manual";
+    }
+    updateCompletedMap(reconcileDerivedUpwardMap(importedMap, graph));
+    clearUndoToast();
+    setPendingCascade(null);
     setImportInput("");
     setSyncAlert({
       type: "success",
@@ -238,7 +414,9 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   }
 
   function handleConfirmReset() {
-    updateCompleted([]);
+    updateCompletedMap({});
+    clearUndoToast();
+    setPendingCascade(null);
     setConfirmingReset(false);
     setSyncAlert({
       type: "success",
@@ -248,42 +426,52 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   function resetFilters() {
     setSearch("");
-    setCategory("all");
+    setActiveTab("all");
     setStatusFilter("all");
     setMissableOnly(false);
   }
 
   const hasActiveFilters =
     search !== "" ||
-    category !== "all" ||
+    activeTab !== "all" ||
     statusFilter !== "all" ||
     missableOnly;
+
+  const currentTabTotal = tabCounts[activeTab];
 
   const progressBars = [
     {
       key: "100",
       title: ui.completion100Title,
-      done: hydrated ? progressStats.req100Done : 0,
-      total: progressStats.req100Total,
-      pct: hydrated ? progressStats.req100Pct : 0,
+      pct: hydrated ? progressStats.req100WeightPct : 0,
+      subtitle: formatMessage(ui.progressCount100, {
+        done: hydrated ? progressStats.req100Done : 0,
+        total: progressStats.req100Total,
+        weightPct: hydrated ? progressStats.req100WeightPct : 0,
+      }),
       badgeClass: "bg-[#14B8A6] text-[#18181B]",
       fillClass: "bg-[#14B8A6]",
     },
     {
       key: "platinum",
       title: ui.platinumProgressTitle,
-      done: hydrated ? progressStats.platDone : 0,
-      total: progressStats.platTotal,
       pct: hydrated ? progressStats.platPct : 0,
+      subtitle: formatMessage(ui.platinumProgressCount, {
+        done: hydrated ? progressStats.platDone : 0,
+        total: progressStats.platTotal,
+      }),
       badgeClass: "bg-[#F59E0B] text-[#18181B]",
       fillClass: "bg-[#F59E0B]",
     },
     {
       key: "overall",
       title: ui.overallProgressTitle,
-      done: hydrated ? progressStats.allDone : 0,
-      total: progressStats.allTotal,
-      pct: hydrated ? progressStats.allPct : 0,
+      pct: hydrated ? progressStats.actionablePct : 0,
+      subtitle: formatMessage(ui.progressCount, {
+        done: hydrated ? progressStats.actionableDone : 0,
+        total: progressStats.actionableTotal,
+        pct: hydrated ? progressStats.actionablePct : 0,
+      }),
       badgeClass: "bg-[#FF3B7F] text-[#FFFFFF]",
       fillClass: "bg-[#FF3B7F]",
     },
@@ -291,7 +479,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   return (
     <div className="space-y-4">
-      {/* Triple Progress Bars: 100%, Platinum, Overall (299) */}
+      {/* Triple Progress Bars: 100% Completion (35), Platinum Trophy (55), Actionable (280) */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {progressBars.map((bar) => (
           <div key={bar.key} className="editorial-panel p-4 space-y-2">
@@ -321,13 +509,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                 style={{ width: `${bar.pct}%` }}
               />
             </div>
-            <div className="font-mono-num text-[11px] text-[#52525B]">
-              {formatMessage(ui.progressCount, {
-                done: bar.done,
-                total: bar.total,
-                pct: bar.pct,
-              })}
-            </div>
+            <div className="font-mono-num text-[11px] text-[#52525B]">{bar.subtitle}</div>
           </div>
         ))}
       </div>
@@ -395,19 +577,16 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           role="group"
           aria-label={t.modules.tracker.columns.category}
         >
-          {CATEGORY_ORDER.map((cat) => {
-            const label =
-              cat === "all"
-                ? ui.categories.all
-                : `${ui.categories[cat]} (${categoryCounts[cat]})`;
+          {TRACKER_TAB_ORDER.map((tab) => {
+            const label = `${ui.tabs[tab]} (${tabCounts[tab]})`;
             return (
               <button
-                key={cat}
+                key={tab}
                 type="button"
-                onClick={() => setCategory(cat)}
+                onClick={() => setActiveTab(tab)}
                 className={cn(
                   "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
-                  category === cat
+                  activeTab === tab
                     ? "bg-[#18181B] text-[#F5F3EE]"
                     : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
                 )}
@@ -422,7 +601,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           <span>
             {formatMessage(ui.showingCount, {
               shown: filteredItems.length,
-              total: items.length,
+              total: currentTabTotal,
             })}
           </span>
           {hasActiveFilters && (
@@ -455,17 +634,92 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           <div className="divide-y divide-[#18181B]/25">
             {filteredItems.map((item) => {
               const isDone = hydrated && completedSet.has(item.id);
+              const isHonestAbe = item.id === HONEST_ABE_ITEM_ID;
               const title = pickLocalized(locale, item.title_en, item.title_pl);
-              const description = pickLocalized(
-                locale,
-                item.description_en,
-                item.description_pl,
-              );
+              const description = isHonestAbe
+                ? ui.honestAbeDescription
+                : pickLocalized(locale, item.description_en, item.description_pl);
               const chapterName = pickLocalized(
                 locale,
                 item.chapter_name_en,
                 item.chapter_name_pl,
               );
+              const trophyGradeLabel = translateMetaValue(
+                ui.metadata.trophyGrades,
+                item.trophy_grade,
+              );
+              const playableCharacterLabel = translateMetaValue(
+                ui.metadata.playableCharacters,
+                item.playable_character,
+              );
+              const timeSensitiveLabel = translateMetaValue(
+                ui.metadata.timeSensitiveNotes,
+                item.time_sensitive_note,
+              );
+              const platinumNoteLabel = translateMetaValue(
+                ui.metadata.platinumNotes,
+                item.required_for_platinum_note,
+              );
+              const completion100NoteLabel = translateMetaValue(
+                ui.metadata.completion100Notes,
+                item.required_for_100_note,
+              );
+              const weightLabel = translateMetaValue(
+                ui.metadata.weights,
+                item.weight_100_percent,
+              );
+              const regionLabel = translateMetaValue(ui.metadata.regions, item.region);
+              const storyMissionNumber =
+                item.category === "story_missions"
+                  ? (graph.storyMandatoryIndexById.get(item.id) ?? null)
+                  : null;
+              const isStrictLocked = isStrictAutoOnlyParent(item.id);
+              const strictHintMap = ui.strictParentHints as Record<string, string>;
+              const strictHint = isStrictLocked
+                ? (strictHintMap[String(item.id)] ?? ui.autoMetaHint)
+                : null;
+              const subProgress = getItemSubProgress(item.id, completedSet, graph);
+              const subProgressText = subProgress
+                ? formatSubProgressLabel(subProgress, ui.subProgress)
+                : null;
+              const isAutoSyncedComplete =
+                isDone && subProgress !== null && item.category === "trophies_checklist";
+
+              const metaEntries: Array<{ key: string; text: string }> = [];
+              if (platinumNoteLabel) {
+                metaEntries.push({
+                  key: "plat",
+                  text: `${ui.platinumLabel}: ${platinumNoteLabel}`,
+                });
+              }
+              if (completion100NoteLabel) {
+                metaEntries.push({
+                  key: "req100",
+                  text: `${ui.required100Label}: ${completion100NoteLabel}`,
+                });
+              }
+              if (weightLabel) {
+                metaEntries.push({
+                  key: "weight",
+                  text: `${ui.weightLabel}: ${weightLabel}`,
+                });
+              }
+              if (regionLabel) {
+                metaEntries.push({
+                  key: "region",
+                  text: regionLabel,
+                });
+              }
+
+              const isPlatinumMainTrophy = item.trophy_grade === "Platinum";
+              const typeBadgeLabel = isHonestAbe
+                ? ui.categories.side_quests
+                : item.category === "trophies_checklist"
+                  ? isPlatinumMainTrophy
+                    ? ui.platinumCardBadge
+                    : translateMetaValue(ui.metadata.subcategories, item.subcategory) ??
+                      ui.tabs.trophies
+                  : ui.categories[item.category];
 
               return (
                 <button
@@ -473,35 +727,54 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                   type="button"
                   role="checkbox"
                   aria-checked={isDone}
+                  aria-disabled={isStrictLocked ? true : undefined}
+                  title={strictHint ?? undefined}
                   onClick={() => handleToggleItem(item.id)}
                   className={cn(
                     "w-full p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
+                    isStrictLocked && "cursor-default",
                     isDone
                       ? "bg-[#EBE8E0] hover:bg-[#E4E0D5]"
-                      : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
+                      : isStrictLocked
+                        ? "bg-[#FFFFFF]"
+                        : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
                   )}
                 >
                   <span
                     className={cn(
                       "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
                       isDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
+                      isStrictLocked && !isDone && "bg-[#EBE8E0]",
                     )}
                     aria-hidden="true"
                   >
-                    {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                    {isDone ? (
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                    ) : isStrictLocked ? (
+                      <Lock className="h-3 w-3 text-[#52525B]" />
+                    ) : null}
                   </span>
 
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono-num text-[11px] font-bold text-[#52525B]">
-                        #{item.id}
+                      {storyMissionNumber !== null && (
+                        <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                          {formatMessage(ui.missionNumberLabel, { num: storyMissionNumber })}
+                        </span>
+                      )}
+
+                      <span
+                        className={cn(
+                          "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                          isPlatinumMainTrophy
+                            ? "bg-[#14B8A6] text-[#18181B]"
+                            : "bg-[#F5F3EE] text-[#18181B]",
+                        )}
+                      >
+                        {typeBadgeLabel}
                       </span>
 
-                      <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                        {ui.categories[item.category]}
-                      </span>
-
-                      {item.trophy_grade && (
+                      {trophyGradeLabel && item.trophy_grade && !isPlatinumMainTrophy && (
                         <span
                           className={cn(
                             "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
@@ -509,26 +782,55 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                           )}
                         >
                           <Award className="h-3 w-3" />
-                          <span>{item.trophy_grade}</span>
+                          <span>{trophyGradeLabel}</span>
                         </span>
                       )}
 
-                      {item.required_for_100 && (
+                      {item.required_for_100 && item.category !== "trophies_checklist" && (
                         <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
                           {ui.requiredBadge}
                         </span>
                       )}
 
-                      {item.chapter_number !== null && (
-                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {formatMessage(ui.chapterLabel, { num: item.chapter_number })}
-                          {chapterName ? ` · ${chapterName}` : ""}
+                      {subProgressText && (
+                        <span
+                          className={cn(
+                            "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                            isAutoSyncedComplete
+                              ? "bg-[#14B8A6] text-[#18181B]"
+                              : "bg-[#FFFFFF] text-[#18181B]",
+                          )}
+                        >
+                          {subProgressText}
                         </span>
                       )}
 
-                      {item.playable_character && (
+                      {isAutoSyncedComplete ? (
+                        <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                          {ui.autoSyncedBadge}
+                        </span>
+                      ) : (
+                        isStrictLocked && (
+                          <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                            <Lock className="h-3 w-3" />
+                            <span>{ui.strictParentBadge}</span>
+                          </span>
+                        )
+                      )}
+
+                      {item.chapter_number !== null && (
+                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                          {isHonestAbe
+                            ? ui.honestAbeChapterLabel
+                            : `${formatMessage(ui.chapterLabel, { num: item.chapter_number })}${
+                                chapterName ? ` · ${chapterName}` : ""
+                              }`}
+                        </span>
+                      )}
+
+                      {playableCharacterLabel && (
                         <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {item.playable_character}
+                          {playableCharacterLabel}
                         </span>
                       )}
 
@@ -556,10 +858,15 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                         </span>
                       )}
 
-                      {(item.is_missable || item.time_sensitive_note) && (
-                        <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                          <AlertTriangle className="h-3 w-3" />
-                          <span>{item.time_sensitive_note ?? ui.missableBadge}</span>
+                      {(item.is_missable || timeSensitiveLabel) && (
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]",
+                            item.is_missable ? "bg-[#F59E0B]" : "bg-[#EBE8E0]",
+                          )}
+                        >
+                          {item.is_missable && <AlertTriangle className="h-3 w-3" />}
+                          <span>{timeSensitiveLabel ?? ui.missableBadge}</span>
                         </span>
                       )}
                     </div>
@@ -573,27 +880,18 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                       {title}
                     </h3>
 
-                    {(item.required_for_platinum_note ||
-                      item.required_for_100_note ||
-                      item.weight_100_percent ||
-                      item.region) && (
-                      <div className="flex flex-wrap gap-x-3 gap-y-1 font-mono-num text-[11px] text-[#52525B]">
-                        {item.required_for_platinum_note && (
-                          <span>
-                            {ui.platinumBadge}: {item.required_for_platinum_note}
-                          </span>
-                        )}
-                        {item.required_for_100_note && (
-                          <span>
-                            {ui.requiredBadge}: {item.required_for_100_note}
-                          </span>
-                        )}
-                        {item.weight_100_percent && (
-                          <span>
-                            {ui.weightLabel}: {item.weight_100_percent}
-                          </span>
-                        )}
-                        {item.region && <span>{item.region}</span>}
+                    {metaEntries.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-y-1 font-mono-num text-[11px] leading-snug text-[#52525B] break-words">
+                        {metaEntries.map((entry, idx) => (
+                          <Fragment key={entry.key}>
+                            {idx > 0 && (
+                              <span className="mx-2 opacity-40" aria-hidden="true">
+                                |
+                              </span>
+                            )}
+                            <span>{entry.text}</span>
+                          </Fragment>
+                        ))}
                       </div>
                     )}
 
@@ -601,6 +899,13 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                       <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
                         {description}
                       </p>
+                    )}
+
+                    {strictHint && !isDone && (
+                      <div className="flex items-center gap-1.5 border-l-[3px] border-[#F59E0B] bg-[#F5F3EE] px-2.5 py-1.5 text-xs font-medium text-[#18181B]">
+                        <Lock className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                        <span>{strictHint}</span>
+                      </div>
                     )}
                   </div>
                 </button>
@@ -610,7 +915,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         )}
       </div>
 
-      {/* Base64 Cross-Device Sync & Reset Panel */}
+      {/* Cross-Device Progress Transfer & Reset Panel */}
       <section aria-label={ui.syncTitle} className="editorial-panel p-4 sm:p-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b-[1.5px] border-[#18181B] pb-3">
           <div className="space-y-1">
@@ -746,6 +1051,92 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           </div>
         )}
       </section>
+
+      {/* Vice Editorial Cascade Confirmation Modal (> 15 additional items) */}
+      {pendingCascade && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18181B]/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cascade-confirm-title"
+          onClick={() => setPendingCascade(null)}
+        >
+          <div
+            className="w-full max-w-md border-2 border-[#18181B] bg-[#FFFFFF] p-5 space-y-4"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 border-b-[1.5px] border-[#18181B] pb-3">
+              <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+                <AlertTriangle className="h-4 w-4 text-[#F59E0B]" />
+                <h2 id="cascade-confirm-title">{ui.cascadeConfirmTitle}</h2>
+              </div>
+              <button
+                type="button"
+                aria-label={ui.cascadeConfirmCancel}
+                onClick={() => setPendingCascade(null)}
+                className="border border-[#18181B] bg-[#F5F3EE] p-1 text-[#18181B] hover:bg-[#EBE8E0] transition-colors"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <p className="text-sm font-medium leading-relaxed text-[#18181B]">
+              {formatMessage(ui.cascadeConfirmBody, {
+                itemName: pendingCascade.itemName,
+                count: pendingCascade.addedCount,
+              })}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setPendingCascade(null)}
+                className="border-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2 font-mono-num text-xs font-bold uppercase text-[#18181B] hover:bg-[#FFFFFF] transition-colors"
+              >
+                {ui.cascadeConfirmCancel}
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmPendingCascade}
+                className="border-[1.5px] border-[#18181B] bg-[#14B8A6] px-4 py-2 font-mono-num text-xs font-black uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+              >
+                {ui.cascadeConfirmYes}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 8-Second Undo Toast Banner (> 2 auto-synced items) */}
+      {undoToast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 left-1/2 z-50 flex w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 items-center justify-between gap-3 border-2 border-[#18181B] bg-[#18181B] px-4 py-3 text-[#F5F3EE]"
+        >
+          <span className="font-mono-num text-xs font-bold">
+            {formatMessage(ui.undoToastBody, { count: undoToast.count })}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleUndoCascade}
+              className="inline-flex items-center gap-1.5 border-[1.5px] border-[#F5F3EE] bg-[#FF3B7F] px-3 py-1 font-mono-num text-xs font-black uppercase text-[#FFFFFF] hover:bg-[#F59E0B] hover:text-[#18181B] hover:border-[#18181B] transition-colors"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>{ui.undoAction}</span>
+            </button>
+            <button
+              type="button"
+              aria-label={ui.dismissToast}
+              onClick={clearUndoToast}
+              className="border border-[#F5F3EE]/40 p-1 text-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#18181B] transition-colors"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

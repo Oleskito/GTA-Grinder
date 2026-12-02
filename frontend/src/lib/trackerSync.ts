@@ -1,8 +1,15 @@
 export const TRACKER_STORAGE_KEY = "gtagrinder_tracker_v1";
 
+export type CompletionSource = "manual" | "auto";
+export type CompletionMap = Record<number, CompletionSource>;
+
 interface SyncPayload {
   v: 1;
   done: number[];
+}
+
+interface StoredTrackerPayload extends SyncPayload {
+  sources?: Record<string, CompletionSource>;
 }
 
 export type SyncDecodeResult =
@@ -82,19 +89,27 @@ export function decodeSyncCode(
   return { ok: true, ids: matched, ignoredCount };
 }
 
-/** Safely read completed IDs from localStorage on the client. */
-export function loadCompletedIds(validIds: Set<number>): number[] {
+/** Safely read completed IDs and manual/auto sources from localStorage on the client. */
+export function loadCompletedState(validIds: Set<number>): CompletionMap {
   if (typeof window === "undefined") {
-    return [];
+    return {};
   }
   try {
     const raw = window.localStorage.getItem(TRACKER_STORAGE_KEY);
     if (!raw) {
-      return [];
+      return {};
     }
     const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed)) {
-      return normalizeIdList(parsed.filter((v): v is number => typeof v === "number"), validIds);
+      const ids = normalizeIdList(
+        parsed.filter((v): v is number => typeof v === "number"),
+        validIds,
+      );
+      const map: CompletionMap = {};
+      for (const id of ids) {
+        map[id] = "manual";
+      }
+      return map;
     }
     if (
       typeof parsed === "object" &&
@@ -105,26 +120,57 @@ export function loadCompletedIds(validIds: Set<number>): number[] {
       const done = (parsed as { done: unknown[] }).done.filter(
         (v): v is number => typeof v === "number",
       );
-      return normalizeIdList(done, validIds);
+      const ids = normalizeIdList(done, validIds);
+      const rawSources = (parsed as StoredTrackerPayload).sources;
+      const map: CompletionMap = {};
+      for (const id of ids) {
+        const storedSource = rawSources?.[String(id)];
+        map[id] = storedSource === "auto" ? "auto" : "manual";
+      }
+      return map;
     }
-    return [];
+    return {};
   } catch {
-    return [];
+    return {};
   }
 }
 
-/** Persist completed IDs to localStorage in deterministic sorted schema-v1 JSON. */
-export function saveCompletedIds(ids: Iterable<number>): void {
+/** Safely read completed IDs from localStorage on the client. */
+export function loadCompletedIds(validIds: Set<number>): number[] {
+  return Object.keys(loadCompletedState(validIds))
+    .map((key) => Number(key))
+    .sort((a, b) => a - b);
+}
+
+/** Persist completed IDs and selection sources to localStorage cleanly. */
+export function saveCompletedState(completionMap: CompletionMap): void {
   if (typeof window === "undefined") {
     return;
   }
   try {
-    const payload: SyncPayload = {
+    const ids = normalizeIdList(Object.keys(completionMap).map((key) => Number(key)));
+    const sources: Record<string, CompletionSource> = {};
+    for (const id of ids) {
+      sources[String(id)] = completionMap[id] === "auto" ? "auto" : "manual";
+    }
+    const payload: StoredTrackerPayload = {
       v: 1,
-      done: normalizeIdList(ids),
+      done: ids,
+      sources,
     };
     window.localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage quota or privacy-mode errors gracefully.
   }
+}
+
+/** Persist completed IDs to localStorage in deterministic sorted schema-v1 JSON. */
+export function saveCompletedIds(ids: Iterable<number>): void {
+  const map: CompletionMap = {};
+  for (const id of ids) {
+    if (Number.isInteger(id) && id > 0) {
+      map[id] = "manual";
+    }
+  }
+  saveCompletedState(map);
 }

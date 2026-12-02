@@ -38,13 +38,20 @@ const t = getTranslations(locale);
 const weapons = weaponsRaw as Weapon[];
 const vehicles = vehiclesRaw as Vehicle[];
 const trackerItems = trackerRaw as ProgressItem[];
+const actionableTrackerCount = trackerItems.filter(
+  (item) =>
+    !item.is_summary_row &&
+    (item.category !== "story_missions" ||
+      item.is_mandatory_91 === true ||
+      item.id === 165),
+).length;
 const cheats = cheatsRaw as Cheat[];
 const businesses = roiRaw as Business[];
 
 const totalRecords =
   weapons.length +
   vehicles.length +
-  trackerItems.length +
+  actionableTrackerCount +
   cheats.length +
   businesses.length;
 
@@ -60,8 +67,8 @@ const modules: Array<{
   {
     key: "tracker",
     href: localizePath("/tracker", locale),
-    count: trackerItems.length,
-    badgeText: `${trackerItems.length} ${t.hub.recordsUnit}`,
+    count: actionableTrackerCount,
+    badgeText: `${actionableTrackerCount} ${t.hub.recordsUnit}`,
     title: t.modules.tracker.title,
     description: t.modules.tracker.description,
     accentClass: "bg-[#F59E0B] text-[#18181B]",

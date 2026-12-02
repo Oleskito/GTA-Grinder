@@ -119,6 +119,9 @@ export interface ProgressItem {
   required_targets: string | null;
   estimated_payout_usd: string | null;
   items_count: number | null;
+  is_summary_row: boolean;
+  parent_100_id: number | null;
+  chapter_trophy_id: number | null;
 }
 
 export type CheatCategory =

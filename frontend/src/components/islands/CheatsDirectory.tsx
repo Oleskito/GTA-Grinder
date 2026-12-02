@@ -305,9 +305,6 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
                   <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono-num text-[11px] font-bold text-[#52525B]">
-                          #{cheat.id}
-                        </span>
                         <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
                           {ui.categories[cheat.category]}
                         </span>
@@ -366,10 +363,24 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
                     </button>
                   </div>
 
-                  <div className="border border-[#18181B] bg-[#F5F3EE] p-2.5 flex flex-wrap items-center gap-2">
-                    <span className="font-mono-num text-[10px] font-bold uppercase text-[#52525B] border border-[#18181B]/40 bg-[#FFFFFF] px-1.5 py-0.5">
-                      {platform === "ps5" ? "L1 + R1 →" : "LB + RB →"}
-                    </span>
+                  <div className="border border-[#18181B] bg-[#F5F3EE] p-2.5 flex flex-wrap items-center gap-2.5">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <kbd className="inline-flex h-8 min-w-[2.25rem] items-center justify-center border-[1.5px] border-[#18181B] bg-[#18181B] px-2 font-mono-num text-xs font-black uppercase text-[#F5F3EE]">
+                        {platform === "ps5" ? "L1" : "LB"}
+                      </kbd>
+                      <span className="font-mono-num text-xs font-black text-[#18181B]" aria-hidden="true">
+                        +
+                      </span>
+                      <kbd className="inline-flex h-8 min-w-[2.25rem] items-center justify-center border-[1.5px] border-[#18181B] bg-[#18181B] px-2 font-mono-num text-xs font-black uppercase text-[#F5F3EE]">
+                        {platform === "ps5" ? "R1" : "RB"}
+                      </kbd>
+                      <span
+                        className="inline-flex h-8 items-center justify-center border-[1.5px] border-[#18181B] bg-[#FF3B7F] px-2 font-mono-num text-sm font-black text-[#FFFFFF]"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </div>
 
                     {tokens.length === 0 ? (
                       <span className="font-mono-num text-xs font-semibold text-[#52525B]">
