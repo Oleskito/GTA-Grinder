@@ -173,6 +173,11 @@
         "progressCount": "{done} / {total} completed ({pct}%)",
         "platinumProgressCount": "Completed {done} / {total} trophies / achievements",
         "progressCount100": "{done} / {total} requirements · {weightPct}% in-game progress",
+        "autoSaveNote": {
+          "prefix": "Progress saves automatically in your browser — ",
+          "linkText": "generate a progress transfer code at the bottom of the page",
+          "suffix": " to sync across devices."
+        },
         "searchPlaceholder": "Search title, quest giver, district, or notes...",
         "statusLabel": "Status",
         "statuses": {

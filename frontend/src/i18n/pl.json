@@ -173,6 +173,11 @@
         "progressCount": "Ukończono {done} / {total} ({pct}%)",
         "platinumProgressCount": "Ukończono {done} / {total} trofeów / osiągnięć",
         "progressCount100": "{done} / {total} wymogów · {weightPct}% postępu gry",
+        "autoSaveNote": {
+          "prefix": "Postęp zapisuje się automatycznie w przeglądarce — ",
+          "linkText": "na dole strony wygenerujesz kod przenoszenia postępu",
+          "suffix": " między urządzeniami."
+        },
         "searchPlaceholder": "Szukaj nazwy, zleceniodawcy, dzielnicy lub notatek...",
         "statusLabel": "Status",
         "statuses": {

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import {
   AlertTriangle,
   Award,
@@ -431,6 +431,15 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     setMissableOnly(false);
   }
 
+  function handleScrollToTransfer(event: MouseEvent<HTMLAnchorElement>) {
+    const target = document.getElementById("progress-transfer");
+    if (!target) {
+      return;
+    }
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   const hasActiveFilters =
     search !== "" ||
     activeTab !== "all" ||
@@ -479,7 +488,19 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   return (
     <div className="space-y-4">
-      {/* Triple Progress Bars: 100% Completion (35), Platinum Trophy (55), Actionable (280) */}
+      <p className="text-xs text-[#52525B] leading-relaxed">
+        {ui.autoSaveNote.prefix}
+        <a
+          href="#progress-transfer"
+          onClick={handleScrollToTransfer}
+          className="font-semibold text-[#18181B] underline decoration-[#FF3B7F] decoration-[1.5px] underline-offset-2 hover:text-[#FF3B7F] transition-colors"
+        >
+          {ui.autoSaveNote.linkText}
+        </a>
+        {ui.autoSaveNote.suffix}
+      </p>
+
+      {/* Triple Progress Bars: 100% Completion (35), Platinum Trophy (55), Actionable (279) */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {progressBars.map((bar) => (
           <div key={bar.key} className="editorial-panel p-4 space-y-2">
@@ -916,7 +937,11 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
       </div>
 
       {/* Cross-Device Progress Transfer & Reset Panel */}
-      <section aria-label={ui.syncTitle} className="editorial-panel p-4 sm:p-5 space-y-4">
+      <section
+        id="progress-transfer"
+        aria-label={ui.syncTitle}
+        className="scroll-mt-24 editorial-panel p-4 sm:p-5 space-y-4"
+      >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b-[1.5px] border-[#18181B] pb-3">
           <div className="space-y-1">
             <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
