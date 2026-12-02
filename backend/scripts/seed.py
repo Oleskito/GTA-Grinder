@@ -21,10 +21,61 @@ from scripts.translations import (
     CHEAT_NAME_PL,
     CHEAT_UNLOCK_EN,
     COLLECTIBLE_NOTES_EN,
+    COLLECTIBLE_NOTES_PL,
     SIDE_QUEST_NOTES_EN,
+    SIDE_QUEST_NOTES_PL,
     STORY_NOTES_EN,
+    STORY_NOTES_PL,
     TROPHY_NOTES_EN,
 )
+
+_CHARACTER_INST_PL: dict[str, str] = {
+    "Lucia": "Lucią",
+    "Jason": "Jasonem",
+    "Jason & Lucia": "Jasonem i Lucią",
+    "Lucia & Jason": "Lucią i Jasonem",
+    "Jason Only": "wyłącznie Jasonem",
+    "Lucia Only": "wyłącznie Lucią",
+    "Jason / Lucia": "Jasonem lub Lucią",
+    "Solo Only": "wyłącznie w pojedynkę",
+}
+
+_CHAPTER_TROPHY_MAP: dict[int, int] = {
+    1: 30,  # Paradise Lost
+    2: 31,  # T**s Ass Drug Money
+    3: 32,  # Vice City, Baby!
+    4: 33,  # Top Of The World, Ma
+    5: 3,  # You Gotta Know When to Get Off
+}
+
+_COLLECTIBLE_PARENT_100_MAP: dict[int, int] = {
+    **{i: 7 for i in range(1, 19)},  # Collectible Card Sets -> Don't Touch My Deck
+    **{i: 15 for i in range(19, 29)},  # Meditation Spots -> Positive Mental Attitude
+    **{i: 41 for i in range(29, 36)},  # Kenton's Treasure Sets -> This Was No Boat Accident
+    **{i: 4 for i in range(36, 40)},  # Stunts -> Cunning Stunts
+    40: 8,  # WAiNK Locations -> You WAiNKer!
+    41: 64,  # Cocaine Flamingos -> Cocaine Flamingos
+    42: 63,  # Magazines, Books & Comics -> Magazines, Books & Comics
+    43: 66,  # Discovered Styles -> Discovered Styles
+    44: 70,  # Basketball Hoops -> Basketball Hoops
+    46: 72,  # Animals Studied -> Animals Studied
+    47: 19,  # Base Model Vehicles Scanned -> Whip It Good
+    48: 71,  # Standard Issue Weapons -> Standard Issue Weapons
+}
+
+_SIDE_QUEST_TROPHY_GIVERS: dict[str, int] = {
+    "Randy": 43,  # Supply & Demand
+    "Tyrone": 44,  # Spin On This!
+    "Billy": 42,  # The Lone Rider
+    "Andy (Cellerica)": 40,  # Road to Rehabilitation
+}
+
+_CHARACTER_NOM_PL: dict[str, str] = {
+    "Jason Only": "tylko Jason",
+    "Lucia Only": "tylko Lucia",
+    "Jason / Lucia": "Jason lub Lucia",
+    "Solo Only": "solo bez partnera",
+}
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -135,9 +186,8 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         desc_pl = _null_if_empty(row["description_and_notes_pl"])
 
         is_trophy = trophy_grade != "None"
-        is_100_req = record_type in ("Trophy + 100% Requirement", "100% Requirement Only") or (
-            csv_id == 3
-        )
+        is_100_req = record_type in ("Trophy + 100% Requirement", "100% Requirement Only")
+        is_summary = (csv_id in (1, 2)) or (record_type == "100% Requirement Only")
 
         items.append(
             {
@@ -163,27 +213,47 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                     if row["weight_100_percent"].strip() == "N/A"
                     else row["weight_100_percent"].strip()
                 ),
+                "is_summary_row": is_summary,
+                "parent_100_id": None,
+                "chapter_trophy_id": None,
             }
         )
         next_id += 1
 
     # File 02: Story Missions (93 items -> IDs 73..165)
+    # Note: Mission #24 (Ambulance Chaser) is missable/optional alongside #93 (Honest Abe),
+    # leaving strictly 91 mandatory missions (22 Ch.1 + 11 Ch.2 + 26 Ch.3 + 25 Ch.4 + 7 Ch.5).
     missable_story_missions = {20, 24, 91}
     for row in _read_csv(data_dir, "02_story_missions.csv"):
         mission_num = int(row["mission_number"])
         chapter_num = int(row["chapter_number"])
-        is_mandatory = row["is_mandatory_91"].strip().lower() == "true"
-        desc_pl = _null_if_empty(row["unlocks_or_trophy_notes_pl"])
+        chapter_en = row["chapter_name_en"].strip()
+        chapter_pl = row["chapter_name_pl"].strip()
+        playable_char = row["playable_character"].strip()
+        is_mandatory = row["is_mandatory_91"].strip().lower() == "true" and mission_num != 24
+
+        raw_note_pl = _null_if_empty(row["unlocks_or_trophy_notes_pl"])
+        default_desc_en = (
+            f"{'Mandatory' if is_mandatory else 'Optional'} Chapter {chapter_num} "
+            f"({chapter_en}) story mission played as {playable_char}."
+        )
+        default_desc_pl = (
+            f"{'Obowiązkowa' if is_mandatory else 'Opcjonalna'} misja fabularna "
+            f"Rozdziału {chapter_num} ({chapter_pl}) rozgrywana "
+            f"{_CHARACTER_INST_PL.get(playable_char, playable_char)}."
+        )
+        desc_pl = STORY_NOTES_PL.get(mission_num, raw_note_pl or default_desc_pl)
+        desc_en = STORY_NOTES_EN.get(mission_num, raw_note_pl or default_desc_en)
 
         items.append(
             {
                 "id": next_id,
                 "slug": slugify(f"{mission_num}-{row['mission_name_en']}", prefix="mission"),
                 "category": "story_missions",
-                "subcategory": f"Chapter {chapter_num}: {row['chapter_name_en'].strip()}",
+                "subcategory": f"Chapter {chapter_num}: {chapter_en}",
                 "title_en": row["mission_name_en"].strip(),
                 "title_pl": row["mission_name_pl"].strip(),
-                "description_en": STORY_NOTES_EN.get(mission_num, desc_pl),
+                "description_en": desc_en,
                 "description_pl": desc_pl,
                 "region": None,
                 "required_for_100": is_mandatory,
@@ -191,10 +261,13 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "is_missable": mission_num in missable_story_missions,
                 "sort_order": next_id,
                 "chapter_number": chapter_num,
-                "chapter_name_en": row["chapter_name_en"].strip(),
-                "chapter_name_pl": row["chapter_name_pl"].strip(),
-                "playable_character": row["playable_character"].strip(),
+                "chapter_name_en": chapter_en,
+                "chapter_name_pl": chapter_pl,
+                "playable_character": playable_char,
                 "is_mandatory_91": is_mandatory,
+                "is_summary_row": False,
+                "parent_100_id": 56 if is_mandatory else None,
+                "chapter_trophy_id": _CHAPTER_TROPHY_MAP.get(chapter_num) if is_mandatory else None,
             }
         )
         next_id += 1
@@ -205,30 +278,69 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         counts_for_sf = row["counts_for_sf_trophy"].strip().lower() == "true"
         time_note_raw = row["time_sensitive_or_missable"].strip()
         time_note = None if time_note_raw == "No" else time_note_raw
-        desc_pl = _null_if_empty(row["reward_and_notes_pl"])
+        unlock_ch = int(row["unlock_chapter"])
+        quest_cat = row["category"].strip()
+        quest_giver = row["quest_giver_or_group"].strip()
+        char_req = row["character_restriction"].strip()
+        char_req_pl = _CHARACTER_NOM_PL.get(char_req, char_req)
+
+        raw_note_pl = _null_if_empty(row["reward_and_notes_pl"])
+        if quest_cat == "Strangers & Freaks":
+            sf_suffix_en = (
+                "counts toward the Strangers & Freaks trophy"
+                if counts_for_sf
+                else "optional side task"
+            )
+            sf_suffix_pl = "zalicza się do trofeum" if counts_for_sf else "cel opcjonalny"
+            default_desc_en = (
+                f"Chapter {unlock_ch} Strangers & Freaks task for {quest_giver} ({char_req}) "
+                f"— {sf_suffix_en}."
+            )
+            default_desc_pl = (
+                f"Zadanie Nieznajomi i dziwacy od {quest_giver} dostępne od Rozdziału {unlock_ch} "
+                f"({char_req_pl}) — {sf_suffix_pl}."
+            )
+        else:
+            default_desc_en = (
+                f"Chapter {unlock_ch} optional questline task from {quest_giver} ({char_req}) "
+                f"— part of the 100 optional tasks pool."
+            )
+            default_desc_pl = (
+                f"Opcjonalny wątek poboczny od {quest_giver} dostępny od Rozdziału {unlock_ch} "
+                f"({char_req_pl}) — część puli 100 zadań opcjonalnych."
+            )
+
+        desc_pl = SIDE_QUEST_NOTES_PL.get(csv_id, raw_note_pl or default_desc_pl)
+        desc_en = SIDE_QUEST_NOTES_EN.get(csv_id, raw_note_pl or default_desc_en)
 
         items.append(
             {
                 "id": next_id,
                 "slug": slugify(
-                    f"{csv_id}-{row['quest_giver_or_group']}-{row['task_name_en']}",
+                    f"{csv_id}-{quest_giver}-{row['task_name_en']}",
                     prefix="quest",
                 ),
                 "category": "side_quests",
-                "subcategory": row["category"].strip(),
+                "subcategory": quest_cat,
                 "title_en": row["task_name_en"].strip(),
                 "title_pl": row["task_name_pl"].strip(),
-                "description_en": SIDE_QUEST_NOTES_EN.get(csv_id, desc_pl),
+                "description_en": desc_en,
                 "description_pl": desc_pl,
                 "region": None,
                 "required_for_100": counts_for_sf,
                 "required_for_platinum": False,
                 "is_missable": time_note_raw in ("Time-Sensitive!", "Night Only", "Solo Only"),
                 "sort_order": next_id,
-                "chapter_number": int(row["unlock_chapter"]),
-                "playable_character": row["character_restriction"].strip(),
-                "quest_giver": row["quest_giver_or_group"].strip(),
+                "chapter_number": unlock_ch,
+                "playable_character": char_req,
+                "quest_giver": quest_giver,
                 "time_sensitive_note": time_note,
+                "is_summary_row": False,
+                "parent_100_id": 45 if csv_id == 12 else None,
+                "chapter_trophy_id": _SIDE_QUEST_TROPHY_GIVERS.get(
+                    quest_giver,
+                    6 if counts_for_sf else None,
+                ),
             }
         )
         next_id += 1
@@ -283,6 +395,9 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "unlock_mission": unlock_mission,
                 "required_targets": targets,
                 "estimated_payout_usd": payout,
+                "is_summary_row": False,
+                "parent_100_id": 58,
+                "chapter_trophy_id": 9 if bank_type == "Large Bank Vault" else None,
             }
         )
         next_id += 1
@@ -292,17 +407,31 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         csv_id = int(row["id"])
         req_plat_note = row["required_for_platinum"].strip()
         req_100_note = row["required_for_100_percent"].strip()
-        desc_pl = _null_if_empty(row["region_or_location_notes_pl"])
+        name_en = row["name_en"].strip()
+        name_pl = row["name_pl"].strip()
+        items_count = int(row["items_count"])
+        raw_note_pl = _null_if_empty(row["region_or_location_notes_pl"])
+
+        default_desc_en = (
+            f"Collect all {items_count} trading cards in the '{name_en}' set across Leonida "
+            f"(counts toward collectible card sets for 100% and Platinum)."
+        )
+        default_desc_pl = (
+            f"Zbierz wszystkie {items_count} kart kolekcjonerskich z zestawu „{name_pl}” w całej "
+            f"Leonidzie (zalicza się do wymogów zestawów kart)."
+        )
+        desc_pl = COLLECTIBLE_NOTES_PL.get(csv_id, raw_note_pl or default_desc_pl)
+        desc_en = COLLECTIBLE_NOTES_EN.get(csv_id, raw_note_pl or default_desc_en)
 
         items.append(
             {
                 "id": next_id,
-                "slug": slugify(f"{csv_id}-{row['name_en']}", prefix="collectible"),
+                "slug": slugify(f"{csv_id}-{name_en}", prefix="collectible"),
                 "category": "collectibles",
                 "subcategory": row["subcategory"].strip(),
-                "title_en": row["name_en"].strip(),
-                "title_pl": row["name_pl"].strip(),
-                "description_en": COLLECTIBLE_NOTES_EN.get(csv_id, desc_pl),
+                "title_en": name_en,
+                "title_pl": name_pl,
+                "description_en": desc_en,
                 "description_pl": desc_pl,
                 "region": None,
                 "required_for_100": not req_100_note.startswith("0"),
@@ -311,7 +440,10 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "sort_order": next_id,
                 "required_for_platinum_note": req_plat_note,
                 "required_for_100_note": req_100_note,
-                "items_count": int(row["items_count"]),
+                "items_count": items_count,
+                "is_summary_row": False,
+                "parent_100_id": _COLLECTIBLE_PARENT_100_MAP.get(csv_id),
+                "chapter_trophy_id": None,
             }
         )
         next_id += 1
@@ -368,6 +500,8 @@ def _upsert_progress_items(session: Session, rows: list[dict[str, Any]]) -> int:
         "required_targets",
         "estimated_payout_usd",
         "items_count",
+        "parent_100_id",
+        "chapter_trophy_id",
     )
 
     for row in rows:

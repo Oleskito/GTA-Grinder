@@ -73,3 +73,13 @@ class ProgressItem(Base):
 
     # Collectibles & compendium metadata
     items_count: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
+    # Cross-tab linking and deduplication metadata
+    is_summary_row: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        default=False,
+        server_default=text("false"),
+    )
+    parent_100_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    chapter_trophy_id: Mapped[int | None] = mapped_column(Integer, nullable=True)

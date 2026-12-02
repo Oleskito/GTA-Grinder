@@ -30,7 +30,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 2,
@@ -63,7 +66,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 3,
@@ -75,7 +81,7 @@
     "description_en": "Complete the final story mission (Chapter 5).",
     "description_pl": "Ukończ finałową misję gry (Rozdział 5).",
     "region": null,
-    "required_for_100": true,
+    "required_for_100": false,
     "required_for_platinum": true,
     "is_missable": false,
     "sort_order": 3,
@@ -96,7 +102,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 4,
@@ -129,7 +138,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 5,
@@ -162,7 +174,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 6,
@@ -195,7 +210,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 7,
@@ -228,7 +246,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 8,
@@ -261,7 +282,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 9,
@@ -294,7 +318,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 10,
@@ -327,7 +354,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 11,
@@ -360,7 +390,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 12,
@@ -393,7 +426,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 13,
@@ -426,7 +462,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 14,
@@ -459,7 +498,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 15,
@@ -492,7 +534,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 16,
@@ -525,7 +570,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 17,
@@ -558,7 +606,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 18,
@@ -591,7 +642,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 19,
@@ -624,7 +678,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 20,
@@ -657,7 +714,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 21,
@@ -690,7 +750,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 22,
@@ -723,7 +786,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 23,
@@ -756,7 +822,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 24,
@@ -789,7 +858,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 25,
@@ -822,7 +894,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 26,
@@ -855,7 +930,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 27,
@@ -888,7 +966,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 28,
@@ -921,7 +1002,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 29,
@@ -954,7 +1038,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 30,
@@ -987,7 +1074,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 31,
@@ -1020,7 +1110,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 32,
@@ -1053,7 +1146,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 33,
@@ -1086,7 +1182,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 34,
@@ -1119,7 +1218,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 35,
@@ -1152,7 +1254,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 36,
@@ -1185,7 +1290,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 37,
@@ -1218,7 +1326,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 38,
@@ -1251,7 +1362,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 39,
@@ -1284,7 +1398,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 40,
@@ -1317,7 +1434,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 41,
@@ -1350,7 +1470,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 42,
@@ -1383,7 +1506,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 43,
@@ -1416,7 +1542,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 44,
@@ -1449,7 +1578,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 45,
@@ -1482,7 +1614,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 46,
@@ -1515,7 +1650,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 47,
@@ -1548,7 +1686,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 48,
@@ -1581,7 +1722,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 49,
@@ -1614,7 +1758,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 50,
@@ -1647,7 +1794,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 51,
@@ -1680,7 +1830,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 52,
@@ -1713,7 +1866,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 53,
@@ -1746,7 +1902,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 54,
@@ -1779,7 +1938,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 55,
@@ -1812,7 +1974,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 56,
@@ -1845,7 +2010,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 57,
@@ -1878,7 +2046,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 58,
@@ -1911,7 +2082,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 59,
@@ -1944,7 +2118,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 60,
@@ -1977,7 +2154,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 61,
@@ -2010,7 +2190,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 62,
@@ -2043,7 +2226,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 63,
@@ -2076,7 +2262,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 64,
@@ -2109,7 +2298,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 65,
@@ -2142,7 +2334,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 66,
@@ -2175,7 +2370,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 67,
@@ -2208,7 +2406,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 68,
@@ -2241,7 +2442,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 69,
@@ -2274,7 +2478,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 70,
@@ -2307,7 +2514,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 71,
@@ -2340,7 +2550,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 72,
@@ -2373,7 +2586,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": true,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 73,
@@ -2382,8 +2598,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Prologue",
     "title_pl": "Prolog",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2406,7 +2622,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 74,
@@ -2439,7 +2658,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 75,
@@ -2448,8 +2670,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Gear Up",
     "title_pl": "Doposażenie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2472,7 +2694,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 76,
@@ -2505,7 +2730,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 77,
@@ -2514,8 +2742,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Lab Fees",
     "title_pl": "Opłata laboratoryjna",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2538,7 +2766,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 78,
@@ -2547,8 +2778,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Unwanted Attention",
     "title_pl": "Niepotrzebna uwaga",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2571,7 +2802,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 79,
@@ -2580,8 +2814,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Pipework",
     "title_pl": "Przepychanie rury Mandy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2604,7 +2838,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 80,
@@ -2613,8 +2850,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Hey Arnold!",
     "title_pl": "Hej, Arnold",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2637,7 +2874,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 81,
@@ -2670,7 +2910,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 82,
@@ -2679,8 +2922,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Feng Shui",
     "title_pl": "Feng shui",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2703,7 +2946,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 83,
@@ -2736,7 +2982,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 84,
@@ -2769,7 +3018,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 85,
@@ -2778,8 +3030,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Clean Up After Donnie",
     "title_pl": "Posprzątaj po Donniem",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2802,7 +3054,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 86,
@@ -2811,8 +3066,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Down to Earth",
     "title_pl": "Przyziemne sprawy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2835,7 +3090,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 87,
@@ -2844,8 +3102,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Clear Skies",
     "title_pl": "Czyste niebo",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2868,7 +3126,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 88,
@@ -2877,8 +3138,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Day Release",
     "title_pl": "Bez nadzoru",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2901,7 +3162,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 89,
@@ -2910,8 +3174,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Swamped",
     "title_pl": "Grząski grunt",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2934,7 +3198,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 90,
@@ -2943,8 +3210,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Don Gone",
     "title_pl": "Don widzenia",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -2967,7 +3234,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 91,
@@ -2976,8 +3246,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Recalibration",
     "title_pl": "Rekalibracja",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3000,7 +3270,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 92,
@@ -3009,8 +3282,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Tourist Trap",
     "title_pl": "Pułapka dla turystów",
-    "description_en": "Warning: temporarily locks some Keys side activities",
-    "description_pl": "Uwaga: blokuje czasowo część zadań w Keys",
+    "description_en": "Missable window: temporarily locks several Leonida Keys side activities once triggered — finish nearby tasks first.",
+    "description_pl": "Zadanie pomijalne (okno czasowe): po uruchomieniu blokuje tymczasowo część zadań pobocznych w Leonida Keys — najpierw dokończ lokalne aktywności.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3033,7 +3306,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 93,
@@ -3042,8 +3318,8 @@
     "subcategory": "Chapter 1: Just Like Paradise",
     "title_en": "Home Sweet Home",
     "title_pl": "Nie ma to jak w domu",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 1 (Just Like Paradise) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 1 (Raj na ziemi) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3066,7 +3342,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 94,
@@ -3099,7 +3378,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 30
   },
   {
     "id": 95,
@@ -3108,8 +3390,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "What's in the Bag?",
     "title_pl": "Co jest w torbie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3132,7 +3414,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 96,
@@ -3141,10 +3426,10 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Ambulance Chaser",
     "title_pl": "Polowanie na karetkę",
-    "description_en": "Complete before 'Slam Dunk', otherwise police recover the ambulance",
-    "description_pl": "Zrób przed Slam Dunk, inaczej policja znajdzie karetkę",
+    "description_en": "Missable: complete before starting 'Slam Dunk', otherwise police recover the ambulance and the mission disappears permanently.",
+    "description_pl": "Zadanie pomijalne: ukończ je przed misją „Wsad” (Slam Dunk), inaczej policja odzyska karetkę i zadanie przepadnie.",
     "region": null,
-    "required_for_100": true,
+    "required_for_100": false,
     "required_for_platinum": false,
     "is_missable": true,
     "sort_order": 96,
@@ -3157,7 +3442,7 @@
     "chapter_name_en": "Paradise Lost",
     "chapter_name_pl": "Raj utracony",
     "playable_character": "Lucia",
-    "is_mandatory_91": true,
+    "is_mandatory_91": false,
     "quest_giver": null,
     "time_sensitive_note": null,
     "district": null,
@@ -3165,7 +3450,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 97,
@@ -3174,8 +3462,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Just Moved In",
     "title_pl": "Świeżo po przeprowadzce",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3198,7 +3486,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 98,
@@ -3207,8 +3498,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Girls' Trip",
     "title_pl": "Babski wypad",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3231,7 +3522,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 99,
@@ -3264,7 +3558,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 100,
@@ -3297,7 +3594,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 101,
@@ -3306,8 +3606,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Slam Dunk",
     "title_pl": "Wsad",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3330,7 +3630,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 102,
@@ -3339,8 +3642,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Daily Driver",
     "title_pl": "Auto na co dzień",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3363,7 +3666,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 103,
@@ -3396,7 +3702,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 104,
@@ -3429,7 +3738,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 105,
@@ -3438,8 +3750,8 @@
     "subcategory": "Chapter 2: Paradise Lost",
     "title_en": "Afternoon Delight",
     "title_pl": "Wieczór w Delights",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 2 (Paradise Lost) story mission played as Lucia & Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 2 (Raj utracony) rozgrywana Lucią i Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3462,7 +3774,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 106,
@@ -3495,7 +3810,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 31
   },
   {
     "id": 107,
@@ -3528,7 +3846,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 108,
@@ -3537,8 +3858,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Dealer's Choice",
     "title_pl": "Wybór dilera",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3561,7 +3882,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 109,
@@ -3594,7 +3918,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 110,
@@ -3603,8 +3930,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Dubious Provenance",
     "title_pl": "Wątpliwe pochodzenie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3627,7 +3954,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 111,
@@ -3636,8 +3966,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Mami Knows Best",
     "title_pl": "Mama wie najlepiej",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3660,7 +3990,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 112,
@@ -3669,8 +4002,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "South Leonida Real Estate",
     "title_pl": "Nieruchomości Południowej Leonidy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3693,7 +4026,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 113,
@@ -3726,7 +4062,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 114,
@@ -3735,8 +4074,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Here, Kitty Kitty",
     "title_pl": "Kici, kici",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3759,7 +4098,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 115,
@@ -3768,8 +4110,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Car Service",
     "title_pl": "Serwis samochodowy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3792,7 +4134,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 116,
@@ -3801,8 +4146,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Top Billing",
     "title_pl": "Główna gwiazda",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3825,7 +4170,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 117,
@@ -3834,8 +4182,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Boobie Time",
     "title_pl": "Czas dla Boobiego",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3858,7 +4206,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 118,
@@ -3867,8 +4218,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "First Impressions",
     "title_pl": "Pierwsze wrażenie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3891,7 +4242,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 119,
@@ -3900,8 +4254,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Caught Slipping",
     "title_pl": "Przyczajeni",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -3924,7 +4278,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 120,
@@ -3957,7 +4314,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 121,
@@ -3990,7 +4350,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 122,
@@ -4023,7 +4386,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 123,
@@ -4056,7 +4422,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 124,
@@ -4065,8 +4434,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Security Expert",
     "title_pl": "Ekspert od zabezpieczeń",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4089,7 +4458,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 125,
@@ -4098,8 +4470,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Ride or Die",
     "title_pl": "Na śmierć i życie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4122,7 +4494,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 126,
@@ -4131,8 +4506,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Company Property",
     "title_pl": "Własność firmy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4155,7 +4530,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 127,
@@ -4164,8 +4542,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "The Missing Link",
     "title_pl": "Brakujące ogniwo",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4188,7 +4566,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 128,
@@ -4197,8 +4578,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Safe Word",
     "title_pl": "Hasło bezpieczeństwa",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4221,7 +4602,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 129,
@@ -4230,8 +4614,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Cooties",
     "title_pl": "Wszawica",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4254,7 +4638,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 130,
@@ -4263,8 +4650,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Bricked Up",
     "title_pl": "Zamurowani",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4287,7 +4674,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 131,
@@ -4296,8 +4686,8 @@
     "subcategory": "Chapter 3: Tits, Ass, Drug Money",
     "title_en": "Hidden Charges",
     "title_pl": "Ukryte ładunki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 3 (Tits, Ass, Drug Money) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 3 (C**e, dupa, hajs z towaru) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4320,7 +4710,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 132,
@@ -4353,7 +4746,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 32
   },
   {
     "id": 133,
@@ -4386,7 +4782,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 134,
@@ -4395,8 +4794,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Another Life",
     "title_pl": "Inne życie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4419,7 +4818,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 135,
@@ -4428,8 +4830,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Company Cars",
     "title_pl": "Auta służbowe",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4452,7 +4854,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 136,
@@ -4485,7 +4890,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 137,
@@ -4494,8 +4902,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Party Hard",
     "title_pl": "Ostra impreza",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4518,7 +4926,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 138,
@@ -4527,8 +4938,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Heavy Lifting",
     "title_pl": "Ciężka robota",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4551,7 +4962,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 139,
@@ -4560,8 +4974,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Photo/Shoot",
     "title_pl": "Sesja / Strzelanina",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4584,7 +4998,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 140,
@@ -4593,8 +5010,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Making Gainz",
     "title_pl": "Robienie masy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4617,7 +5034,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 141,
@@ -4626,8 +5046,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Watch It",
     "title_pl": "Uważaj",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4650,7 +5070,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 142,
@@ -4659,8 +5082,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Cash Injections",
     "title_pl": "Zastrzyki gotówki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4683,7 +5106,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 143,
@@ -4692,8 +5118,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Amateur Hour",
     "title_pl": "Amatorzczyzna",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4716,7 +5142,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 144,
@@ -4725,8 +5154,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Dirty Work",
     "title_pl": "Brudna robota",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia & Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią i Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4749,7 +5178,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 145,
@@ -4758,8 +5190,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Too Much Baggage",
     "title_pl": "Za dużo bagażu",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4782,7 +5214,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 146,
@@ -4791,8 +5226,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Adventures in Babysitting",
     "title_pl": "Przygody z niańką",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4815,7 +5250,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 147,
@@ -4824,8 +5262,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Fresh Evidence",
     "title_pl": "Świeże dowody",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4848,7 +5286,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 148,
@@ -4857,8 +5298,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Power Play",
     "title_pl": "Gra o władzę",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4881,7 +5322,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 149,
@@ -4914,7 +5358,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 150,
@@ -4947,7 +5394,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 151,
@@ -4956,8 +5406,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Close Surveillance",
     "title_pl": "Ścisła obserwacja",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -4980,7 +5430,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 152,
@@ -4989,8 +5442,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Delivery Method",
     "title_pl": "Metoda dostawy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5013,7 +5466,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 153,
@@ -5022,8 +5478,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Team Building",
     "title_pl": "Integracja zespołu",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5046,7 +5502,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 154,
@@ -5055,8 +5514,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Fully Catered",
     "title_pl": "Pełny catering",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5079,7 +5538,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 155,
@@ -5112,7 +5574,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 156,
@@ -5121,8 +5586,8 @@
     "subcategory": "Chapter 4: Vice City, Baby",
     "title_en": "Sunset",
     "title_pl": "Zachód słońca",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 4 (Vice City, Baby) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 4 (Vice City, skarbie!) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5145,7 +5610,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 157,
@@ -5178,7 +5646,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 33
   },
   {
     "id": 158,
@@ -5187,8 +5658,8 @@
     "subcategory": "Chapter 5: Top of the World, Ma",
     "title_en": "Bird in the Hand",
     "title_pl": "Ptaszek w garści",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 5 (Top of the World, Ma) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 5 (Na szczycie świata) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5211,7 +5682,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 159,
@@ -5220,8 +5694,8 @@
     "subcategory": "Chapter 5: Top of the World, Ma",
     "title_en": "Taking Liberties",
     "title_pl": "Kiedy nikogo nie ma w domu…",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 5 (Top of the World, Ma) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 5 (Na szczycie świata) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5244,7 +5718,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 160,
@@ -5253,8 +5730,8 @@
     "subcategory": "Chapter 5: Top of the World, Ma",
     "title_en": "Doggie Bag",
     "title_pl": "Psu na budę",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Mandatory Chapter 5 (Top of the World, Ma) story mission played as Jason & Lucia.",
+    "description_pl": "Obowiązkowa misja fabularna Rozdziału 5 (Na szczycie świata) rozgrywana Jasonem i Lucią.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5277,7 +5754,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 161,
@@ -5310,7 +5790,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 162,
@@ -5343,7 +5826,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 163,
@@ -5352,8 +5838,8 @@
     "subcategory": "Chapter 5: Top of the World, Ma",
     "title_en": "Protective Custody",
     "title_pl": "Pod ochroną",
-    "description_en": "Point of no return before the finale — create a manual save!",
-    "description_pl": "Punkt bez powrotu przed finałem - zrób ręczny zapis!",
+    "description_en": "Point of no return before the Chapter 5 finale — create a manual save first to finish open activities.",
+    "description_pl": "Punkt bez powrotu przed finałem Rozdziału 5 — wykonaj ręczny zapis gry, aby nie stracić dostępu do otwartych aktywności.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5376,7 +5862,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 164,
@@ -5409,7 +5898,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 56,
+    "chapter_trophy_id": 3
   },
   {
     "id": 165,
@@ -5442,7 +5934,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 166,
@@ -5475,7 +5970,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 167,
@@ -5484,8 +5982,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Steal the Scooter",
     "title_pl": "Ukradnij skuter",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 1 Strangers & Freaks task for Shirley (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Shirley dostępne od Rozdziału 1 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5508,7 +6006,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 168,
@@ -5541,7 +6042,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 169,
@@ -5574,7 +6078,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 170,
@@ -5607,7 +6114,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 171,
@@ -5616,8 +6126,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Search for the Skunk Ape (Skunk Apeology 101)",
     "title_pl": "Poszukiwanie Skunk Ape",
-    "description_en": "Available only at night in Grassrivers",
-    "description_pl": "Dostępne wyłącznie w nocy w Grassrivers",
+    "description_en": "Night only (in-game nighttime): investigate sightings in Grassrivers after dark.",
+    "description_pl": "Dostępne wyłącznie w nocy (czas w grze) na terenie Grassrivers — wypatruj ikony po zmroku.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5640,7 +6150,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 172,
@@ -5649,8 +6162,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Search for Tree Effigies",
     "title_pl": "Szukanie totemów na drzewach",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 1 Strangers & Freaks task for Kirk (Skunk Ape) (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Kirk (Skunk Ape) dostępne od Rozdziału 1 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5673,7 +6186,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 173,
@@ -5682,8 +6198,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Help Kirk Find Mr. Mangrove (Advanced Skunk Apeonomics)",
     "title_pl": "Pomóż Kirkowi znaleźć Pana Mangrove",
-    "description_en": "Available only at night in Grassrivers",
-    "description_pl": "Dostępne wyłącznie w nocy w Grassrivers",
+    "description_en": "Night only (in-game nighttime): track down Mr. Mangrove in Grassrivers after dark.",
+    "description_pl": "Dostępne wyłącznie w nocy (czas w grze) na bagnach Grassrivers — pomóż Kirkowi po zmroku.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5706,7 +6222,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 174,
@@ -5739,7 +6258,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 175,
@@ -5748,8 +6270,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Missing Person (Return to the Trophy Room)",
     "title_pl": "Zaginiona osoba",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 Strangers & Freaks task for Alvan (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Alvan dostępne od Rozdziału 2 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5772,7 +6294,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 176,
@@ -5805,7 +6330,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 177,
@@ -5838,7 +6366,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 45,
+    "chapter_trophy_id": 6
   },
   {
     "id": 178,
@@ -5871,7 +6402,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 179,
@@ -5880,8 +6414,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Collect Moses' Gift",
     "title_pl": "Odbierz prezent od Mosesa",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 Strangers & Freaks task for Moses (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Moses dostępne od Rozdziału 2 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5904,7 +6438,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 180,
@@ -5913,8 +6450,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Find Cars for Wyman",
     "title_pl": "Znajdź samochody dla Wymana",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 Strangers & Freaks task for Wyman (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Wyman dostępne od Rozdziału 2 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -5937,7 +6474,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 181,
@@ -5970,7 +6510,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 182,
@@ -5979,8 +6522,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Collect Chemicals for Kyle",
     "title_pl": "Zbierz chemikalia dla Kyle'a",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 Strangers & Freaks task for Kyle (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Kyle dostępne od Rozdziału 2 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6003,7 +6546,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 183,
@@ -6012,8 +6558,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Buddy? (Check on Kyle)",
     "title_pl": "Kolego? (Sprawdź co u Kyle'a)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Kyle (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Kyle dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6036,7 +6582,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 184,
@@ -6045,8 +6594,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Join a Street Race",
     "title_pl": "Dołącz do wyścigu ulicznego",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Yago (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Yago dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6069,7 +6618,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 185,
@@ -6078,8 +6630,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Bumper to Bumper",
     "title_pl": "Zderzak w zderzak",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Yago (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Yago dostępne od Rozdziału 3 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6102,7 +6654,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 186,
@@ -6111,8 +6666,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Race Against Yago",
     "title_pl": "Wyścig przeciwko Yago",
-    "description_en": "Complete immediately when it appears on the map!",
-    "description_pl": "Zrób od razu po pojawieniu się na mapie!",
+    "description_en": "Time-sensitive encounter: accept and finish immediately when it spawns on the map before the timer/window expires.",
+    "description_pl": "Zadanie czasowe (pomijalne): pojawia się tymczasowo na mapie — wykonaj je od razu, zanim zniknie.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6135,7 +6690,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 187,
@@ -6144,8 +6702,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Brother to Brother",
     "title_pl": "Brat za brata",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Yago (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Yago dostępne od Rozdziału 3 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6168,7 +6726,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 188,
@@ -6201,7 +6762,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 189,
@@ -6210,8 +6774,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Yasmani's ATM Jobs",
     "title_pl": "Skoki na bankomaty",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Optional Chapter 3 side gig for Yasmani involving ATM hits — check your phone to start.",
+    "description_pl": "Opcjonalne zlecenie poboczne dla Yasmaniego (akcje przy bankomatach) — aktywujesz je od Rozdziału 3.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6234,7 +6798,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 190,
@@ -6243,8 +6810,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Yasmani's Payday Loan Jobs",
     "title_pl": "Napady na pożyczkówki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Yasmani (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Yasmani dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6267,7 +6834,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 191,
@@ -6276,8 +6846,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Steal the Gold Blammer",
     "title_pl": "Ukradnij Gold Blammer",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Optional Chapter 3 theft job to steal the Gold Blammer — complete whenever available.",
+    "description_pl": "Opcjonalne zadanie kradzieży złotego Blammera od Rozdziału 3 — zalicza się do opcjonalnej puli zadań.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6300,7 +6870,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 192,
@@ -6309,8 +6882,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Yasmani's Bank Jobs",
     "title_pl": "Napady na banki Yasmaniego",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Optional Chapter 3 bank heist jobs for Yasmani — complete as extra side cash/progress.",
+    "description_pl": "Opcjonalne napady bankowe na zlecenie Yasmaniego w Rozdziale 3 — dodatkowy zarobek i postęp opcjonalny.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6333,7 +6906,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 193,
@@ -6366,7 +6942,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 194,
@@ -6375,8 +6954,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Tail the Security Van",
     "title_pl": "Śledź furgonetkę opancerzoną",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Yasmani (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Yasmani dostępne od Rozdziału 4 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6399,7 +6978,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 195,
@@ -6432,7 +7014,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 43
   },
   {
     "id": 196,
@@ -6441,8 +7026,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Dale Mamba",
     "title_pl": "Dale Mamba",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Randy (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Randy dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6465,7 +7050,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 43
   },
   {
     "id": 197,
@@ -6474,8 +7062,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Mansion Thrax",
     "title_pl": "Thrax z rezydencji",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Randy (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Randy dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6498,7 +7086,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 43
   },
   {
     "id": 198,
@@ -6507,8 +7098,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Delivery Day",
     "title_pl": "Dzień dostawy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Randy (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Randy dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6531,7 +7122,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 43
   },
   {
     "id": 199,
@@ -6564,7 +7158,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 43
   },
   {
     "id": 200,
@@ -6597,7 +7194,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 44
   },
   {
     "id": 201,
@@ -6630,7 +7230,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 44
   },
   {
     "id": 202,
@@ -6639,8 +7242,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "The Unknown Stuntman",
     "title_pl": "Nieznany kaskader",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6663,7 +7266,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 203,
@@ -6672,8 +7278,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Trial by Tire",
     "title_pl": "Próba opon",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6696,7 +7302,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 204,
@@ -6705,8 +7314,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Quit Your Job, Sell Your House",
     "title_pl": "Rzuć pracę, sprzedaj dom",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6729,7 +7338,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 205,
@@ -6738,8 +7350,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "AudaCity Stunts",
     "title_pl": "Kaskaderka AudaCity",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6762,7 +7374,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 206,
@@ -6771,8 +7386,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Catching a Whale",
     "title_pl": "Złapać grubą rybę",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6795,7 +7410,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 207,
@@ -6804,8 +7422,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "The Audacity (Attend the Launch Party)",
     "title_pl": "Zuchwałość (Impreza premierowa)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Papa Audacity (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Papa Audacity dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6828,7 +7446,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 208,
@@ -6837,8 +7458,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Bring Out the Chimp",
     "title_pl": "Wyprowadź szympansa",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Dodos Rising (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Dodos Rising dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6861,7 +7482,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 209,
@@ -6870,8 +7494,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Sisters of the Sea",
     "title_pl": "Siostry morza",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Dodos Rising (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Dodos Rising dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6894,7 +7518,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 210,
@@ -6903,8 +7530,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Twin Flames",
     "title_pl": "Bliźniacze płomienie",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Dodos Rising (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Dodos Rising dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6927,7 +7554,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 211,
@@ -6936,8 +7566,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Dodo Rise",
     "title_pl": "Powstanie Dodo",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 Strangers & Freaks task for Dodos Rising (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Dodos Rising dostępne od Rozdziału 3 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6960,7 +7590,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 212,
@@ -6969,8 +7602,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "The Last Mile: Passing the Torch",
     "title_pl": "Ostatnia mila: Przekazanie pałeczki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Pilot Pete (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Pilot Pete dostępne od Rozdziału 4 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -6993,7 +7626,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 213,
@@ -7002,8 +7638,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "The Last Mile: Backseat Pilot",
     "title_pl": "Ostatnia mila: Pilot na tylnym siedzeniu",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Pilot Pete (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Pilot Pete dostępne od Rozdziału 4 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7026,7 +7662,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 214,
@@ -7035,8 +7674,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Pete's Deliveries: Southpoint Airfield",
     "title_pl": "Dostawy Pete'a: Lotnisko Southpoint",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Pilot Pete (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Pilot Pete dostępne od Rozdziału 4 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7059,7 +7698,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 215,
@@ -7068,8 +7710,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Pete's Deliveries: Avery Allen & Co.",
     "title_pl": "Dostawy Pete'a: Avery Allen & Co.",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Pilot Pete (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Pilot Pete dostępne od Rozdziału 4 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7092,7 +7734,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 216,
@@ -7101,8 +7746,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Deliver Packages",
     "title_pl": "Dostarcz paczki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Pilot Pete (Jason Only) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Pilot Pete dostępne od Rozdziału 4 (tylko Jason) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7125,7 +7770,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 217,
@@ -7134,8 +7782,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Attend Eddie Acosta's Party",
     "title_pl": "Weź udział w imprezie Eddiego Acosty",
-    "description_en": "Go solo without your partner",
-    "description_pl": "Jedź bez partnera",
+    "description_en": "Solo only: approach Eddie Acosta's party alone without your partner.",
+    "description_pl": "Wymóg solo: pojedź na imprezę Eddiego Acosty w pojedynkę, bez towarzysza.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7158,7 +7806,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 218,
@@ -7191,7 +7842,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 219,
@@ -7200,8 +7854,8 @@
     "subcategory": "Strangers & Freaks",
     "title_en": "Retest Freddie's Defenses",
     "title_pl": "Przetestuj ponownie obronę Freddiego",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 4 Strangers & Freaks task for Freddie (Jason / Lucia) — counts toward the Strangers & Freaks trophy.",
+    "description_pl": "Zadanie Nieznajomi i dziwacy od Freddie dostępne od Rozdziału 4 (Jason lub Lucia) — zalicza się do trofeum.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -7224,7 +7878,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 6
   },
   {
     "id": 220,
@@ -7233,8 +7890,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Thrillbillies (Check Out the Mud Club)",
     "title_pl": "Thrillbillies (Sprawdź Mud Club)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 optional questline task from Billy (Jason / Lucia) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Billy dostępny od Rozdziału 2 (Jason lub Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7257,7 +7914,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 42
   },
   {
     "id": 221,
@@ -7266,8 +7926,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Twist Wrist, Smash, Grab",
     "title_pl": "Przekręć, rozbij, zgarnij",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 optional questline task from Billy (Jason / Lucia) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Billy dostępny od Rozdziału 2 (Jason lub Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7290,7 +7950,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 42
   },
   {
     "id": 222,
@@ -7299,8 +7962,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Mall Rats",
     "title_pl": "Szczury z galerii handlowej",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Solo only: triggered by arriving alone without your partner — switch or dismiss your companion first.",
+    "description_pl": "Wymóg solo: podejdź do zadania Billy'ego samotnie (oddziel się wcześniej od partnera).",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7323,7 +7986,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 42
   },
   {
     "id": 223,
@@ -7332,8 +7998,8 @@
     "subcategory": "Optional Questline",
     "title_en": "The Impaler",
     "title_pl": "Palownik (Ukradnij Impalera)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 2 optional questline task from Billy (Jason / Lucia) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Billy dostępny od Rozdziału 2 (Jason lub Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7356,7 +8022,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 42
   },
   {
     "id": 224,
@@ -7389,7 +8058,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 42
   },
   {
     "id": 225,
@@ -7398,8 +8070,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Climbing the Cellerichain (Part 1-3)",
     "title_pl": "Wspinaczka po szczeblach Cellerica (1-3)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 optional questline task from Andy (Cellerica) (Lucia Only) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Andy (Cellerica) dostępny od Rozdziału 3 (tylko Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7422,7 +8094,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 40
   },
   {
     "id": 226,
@@ -7431,8 +8106,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Pay the Cellerica Fee",
     "title_pl": "Opłać składkę Cellerica",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 optional questline task from Andy (Cellerica) (Lucia Only) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Andy (Cellerica) dostępny od Rozdziału 3 (tylko Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7455,7 +8130,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 40
   },
   {
     "id": 227,
@@ -7464,8 +8142,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Peach! (Join the Cellerica Initiation)",
     "title_pl": "Brzoskwinia! (Inicjacja)",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 optional questline task from Andy (Cellerica) (Lucia Only) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Andy (Cellerica) dostępny od Rozdziału 3 (tylko Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7488,7 +8166,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 40
   },
   {
     "id": 228,
@@ -7497,8 +8178,8 @@
     "subcategory": "Optional Questline",
     "title_en": "Read the Label",
     "title_pl": "Przeczytaj etykietę",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Chapter 3 optional questline task from Andy (Cellerica) (Lucia Only) — part of the 100 optional tasks pool.",
+    "description_pl": "Opcjonalny wątek poboczny od Andy (Cellerica) dostępny od Rozdziału 3 (tylko Lucia) — część puli 100 zadań opcjonalnych.",
     "region": null,
     "required_for_100": false,
     "required_for_platinum": false,
@@ -7521,7 +8202,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 40
   },
   {
     "id": 229,
@@ -7554,7 +8238,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": 40
   },
   {
     "id": 230,
@@ -7587,7 +8274,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 231,
@@ -7620,7 +8310,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 232,
@@ -7653,7 +8346,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "10000-30000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 233,
@@ -7686,7 +8382,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 234,
@@ -7719,7 +8418,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 235,
@@ -7752,7 +8454,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-15000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 236,
@@ -7785,7 +8490,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 237,
@@ -7818,7 +8526,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "15000-45000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 238,
@@ -7851,7 +8562,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "10000-30000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 239,
@@ -7884,7 +8598,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "15000-45000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 240,
@@ -7917,7 +8634,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-15000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 241,
@@ -7950,7 +8670,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "15000-45000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 242,
@@ -7983,7 +8706,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-15000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 243,
@@ -8016,7 +8742,10 @@
     "unlock_mission": "Credit Check",
     "required_targets": "Cash Drawer + Safe",
     "estimated_payout_usd": "5000-20000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": null
   },
   {
     "id": 244,
@@ -8049,7 +8778,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "135000-205000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 245,
@@ -8082,7 +8814,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "135000-205000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 246,
@@ -8115,7 +8850,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "100000-150000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 247,
@@ -8148,7 +8886,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "100000-150000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 248,
@@ -8181,7 +8922,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "95000-140000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 249,
@@ -8214,7 +8958,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "75000-135000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 250,
@@ -8247,7 +8994,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "75000-135000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 251,
@@ -8280,7 +9030,10 @@
     "unlock_mission": "That's Where The Money Is...",
     "required_targets": "Vault + Cash Drawer + Safe",
     "estimated_payout_usd": "65000-110000",
-    "items_count": null
+    "items_count": null,
+    "is_summary_row": false,
+    "parent_100_id": 58,
+    "chapter_trophy_id": 9
   },
   {
     "id": 252,
@@ -8313,7 +9066,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 253,
@@ -8322,8 +9078,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Vice City Narcos",
     "title_pl": "Kartel z Vice City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Vice City Narcos' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Kartel z Vice City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8346,7 +9102,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 254,
@@ -8355,8 +9114,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Vice City Manatees",
     "title_pl": "Manaty z Vice City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Vice City Manatees' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Manaty z Vice City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8379,7 +9138,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 255,
@@ -8388,8 +9150,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Vice City Club De Fútbol",
     "title_pl": "Klub Piłkarski Vice City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 30 trading cards in the 'Vice City Club De Fútbol' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 30 kart kolekcjonerskich z zestawu „Klub Piłkarski Vice City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8412,7 +9174,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 30
+    "items_count": 30,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 256,
@@ -8421,8 +9186,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Liberty City Swingers",
     "title_pl": "Swingers z Liberty City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Liberty City Swingers' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Swingers z Liberty City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8445,7 +9210,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 257,
@@ -8454,8 +9222,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Liberty City Penetrators",
     "title_pl": "Penetratorzy z Liberty City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Liberty City Penetrators' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Penetratorzy z Liberty City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8478,7 +9246,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 258,
@@ -8487,8 +9258,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Liberty City Wrath",
     "title_pl": "Gniew Liberty City",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Liberty City Wrath' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Gniew Liberty City” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8511,7 +9282,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 259,
@@ -8520,8 +9294,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Los Santos Corkers",
     "title_pl": "Corkersi z Los Santos",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Los Santos Corkers' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Corkersi z Los Santos” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8544,7 +9318,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 260,
@@ -8553,8 +9330,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Los Santos Panic",
     "title_pl": "Panika z Los Santos",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Los Santos Panic' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Panika z Los Santos” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8577,7 +9354,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 261,
@@ -8586,8 +9366,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Los Santos Pounders",
     "title_pl": "Poundersi z Los Santos",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'Los Santos Pounders' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Poundersi z Los Santos” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8610,7 +9390,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 262,
@@ -8643,7 +9426,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 12
+    "items_count": 12,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 263,
@@ -8652,8 +9438,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "America's Next Top Hooker",
     "title_pl": "Top Prostytutka Ameryki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 24 trading cards in the 'America's Next Top Hooker' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 24 kart kolekcjonerskich z zestawu „Top Prostytutka Ameryki” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8676,7 +9462,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 24
+    "items_count": 24,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 264,
@@ -8709,7 +9498,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 18
+    "items_count": 18,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 265,
@@ -8718,8 +9510,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Jack of Hearts Dancers",
     "title_pl": "Tancerki z Jack of Hearts",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 36 trading cards in the 'Jack of Hearts Dancers' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 36 kart kolekcjonerskich z zestawu „Tancerki z Jack of Hearts” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8742,7 +9534,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 36
+    "items_count": 36,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 266,
@@ -8751,8 +9546,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Nine1Nine Dancers",
     "title_pl": "Tancerki z Nine1Nine",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 36 trading cards in the 'Nine1Nine Dancers' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 36 kart kolekcjonerskich z zestawu „Tancerki z Nine1Nine” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8775,7 +9570,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 36
+    "items_count": 36,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 267,
@@ -8784,8 +9582,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "The Legends of Ratface",
     "title_pl": "Legendy Szczurzej Twarzy",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 36 trading cards in the 'The Legends of Ratface' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 36 kart kolekcjonerskich z zestawu „Legendy Szczurzej Twarzy” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8808,7 +9606,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 36
+    "items_count": 36,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 268,
@@ -8817,8 +9618,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Right Wing: America's Hero",
     "title_pl": "Prawicowiec: Bohater Ameryki",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 36 trading cards in the 'Right Wing: America's Hero' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 36 kart kolekcjonerskich z zestawu „Prawicowiec: Bohater Ameryki” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8841,7 +9642,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 36
+    "items_count": 36,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 269,
@@ -8850,8 +9654,8 @@
     "subcategory": "Collectible Card Set",
     "title_en": "Ed Comics Universe",
     "title_pl": "Uniwersum Ed Comics",
-    "description_en": null,
-    "description_pl": null,
+    "description_en": "Collect all 36 trading cards in the 'Ed Comics Universe' set across Leonida (counts toward collectible card sets for 100% and Platinum).",
+    "description_pl": "Zbierz wszystkie 36 kart kolekcjonerskich z zestawu „Uniwersum Ed Comics” w całej Leonidzie (zalicza się do wymogów zestawów kart).",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -8874,7 +9678,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 36
+    "items_count": 36,
+    "is_summary_row": false,
+    "parent_100_id": 7,
+    "chapter_trophy_id": null
   },
   {
     "id": 270,
@@ -8907,7 +9714,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 1
+    "items_count": 1,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 271,
@@ -8940,7 +9750,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 272,
@@ -8973,7 +9786,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 273,
@@ -9006,7 +9822,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 274,
@@ -9039,7 +9858,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 275,
@@ -9072,7 +9894,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 276,
@@ -9105,7 +9930,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 277,
@@ -9138,7 +9966,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 278,
@@ -9171,7 +10002,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 2
+    "items_count": 2,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 279,
@@ -9204,7 +10038,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 1
+    "items_count": 1,
+    "is_summary_row": false,
+    "parent_100_id": 15,
+    "chapter_trophy_id": null
   },
   {
     "id": 280,
@@ -9237,7 +10074,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 10
+    "items_count": 10,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 281,
@@ -9270,7 +10110,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 5
+    "items_count": 5,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 282,
@@ -9303,7 +10146,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 7
+    "items_count": 7,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 283,
@@ -9336,7 +10182,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 6
+    "items_count": 6,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 284,
@@ -9369,7 +10218,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 6
+    "items_count": 6,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 285,
@@ -9402,7 +10254,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 6
+    "items_count": 6,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 286,
@@ -9435,7 +10290,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 11
+    "items_count": 11,
+    "is_summary_row": false,
+    "parent_100_id": 41,
+    "chapter_trophy_id": null
   },
   {
     "id": 287,
@@ -9468,7 +10326,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 130
+    "items_count": 130,
+    "is_summary_row": false,
+    "parent_100_id": 4,
+    "chapter_trophy_id": null
   },
   {
     "id": 288,
@@ -9501,7 +10362,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 202
+    "items_count": 202,
+    "is_summary_row": false,
+    "parent_100_id": 4,
+    "chapter_trophy_id": null
   },
   {
     "id": 289,
@@ -9534,7 +10398,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 40
+    "items_count": 40,
+    "is_summary_row": false,
+    "parent_100_id": 4,
+    "chapter_trophy_id": null
   },
   {
     "id": 290,
@@ -9567,7 +10434,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 25
+    "items_count": 25,
+    "is_summary_row": false,
+    "parent_100_id": 4,
+    "chapter_trophy_id": null
   },
   {
     "id": 291,
@@ -9577,7 +10447,7 @@
     "title_en": "WAiNK Locations",
     "title_pl": "Lokacje WAiNK",
     "description_en": "Landmarks, Curiosities, and Sculptures scanned with your phone",
-    "description_pl": "Landmarks, Curiosities i Sculptures skanowane telefonem",
+    "description_pl": "Zabytki, osobliwości i rzeźby skanowane aplikacją WAiNK w telefonie.",
     "region": null,
     "required_for_100": true,
     "required_for_platinum": false,
@@ -9600,7 +10470,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 100
+    "items_count": 100,
+    "is_summary_row": false,
+    "parent_100_id": 8,
+    "chapter_trophy_id": null
   },
   {
     "id": 292,
@@ -9633,7 +10506,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 125
+    "items_count": 125,
+    "is_summary_row": false,
+    "parent_100_id": 64,
+    "chapter_trophy_id": null
   },
   {
     "id": 293,
@@ -9666,7 +10542,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 34
+    "items_count": 34,
+    "is_summary_row": false,
+    "parent_100_id": 63,
+    "chapter_trophy_id": null
   },
   {
     "id": 294,
@@ -9699,7 +10578,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 79
+    "items_count": 79,
+    "is_summary_row": false,
+    "parent_100_id": 66,
+    "chapter_trophy_id": null
   },
   {
     "id": 295,
@@ -9732,7 +10614,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 100
+    "items_count": 100,
+    "is_summary_row": false,
+    "parent_100_id": 70,
+    "chapter_trophy_id": null
   },
   {
     "id": 296,
@@ -9765,7 +10650,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 15
+    "items_count": 15,
+    "is_summary_row": false,
+    "parent_100_id": null,
+    "chapter_trophy_id": null
   },
   {
     "id": 297,
@@ -9798,7 +10686,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 255
+    "items_count": 255,
+    "is_summary_row": false,
+    "parent_100_id": 72,
+    "chapter_trophy_id": null
   },
   {
     "id": 298,
@@ -9831,7 +10722,10 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 277
+    "items_count": 277,
+    "is_summary_row": false,
+    "parent_100_id": 19,
+    "chapter_trophy_id": null
   },
   {
     "id": 299,
@@ -9864,6 +10758,9 @@
     "unlock_mission": null,
     "required_targets": null,
     "estimated_payout_usd": null,
-    "items_count": 66
+    "items_count": 66,
+    "is_summary_row": false,
+    "parent_100_id": 71,
+    "chapter_trophy_id": null
   }
 ]

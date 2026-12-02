@@ -31,7 +31,7 @@ CHEAT_NAME_PL: dict[int, str] = {
     28: "Progen Emerus",
     29: "Czołg Hauners Rhino",
     30: "Myśliwiec Hauners P-996 Lazer",
-    31: "Karetka (Ambulance)",
+    31: "Karetka pogotowia",
     32: "Poduszkowiec Airboat 09",
     33: "Bravado Banshee",
     34: "Rower Tuff BMX",
@@ -60,7 +60,7 @@ CHEAT_NAME_PL: dict[int, str] = {
     57: "Filtr: Guma balonowa",
     58: "Filtr: Przyspieszenie",
     59: "Filtr: Rybie oko",
-    60: "Filtr: Pixel Art",
+    60: "Filtr: Pikselowy",
     61: "Filtr: Piekielny krajobraz",
 }
 
@@ -296,9 +296,15 @@ STORY_NOTES_EN: dict[int, str] = {
     9: "Unlocks Kenton's shipwreck treasure hunt",
     11: "Lucia's release from prison",
     12: "Unlocks the BuckMe banking app",
-    20: "Warning: temporarily locks some Keys side activities",
+    20: (
+        "Missable window: temporarily locks several Leonida Keys side activities once triggered "
+        "— finish nearby tasks first."
+    ),
     22: "Completes Chapter 1; Trophy: Paradise Lost",
-    24: "Complete before 'Slam Dunk', otherwise police recover the ambulance",
+    24: (
+        "Missable: complete before starting 'Slam Dunk', otherwise police recover the ambulance "
+        "and the mission disappears permanently."
+    ),
     27: "Unlocks vehicle theft and tracker registration",
     28: "Listed as 'Got Pills?' in some sources",
     31: "Restores character switching; Trophy: Trust",
@@ -320,9 +326,27 @@ STORY_NOTES_EN: dict[int, str] = {
     85: "Chapter 4 finale; Trophy: Top Of The World, Ma",
     89: "Choice: help Mattia or refuse",
     90: "Trophy: Snow Storm",
-    91: "Point of no return before the finale — create a manual save!",
+    91: (
+        "Point of no return before the Chapter 5 finale — create a manual save first to finish "
+        "open activities."
+    ),
     92: "Story finale (3 endings); Trophy: You Gotta Know When to Get Off",
     93: "Optional story task counted separately ($150,000 BuckMe transfer)",
+}
+
+STORY_NOTES_PL: dict[int, str] = {
+    20: (
+        "Zadanie pomijalne (okno czasowe): po uruchomieniu blokuje tymczasowo część zadań "
+        "pobocznych w Leonida Keys — najpierw dokończ lokalne aktywności."
+    ),
+    24: (
+        "Zadanie pomijalne: ukończ je przed misją „Wsad” (Slam Dunk), inaczej policja odzyska "
+        "karetkę i zadanie przepadnie."
+    ),
+    91: (
+        "Punkt bez powrotu przed finałem Rozdziału 5 — wykonaj ręczny zapis gry, aby nie stracić "
+        "dostępu do otwartych aktywności."
+    ),
 }
 
 SIDE_QUEST_NOTES_EN: dict[int, str] = {
@@ -330,24 +354,57 @@ SIDE_QUEST_NOTES_EN: dict[int, str] = {
     3: "Unlocked after mission 'Island Dreams'",
     4: "Kenton disappears after Ch. 1 and returns before Ch. 3",
     5: "Trophy: This Was No Boat Accident",
-    6: "Available only at night in Grassrivers",
-    8: "Available only at night in Grassrivers",
+    6: "Night only (in-game nighttime): investigate sightings in Grassrivers after dark.",
+    8: "Night only (in-game nighttime): track down Mr. Mangrove in Grassrivers after dark.",
     9: "Port Gellhorn",
     11: "Unlocked after mission 'Coffee Break'",
     12: "Trophy: Fair Game + 1% toward 100%",
     13: "Unlocked after story mission 'Moses'",
     16: "Ambrosia region",
-    21: "Complete immediately when it appears on the map!",
+    21: (
+        "Time-sensitive encounter: accept and finish immediately when it spawns on the map "
+        "before the timer/window expires."
+    ),
     23: "Unlocks jewelry stores for Smash N Grabs",
+    24: "Optional Chapter 3 side gig for Yasmani involving ATM hits — check your phone to start.",
+    26: "Optional Chapter 3 theft job to steal the Gold Blammer — complete whenever available.",
+    27: "Optional Chapter 3 bank heist jobs for Yasmani — complete as extra side cash/progress.",
     28: "Unlocks 8 large bank vaults across Vice City",
     30: "Unlocked after mission 'Clonin' Keys, Makin' Gs'",
     34: "Trophy: Supply & Demand",
     35: "Unlocked after story mission 'Tyrone'",
     36: "Trophy: Spin On This!",
-    52: "Go solo without your partner",
+    52: "Solo only: approach Eddie Acosta's party alone without your partner.",
     53: "Unlocked after collecting all 15 No Flusher tags",
+    57: (
+        "Solo only: triggered by arriving alone without your partner — switch or dismiss your "
+        "companion first."
+    ),
     59: "Trophy: The Lone Rider",
     64: "Trophy: Road to Rehabilitation",
+}
+
+SIDE_QUEST_NOTES_PL: dict[int, str] = {
+    6: "Dostępne wyłącznie w nocy (czas w grze) na terenie Grassrivers — wypatruj ikony po zmroku.",
+    8: "Dostępne wyłącznie w nocy (czas w grze) na bagnach Grassrivers — pomóż Kirkowi po zmroku.",
+    21: (
+        "Zadanie czasowe (pomijalne): pojawia się tymczasowo na mapie — wykonaj je od razu, "
+        "zanim zniknie."
+    ),
+    24: (
+        "Opcjonalne zlecenie poboczne dla Yasmaniego (akcje przy bankomatach) — aktywujesz je "
+        "od Rozdziału 3."
+    ),
+    26: (
+        "Opcjonalne zadanie kradzieży złotego Blammera od Rozdziału 3 — zalicza się do "
+        "opcjonalnej puli zadań."
+    ),
+    27: (
+        "Opcjonalne napady bankowe na zlecenie Yasmaniego w Rozdziale 3 — dodatkowy zarobek "
+        "i postęp opcjonalny."
+    ),
+    52: "Wymóg solo: pojedź na imprezę Eddiego Acosty w pojedynkę, bez towarzysza.",
+    57: "Wymóg solo: podejdź do zadania Billy'ego samotnie (oddziel się wcześniej od partnera).",
 }
 
 COLLECTIBLE_NOTES_EN: dict[int, str] = {
@@ -384,4 +441,8 @@ COLLECTIBLE_NOTES_EN: dict[int, str] = {
     46: "7 animal groups studied with binoculars",
     47: "Scanned via WAiNK app (280 standout vehicles do not count)",
     48: "53 firearms, 9 melee weapons, 4 explosives",
+}
+
+COLLECTIBLE_NOTES_PL: dict[int, str] = {
+    40: "Zabytki, osobliwości i rzeźby skanowane aplikacją WAiNK w telefonie.",
 }

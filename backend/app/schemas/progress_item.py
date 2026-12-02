@@ -47,3 +47,6 @@ class ProgressItemExportSchema(BaseModel):
     required_targets: str | None = None
     estimated_payout_usd: str | None = None
     items_count: int | None = None
+    is_summary_row: bool = False
+    parent_100_id: int | None = None
+    chapter_trophy_id: int | None = None

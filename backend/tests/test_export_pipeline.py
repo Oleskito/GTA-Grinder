@@ -89,6 +89,8 @@ def test_export_static_writes_real_utf8_json_datasets(
     category_counts: dict[str, int] = {}
     for item in validated_tracker:
         category_counts[item.category] = category_counts.get(item.category, 0) + 1
+        assert item.description_en and item.description_en.strip()
+        assert item.description_pl and item.description_pl.strip()
     assert category_counts == {
         "trophies_checklist": 72,
         "story_missions": 93,
@@ -96,6 +98,26 @@ def test_export_static_writes_real_utf8_json_datasets(
         "banks": 22,
         "collectibles": 48,
     }
+    trophies_count = sum(
+        1
+        for item in validated_tracker
+        if item.category == "trophies_checklist" and item.required_for_platinum
+    )
+    req100_count = sum(
+        1
+        for item in validated_tracker
+        if item.category == "trophies_checklist" and item.required_for_100
+    )
+    actionable_count = sum(1 for item in validated_tracker if not item.is_summary_row)
+    mandatory_91_count = sum(1 for item in validated_tracker if item.parent_100_id == 56)
+    banks_linked_count = sum(1 for item in validated_tracker if item.parent_100_id == 58)
+    large_vaults_count = sum(1 for item in validated_tracker if item.chapter_trophy_id == 9)
+    assert trophies_count == 55
+    assert req100_count == 35
+    assert actionable_count == 280
+    assert mandatory_91_count == 91
+    assert banks_linked_count == 22
+    assert large_vaults_count == 8
 
     cheats_raw = (tmp_path / "cheats.json").read_text(encoding="utf-8")
     assert "Dodaje 250 000 $" in cheats_raw
