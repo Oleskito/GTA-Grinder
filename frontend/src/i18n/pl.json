@@ -156,8 +156,8 @@
       "title": "Tracker Ukończenia 100% i Platyny",
       "shortTitle": "Tracker",
       "metaTitle": "Tracker Ukończenia 100% i Platyny — GTAGRINDER.COM",
-      "metaDescription": "Kompletna, zsynchronizowana checklista do GTA VI obejmująca wszystkie 55 trofeów PS5 / osiągnięć Xbox (1000G), 35 wymagań do 100% gry, 91 misji fabularnych, 65 zadań pobocznych, 22 banki oraz 48 kategorii znajdziek i kompendium.",
-      "description": "Kompletna, zsynchronizowana checklista do GTA VI obejmująca wszystkie 55 trofeów PS5 / osiągnięć Xbox (1000G), 35 wymagań do 100% gry, 91 misji fabularnych, 65 zadań pobocznych, 22 banki oraz 48 kategorii znajdziek i kompendium.",
+      "metaDescription": "Kompletna, zsynchronizowana checklista do GTA VI obejmująca wszystkie 55 trofeów PS5 / osiągnięć Xbox (1000G), 35 wymagań do 100% gry, 93 misje fabularne (91 obowiązkowych), 20 linii zadań pobocznych (64 zadania), 22 banki oraz 40 podgrup znajdziek.",
+      "description": "Kompletna, zsynchronizowana checklista do GTA VI obejmująca wszystkie 55 trofeów PS5 / osiągnięć Xbox (1000G), 35 wymagań do 100% gry, 93 misje fabularne (91 obowiązkowych), 20 linii zadań pobocznych (64 zadania), 22 banki oraz 40 podgrup znajdziek.",
       "phase4Note": "Odznaczaj ukończone zadania poniżej — misje, banki i znajdźki automatycznie aktualizują postęp w zakładkach Trofea (55) oraz Checklista 100% (35).",
       "columns": {
         "id": "ID",
@@ -178,31 +178,35 @@
           "linkText": "na dole strony wygenerujesz kod przenoszenia postępu",
           "suffix": " między urządzeniami."
         },
-        "searchPlaceholder": "Szukaj nazwy, zleceniodawcy, dzielnicy lub notatek...",
+        "searchPlaceholder": "Szukaj misji, trofeów, banków, znajdziek lub zleceniodawców...",
         "statusLabel": "Status",
         "statuses": {
           "all": "Wszystkie",
           "completed": "Ukończone",
           "remaining": "Pozostałe"
         },
-        "missableOnly": "Pomijalne / Czasowe",
-        "missableBadge": "Zadanie pomijalne",
+        "missableOnly": "Pomijalne / Czasowe / Solo",
+        "missableBadge": "POMIJALNE",
         "requiredBadge": "100%",
         "platinumBadge": "Wymagane do Platyny",
         "platinumLabel": "Próg trofeum",
         "required100Label": "Do 100% (Platyna)",
         "mandatory91Badge": "Zadanie fabularne",
-        "optionalStoryBadge": "ZADANIE OPCJONALNE",
-        "honestAbeChapterLabel": "Rozdział 5 (Opcjonalne)",
-        "honestAbeDescription": "Opcjonalnie liczone zadanie fabularne (przelew 150 000 $ przez aplikację BuckMe)",
+        "optionalBadge": "OPCJONALNE",
+        "questPrereqBadge": "ODBLOKOWUJE ZADANIE",
         "missionNumberLabel": "Misja #{num}",
         "chapterLabel": "Rozdz. {num}",
         "payoutLabel": "Szac. łup",
         "itemsCountLabel": "{count} elementów",
-        "unlockLabel": "Odblokowanie po",
+        "unlockLabel": "Dostępne po misji",
         "targetsLabel": "Cele",
         "weightLabel": "Waga",
         "platinumCardBadge": "PLATYNA",
+        "expandChildren": "Pokaż {count} pozycji",
+        "collapseChildren": "Ukryj {count} pozycji",
+        "drawerChapterHeading": "Rozdział {num}",
+        "drawerSmallBanksHeading": "14 małych oddziałów (po misji Credit Check w Rozdz. 3)",
+        "drawerLargeVaultsHeading": "8 dużych skarbców (po misji That's Where The Money Is... w Rozdz. 4)",
         "cascadeConfirmTitle": "Potwierdź synchronizację",
         "cascadeConfirmBody": "Czy na pewno chcesz oznaczyć „{itemName}” oraz {count} powiązanych pozycji jako ukończone?",
         "cascadeConfirmYes": "Potwierdź",
@@ -216,10 +220,16 @@
         "strictParentHints": {
           "1": "Wymaga odhaczenia podpunktów: zdobądź wszystkie pozostałe 54 trofea w zakładce Trofea.",
           "2": "Wymaga odhaczenia podpunktów: ukończ wszystkie 34 pozostałe wymogi w zakładce Checklista 100%.",
-          "6": "Wymaga odhaczenia podpunktów: ukończ min. 8 linii fabularnych Nieznajomych w zakładce Zadania Poboczne.",
-          "7": "Wymaga odhaczenia podpunktów: zaznacz konkretne zebrane zestawy kart (min. 15 z 18) w zakładce Znajdźki i Kompendium.",
-          "41": "Wymaga odhaczenia podpunktów: zaznacz min. 5 z 7 wraków Kentona w zakładce Znajdźki i Kompendium."
+          "6": "Wymaga odhaczenia podpunktów: ukończ min. 8 linii fabularnych Nieznajomych i dziwaków poniżej lub w zakładce Nieznajomi i dziwacy.",
+          "7": "Wymaga odhaczenia podpunktów: rozwiń tę kartę i zaznacz min. 15 z 18 zebranych zestawów kart.",
+          "41": "Wymaga odhaczenia podpunktów: rozwiń tę kartę i zaznacz min. 5 z 7 wraków Kentona."
         },
+        "questlineTasksProgress": "{done} / {total} zadań",
+        "questlineSfBadge": "NIEZNAJOMI I DZIWACY (8 WYM.)",
+        "questlineOptionalBadge": "OPCJONALNY WĄTEK",
+        "questlineUnlockChapter": "Od Rozdz. {num}",
+        "questlineLinkedTrophy": "Trofeum: {title}",
+        "questlineCompleteBadge": "Ukończono",
         "subProgress": {
           "storyMandatory": "{done} / {total} misji obowiązkowych",
           "banksAll": "{done} / {total} banków",
@@ -263,10 +273,7 @@
           "all": "Wszystkie",
           "checklist_100": "Checklista 100%",
           "trophies": "Trofea",
-          "story_missions": "Misje Fabularne",
-          "side_quests": "Zadania Poboczne",
-          "banks": "Banki",
-          "collectibles": "Znajdźki i Kompendium"
+          "strangers_freaks": "Nieznajomi i dziwacy"
         },
         "categories": {
           "all": "Wszystkie",
@@ -294,9 +301,11 @@
             "Solo Only": "Tylko solo"
           },
           "timeSensitiveNotes": {
+            "Missable": "POMIJALNE",
             "Night Only": "TYLKO W NOCY",
-            "Time-Sensitive!": "ZADANIE POMIJALNE",
-            "Optional": "OPCJONALNE",
+            "Time-Sensitive!": "CZASOWE",
+            "Story Lock": "BLOKADA FABULARNA",
+            "Side Gig": "ZLECENIE POBOCZNE",
             "Solo Only": "TYLKO SOLO"
           },
           "weights": {
@@ -378,7 +387,7 @@
             "$100,000": "100 000 $",
             "$200,000": "200 000 $",
             "$250,000 (PowerPyx) / $100,000 (Xboxygen)": "250 000 $ (PowerPyx) / 100 000 $ (Xboxygen)",
-            "0 (Optional)": "0 (opcjonalne)",
+            "0 (Optional)": "Wymagane do zadania „The Final Flush”",
             "1 (Final mission)": "1 (misja finałowa)",
             "10": "10",
             "100": "100",

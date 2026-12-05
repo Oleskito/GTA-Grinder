@@ -1,31 +1,20 @@
 import type { CompletionMap } from "@/lib/trackerSync";
 import type { ProgressItem } from "@/types/data";
 
-export type TrackerTab =
-  | "all"
-  | "checklist_100"
-  | "trophies"
-  | "story_missions"
-  | "side_quests"
-  | "banks"
-  | "collectibles";
+export type TrackerTab = "all" | "checklist_100" | "trophies" | "strangers_freaks";
 
 export const TRACKER_TAB_ORDER: readonly TrackerTab[] = [
   "all",
   "checklist_100",
   "trophies",
-  "story_missions",
-  "side_quests",
-  "banks",
-  "collectibles",
+  "strangers_freaks",
 ];
 
 /** Derived meta-trophies that unlock strictly from completing all underlying items. */
 export const META_PLATINUM_TROPHY_ID = 1;
 export const META_100_TROPHY_ID = 2;
-export const HONEST_ABE_ITEM_ID = 165;
 
-const STRANGERS_FREAKS_TROPHY_ID = 6;
+export const STRANGERS_FREAKS_TROPHY_ID = 6;
 const MAIN_STORY_100_ID = 56;
 const OPTIONAL_TASKS_100_ID = 57;
 const SMALL_BANKS_100_ID = 58;
@@ -34,6 +23,45 @@ const CARD_SETS_100_ID = 7;
 const MEDITATION_100_ID = 15;
 const TREASURE_SETS_100_ID = 41;
 const STUNTS_100_ID = 4;
+
+const NO_FLUSHER_TAGS_SLUG = "collectible-45-no-flusher-tags";
+
+/** Parent cards that render an inline collapsible accordion drawer of their sub-items. */
+export const EXPANDABLE_DRAWER_PARENT_IDS: ReadonlySet<number> = new Set([
+  SMALL_BANKS_100_ID, // 58: All Bank Robberies (22)
+  LARGE_VAULTS_TROPHY_ID, // 9: Maximum Withdrawal (8 large vaults)
+  MAIN_STORY_100_ID, // 56: Main Story Missions (93 total / 91 mandatory)
+  CARD_SETS_100_ID, // 7: Don't Touch My Deck (18 collectible card sets)
+  MEDITATION_100_ID, // 15: Positive Mental Attitude (10 meditation spots)
+  TREASURE_SETS_100_ID, // 41: This Was No Boat Accident (7 treasure sets)
+  STUNTS_100_ID, // 4: Cunning Stunts (4 stunt categories)
+  STRANGERS_FREAKS_TROPHY_ID, // 6: Strangers & Freaks (18 questlines, 8 required)
+  30, // Chapter 1 Trophy
+  31, // Chapter 2 Trophy
+  32, // Chapter 3 Trophy
+  33, // Chapter 4 Trophy
+  3, // Chapter 5 Finale Trophy
+  40, // Andy questline trophy
+  42, // Billy questline trophy
+  43, // Randy questline trophy
+  44, // Tyrone questline trophy
+]);
+
+/** Return true if item is the No Flusher Tags prerequisite collectible for The Final Flush. */
+export function isCollectibleSideQuestPrereq(item: ProgressItem): boolean {
+  return item.slug === NO_FLUSHER_TAGS_SLUG;
+}
+
+/** Return true if item is purely optional and does not contribute to 100% or Platinum. */
+export function isPureOptionalItem(item: ProgressItem): boolean {
+  return (
+    !item.required_for_100 &&
+    !item.required_for_platinum &&
+    item.parent_100_id === null &&
+    item.chapter_trophy_id === null &&
+    !isCollectibleSideQuestPrereq(item)
+  );
+}
 
 /**
  * Parents that must strictly auto-unlock from child items (meta-trophies or "N of M" subsets
@@ -75,15 +103,34 @@ export interface TrackerGroupRule {
   requiredCount: number;
 }
 
+export interface QuestlineGroup {
+  id: string;
+  questGiver: string;
+  subcategory: string;
+  countsForSfTrophy: boolean;
+  linkedTrophyId: number | null;
+  unlockChapter: number;
+  playableCharacter: string | null;
+  sortOrder: number;
+  taskIds: number[];
+  requiredTaskIds: number[];
+  tasks: ProgressItem[];
+}
+
 export interface TrackerSyncGraph {
+  allItems: ProgressItem[];
   itemsById: Map<number, ProgressItem>;
   checklist100Items: ProgressItem[];
   concrete100Items: ProgressItem[];
   trophyItems: ProgressItem[];
   nonPlatinumTrophyItems: ProgressItem[];
+  trophiesChecklistItems: ProgressItem[];
+  standaloneCollectibleItems: ProgressItem[];
   actionableItems: ProgressItem[];
+  storyAllItems: ProgressItem[];
   storyMandatoryItems: ProgressItem[];
   sideQuestItems: ProgressItem[];
+  questlines: QuestlineGroup[];
   banksItems: ProgressItem[];
   largeVaultItems: ProgressItem[];
   cardSetItems: ProgressItem[];
@@ -95,36 +142,33 @@ export interface TrackerSyncGraph {
   partnerById: Map<number, number>;
   chapterByTrophyId: Map<number, number>;
   storyMandatoryIndexById: Map<number, number>;
+  storyMissionNumberById: Map<number, number>;
 }
 
-/** Return true if item represents a single concrete actionable objective (279 deduplicated total). */
+export type TrackerDisplayEntry =
+  | { kind: "item"; item: ProgressItem; sortOrder: number }
+  | { kind: "questline"; questline: QuestlineGroup; sortOrder: number };
+
+/** Return true if item represents a concrete actionable objective (272 non-summary items). */
 export function isActionableTrackerItem(item: ProgressItem): boolean {
-  return (
-    !item.is_summary_row &&
-    (item.category !== "story_missions" ||
-      item.is_mandatory_91 === true ||
-      item.id === HONEST_ABE_ITEM_ID)
-  );
-}
-
-/** Return sort priority placing Honest Abe at the very end of Side Quests & Activities. */
-export function getTrackerDisplaySortOrder(item: ProgressItem): number {
-  if (item.id === HONEST_ABE_ITEM_ID) {
-    return 229.5;
-  }
-  return item.sort_order;
+  return !item.is_summary_row;
 }
 
 /** Build deterministic parent/child lookup structures dynamically from tracker items. */
 export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
+  const sortedAllItems = [...items].sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
   const itemsById = new Map<number, ProgressItem>();
   const parentChildrenMap = new Map<number, number[]>();
   const chapterTrophyChildrenMap = new Map<number, number[]>();
   const sfQuestlinesByGiver = new Map<string, number[]>();
+  const questlineTasksMap = new Map<string, ProgressItem[]>();
 
   const checklist100Items: ProgressItem[] = [];
   const trophyItems: ProgressItem[] = [];
+  const trophiesChecklistItems: ProgressItem[] = [];
+  const standaloneCollectibleItems: ProgressItem[] = [];
   const actionableItems: ProgressItem[] = [];
+  const storyAllItems: ProgressItem[] = [];
   const storyMandatoryItems: ProgressItem[] = [];
   const sideQuestItems: ProgressItem[] = [];
   const banksItems: ProgressItem[] = [];
@@ -135,27 +179,42 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
   const stuntItems: ProgressItem[] = [];
   const chapterByTrophyId = new Map<number, number>();
 
-  for (const item of items) {
+  for (const item of sortedAllItems) {
     itemsById.set(item.id, item);
 
-    if (item.category === "trophies_checklist" && item.required_for_100) {
-      checklist100Items.push(item);
-    }
-    if (item.category === "trophies_checklist" && item.required_for_platinum) {
-      trophyItems.push(item);
+    if (item.category === "trophies_checklist") {
+      trophiesChecklistItems.push(item);
+      if (item.required_for_100) {
+        checklist100Items.push(item);
+      }
+      if (item.required_for_platinum) {
+        trophyItems.push(item);
+      }
     }
     if (isActionableTrackerItem(item)) {
       actionableItems.push(item);
     }
-    if (item.category === "story_missions" && item.is_mandatory_91) {
-      storyMandatoryItems.push(item);
-      if (item.chapter_trophy_id !== null && item.chapter_number !== null) {
-        chapterByTrophyId.set(item.chapter_trophy_id, item.chapter_number);
+    if (item.category === "story_missions") {
+      storyAllItems.push(item);
+      if (item.is_mandatory_91) {
+        storyMandatoryItems.push(item);
+        if (item.chapter_trophy_id !== null && item.chapter_number !== null) {
+          chapterByTrophyId.set(item.chapter_trophy_id, item.chapter_number);
+        }
       }
     }
-    if (item.category === "side_quests" || item.id === HONEST_ABE_ITEM_ID) {
+    if (item.category === "side_quests") {
       sideQuestItems.push(item);
-      if (item.subcategory === "Strangers & Freaks" && item.quest_giver && item.time_sensitive_note !== "Optional") {
+      const giverKey = item.quest_giver ?? item.title_en;
+      const giverTasks = questlineTasksMap.get(giverKey) ?? [];
+      giverTasks.push(item);
+      questlineTasksMap.set(giverKey, giverTasks);
+
+      if (
+        item.subcategory === "Strangers & Freaks" &&
+        item.quest_giver &&
+        item.time_sensitive_note !== "Optional"
+      ) {
         const list = sfQuestlinesByGiver.get(item.quest_giver) ?? [];
         list.push(item.id);
         sfQuestlinesByGiver.set(item.quest_giver, list);
@@ -176,6 +235,8 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
         treasureSetItems.push(item);
       } else if (item.subcategory === "Stunts") {
         stuntItems.push(item);
+      } else if (isCollectibleSideQuestPrereq(item)) {
+        standaloneCollectibleItems.push(item);
       }
     }
 
@@ -216,21 +277,70 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
     partnerById.set(trophyId, missionId);
   }
 
+  storyAllItems.sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+  const storyMissionNumberById = new Map<number, number>();
+  storyAllItems.forEach((mission, idx) => {
+    storyMissionNumberById.set(mission.id, idx + 1);
+  });
+
   storyMandatoryItems.sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
   const storyMandatoryIndexById = new Map<number, number>();
   storyMandatoryItems.forEach((mission, idx) => {
     storyMandatoryIndexById.set(mission.id, idx + 1);
   });
 
+  const questlines: QuestlineGroup[] = [];
+  for (const [questGiver, tasks] of questlineTasksMap.entries()) {
+    const sortedTasks = [...tasks].sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+    const subcategory = sortedTasks[0]?.subcategory ?? "Strangers & Freaks";
+    const countsForSfTrophy = subcategory === "Strangers & Freaks";
+    const unlockChapter = Math.min(
+      ...sortedTasks.map((t) => t.chapter_number ?? Number.MAX_SAFE_INTEGER),
+    );
+    const uniqueChars = Array.from(
+      new Set(sortedTasks.map((t) => t.playable_character).filter((c): c is string => Boolean(c))),
+    );
+    const specificChapterTrophy =
+      sortedTasks.find(
+        (t) => t.chapter_trophy_id !== null && t.chapter_trophy_id !== STRANGERS_FREAKS_TROPHY_ID,
+      )?.chapter_trophy_id ?? null;
+    const linkedParentTrophy =
+      sortedTasks.find((t) => t.parent_100_id !== null)?.parent_100_id ?? null;
+    const linkedTrophyId =
+      specificChapterTrophy ?? linkedParentTrophy ?? (questGiver === "Kenton" ? TREASURE_SETS_100_ID : null);
+
+    questlines.push({
+      id: `questline:${questGiver}`,
+      questGiver,
+      subcategory,
+      countsForSfTrophy,
+      linkedTrophyId,
+      unlockChapter: Number.isFinite(unlockChapter) ? unlockChapter : 1,
+      playableCharacter:
+        uniqueChars.length === 1 ? uniqueChars[0] : uniqueChars.length > 1 ? "Jason / Lucia" : null,
+      sortOrder: sortedTasks[0]?.sort_order ?? 0,
+      taskIds: sortedTasks.map((t) => t.id),
+      requiredTaskIds: sortedTasks
+        .filter((t) => t.time_sensitive_note !== "Optional")
+        .map((t) => t.id),
+      tasks: sortedTasks,
+    });
+  }
+
   return {
+    allItems: sortedAllItems,
     itemsById,
     checklist100Items,
     concrete100Items: checklist100Items.filter((item) => item.id !== META_100_TROPHY_ID),
     trophyItems,
     nonPlatinumTrophyItems: trophyItems.filter((item) => item.id !== META_PLATINUM_TROPHY_ID),
+    trophiesChecklistItems,
+    standaloneCollectibleItems,
     actionableItems,
+    storyAllItems,
     storyMandatoryItems,
     sideQuestItems,
+    questlines,
     banksItems,
     largeVaultItems,
     cardSetItems,
@@ -242,25 +352,86 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
     partnerById,
     chapterByTrophyId,
     storyMandatoryIndexById,
+    storyMissionNumberById,
   };
 }
 
-/** Return true if a tracker item matches the active category tab. */
+/** Return top-level display entries (parent cards and questline groups) for the active tab. */
+export function getEntriesForTab(tab: TrackerTab, graph: TrackerSyncGraph): TrackerDisplayEntry[] {
+  switch (tab) {
+    case "all": {
+      const entries: TrackerDisplayEntry[] = [
+        ...graph.trophiesChecklistItems.map(
+          (item): TrackerDisplayEntry => ({
+            kind: "item",
+            item,
+            sortOrder: item.sort_order,
+          }),
+        ),
+        ...graph.questlines.map(
+          (questline): TrackerDisplayEntry => ({
+            kind: "questline",
+            questline,
+            sortOrder: questline.sortOrder,
+          }),
+        ),
+        ...graph.standaloneCollectibleItems.map(
+          (item): TrackerDisplayEntry => ({
+            kind: "item",
+            item,
+            sortOrder: item.sort_order,
+          }),
+        ),
+      ];
+      return entries.sort((a, b) => a.sortOrder - b.sortOrder);
+    }
+    case "checklist_100":
+      return graph.checklist100Items.map((item) => ({
+        kind: "item",
+        item,
+        sortOrder: item.sort_order,
+      }));
+    case "trophies":
+      return graph.trophyItems.map((item) => ({
+        kind: "item",
+        item,
+        sortOrder: item.sort_order,
+      }));
+    case "strangers_freaks":
+      return graph.questlines.map((questline) => ({
+        kind: "questline",
+        questline,
+        sortOrder: questline.sortOrder,
+      }));
+  }
+}
+
+/** Return ordered concrete child items displayed inside a parent card's accordion drawer. */
+export function getDrawerChildrenForItem(itemId: number, graph: TrackerSyncGraph): ProgressItem[] {
+  if (itemId === MAIN_STORY_100_ID) {
+    return graph.storyAllItems;
+  }
+  const rule = graph.groupRulesByParentId.get(itemId);
+  if (!rule) {
+    return [];
+  }
+  return rule.childIds
+    .map((id) => graph.itemsById.get(id))
+    .filter((child): child is ProgressItem => child !== undefined)
+    .sort((a, b) => a.sort_order - b.sort_order || a.id - b.id);
+}
+
+/** Return true if a raw tracker item matches the active category tab filter. */
 export function matchesTrackerTab(item: ProgressItem, tab: TrackerTab): boolean {
   switch (tab) {
     case "all":
-      return isActionableTrackerItem(item);
+      return item.category === "trophies_checklist" || isCollectibleSideQuestPrereq(item);
     case "checklist_100":
       return item.category === "trophies_checklist" && item.required_for_100;
     case "trophies":
       return item.category === "trophies_checklist" && item.required_for_platinum;
-    case "story_missions":
-      return item.category === "story_missions" && item.is_mandatory_91 === true;
-    case "side_quests":
-      return item.category === "side_quests" || item.id === HONEST_ABE_ITEM_ID;
-    case "banks":
-    case "collectibles":
-      return item.category === tab;
+    case "strangers_freaks":
+      return item.category === "side_quests";
   }
 }
 
@@ -297,6 +468,7 @@ const CHAPTER_TROPHY_SEQUENCE: readonly { chapter: number; trophyId: number }[] 
 
 export interface ToggleSyncResult {
   nextMap: CompletionMap;
+  nextSuppressedParents: number[];
   addedAutoIds: number[];
   willCheck: boolean;
 }
@@ -307,12 +479,6 @@ function addAutoId(id: number, nextMap: CompletionMap): void {
   }
 }
 
-function removeAutoId(id: number, nextMap: CompletionMap): void {
-  if (nextMap[id] === "auto") {
-    delete nextMap[id];
-  }
-}
-
 function applyPairAddAuto(id: number, nextMap: CompletionMap, graph: TrackerSyncGraph): void {
   const partnerId = graph.partnerById.get(id);
   if (partnerId !== undefined) {
@@ -320,12 +486,51 @@ function applyPairAddAuto(id: number, nextMap: CompletionMap, graph: TrackerSync
   }
 }
 
+/** Clear suppression overrides for a toggled child item and all ancestor summary parents. */
+function clearAncestorSuppressions(
+  itemId: number,
+  suppressedSet: Set<number>,
+  graph: TrackerSyncGraph,
+): void {
+  suppressedSet.delete(itemId);
+  const item = graph.itemsById.get(itemId);
+  if (item) {
+    if (item.parent_100_id !== null) {
+      suppressedSet.delete(item.parent_100_id);
+    }
+    if (item.chapter_trophy_id !== null) {
+      suppressedSet.delete(item.chapter_trophy_id);
+    }
+    if (item.category === "story_missions" && item.is_mandatory_91) {
+      suppressedSet.delete(MAIN_STORY_100_ID);
+      if (item.chapter_number !== null) {
+        for (const { chapter, trophyId } of CHAPTER_TROPHY_SEQUENCE) {
+          if (chapter >= item.chapter_number) {
+            suppressedSet.delete(trophyId);
+          }
+        }
+      }
+    }
+    if (item.subcategory === "Strangers & Freaks") {
+      suppressedSet.delete(STRANGERS_FREAKS_TROPHY_ID);
+    }
+  }
+  const partnerId = graph.partnerById.get(itemId);
+  if (partnerId !== undefined) {
+    suppressedSet.delete(partnerId);
+  }
+  suppressedSet.delete(META_100_TROPHY_ID);
+  suppressedSet.delete(META_PLATINUM_TROPHY_ID);
+}
+
 /** Reconcile parent and meta trophies upward from underlying checked items (safe on load/import). */
 export function reconcileDerivedUpwardMap(
   currentMap: CompletionMap,
   graph: TrackerSyncGraph,
+  suppressedParents: Iterable<number> = [],
 ): CompletionMap {
   const nextMap: CompletionMap = { ...currentMap };
+  const suppressedSet = new Set(suppressedParents);
 
   for (const [missionId, trophyId] of SINGLE_MISSION_TROPHY_PAIRS) {
     if (missionId in nextMap) {
@@ -336,6 +541,9 @@ export function reconcileDerivedUpwardMap(
   }
 
   for (const rule of graph.groupRulesByParentId.values()) {
+    if (suppressedSet.has(rule.parentId)) {
+      continue;
+    }
     const doneCount = rule.childIds.filter((id) => id in nextMap).length;
     if (doneCount >= rule.requiredCount) {
       addAutoId(rule.parentId, nextMap);
@@ -343,11 +551,12 @@ export function reconcileDerivedUpwardMap(
   }
 
   const nextSet = new Set(Object.keys(nextMap).map((key) => Number(key)));
-  if (countCompletedSfQuestlines(nextSet, graph) >= 8) {
+  if (!suppressedSet.has(STRANGERS_FREAKS_TROPHY_ID) && countCompletedSfQuestlines(nextSet, graph) >= 8) {
     addAutoId(STRANGERS_FREAKS_TROPHY_ID, nextMap);
   }
 
   if (
+    !suppressedSet.has(META_100_TROPHY_ID) &&
     graph.concrete100Items.length > 0 &&
     graph.concrete100Items.every((item) => item.id in nextMap)
   ) {
@@ -355,6 +564,7 @@ export function reconcileDerivedUpwardMap(
   }
 
   if (
+    !suppressedSet.has(META_PLATINUM_TROPHY_ID) &&
     graph.nonPlatinumTrophyItems.length > 0 &&
     graph.nonPlatinumTrophyItems.every((item) => item.id in nextMap)
   ) {
@@ -381,19 +591,28 @@ export function reconcileDerivedUpward(ids: Iterable<number>, graph: TrackerSync
   return completionMapToIds(reconcileDerivedUpwardMap(map, graph));
 }
 
-function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph): void {
-  // Verify linear Chapter 1..5 completeness sequentially so later chapter trophies stay consistent.
-  let allPriorChaptersDone = true;
+function reconcileStrictBottomUp(
+  nextMap: CompletionMap,
+  graph: TrackerSyncGraph,
+  suppressedSet: Set<number>,
+): void {
+  // Verify linear Chapter 1..5 mission completeness while honoring manual parent uncheck suppression.
+  let allPriorChaptersMissionsDone = true;
   for (const { trophyId } of CHAPTER_TROPHY_SEQUENCE) {
     const rule = graph.groupRulesByParentId.get(trophyId);
-    const chapterDone =
+    const chapterMissionsComplete =
       rule !== undefined &&
-      allPriorChaptersDone &&
+      allPriorChaptersMissionsDone &&
       rule.childIds.filter((id) => id in nextMap).length >= rule.requiredCount;
-    if (chapterDone) {
+
+    if (!chapterMissionsComplete) {
+      allPriorChaptersMissionsDone = false;
+      suppressedSet.delete(trophyId);
+    }
+
+    if (chapterMissionsComplete && !suppressedSet.has(trophyId)) {
       addAutoId(trophyId, nextMap);
     } else {
-      allPriorChaptersDone = false;
       delete nextMap[trophyId];
     }
   }
@@ -403,7 +622,10 @@ function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph
       continue;
     }
     const doneCount = rule.childIds.filter((id) => id in nextMap).length;
-    if (doneCount >= rule.requiredCount) {
+    if (doneCount < rule.requiredCount) {
+      suppressedSet.delete(rule.parentId);
+    }
+    if (doneCount >= rule.requiredCount && !suppressedSet.has(rule.parentId)) {
       addAutoId(rule.parentId, nextMap);
     } else {
       delete nextMap[rule.parentId];
@@ -411,7 +633,7 @@ function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph
   }
 
   const currentSet = new Set(completionMapToIds(nextMap));
-  if (countCompletedSfQuestlines(currentSet, graph) >= 8) {
+  if (countCompletedSfQuestlines(currentSet, graph) >= 8 && !suppressedSet.has(STRANGERS_FREAKS_TROPHY_ID)) {
     addAutoId(STRANGERS_FREAKS_TROPHY_ID, nextMap);
   } else {
     delete nextMap[STRANGERS_FREAKS_TROPHY_ID];
@@ -419,7 +641,8 @@ function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph
 
   if (
     graph.concrete100Items.length > 0 &&
-    graph.concrete100Items.every((item) => item.id in nextMap)
+    graph.concrete100Items.every((item) => item.id in nextMap) &&
+    !suppressedSet.has(META_100_TROPHY_ID)
   ) {
     addAutoId(META_100_TROPHY_ID, nextMap);
   } else {
@@ -428,7 +651,8 @@ function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph
 
   if (
     graph.nonPlatinumTrophyItems.length > 0 &&
-    graph.nonPlatinumTrophyItems.every((item) => item.id in nextMap)
+    graph.nonPlatinumTrophyItems.every((item) => item.id in nextMap) &&
+    !suppressedSet.has(META_PLATINUM_TROPHY_ID)
   ) {
     addAutoId(META_PLATINUM_TROPHY_ID, nextMap);
   } else {
@@ -436,20 +660,165 @@ function reconcileStrictBottomUp(nextMap: CompletionMap, graph: TrackerSyncGraph
   }
 }
 
+/** Collect all transitive child/descendant IDs unlocked when checking a parent summary card or chapter trophy. */
+function collectParentCascadeDescendants(parentId: number, graph: TrackerSyncGraph): number[] {
+  const descendants = new Set<number>();
+  const chapter = graph.chapterByTrophyId.get(parentId);
+  if (chapter !== undefined) {
+    for (const c of CHAPTER_TROPHY_SEQUENCE) {
+      if (c.chapter < chapter) {
+        descendants.add(c.trophyId);
+      }
+    }
+    for (const mission of graph.storyMandatoryItems) {
+      if (mission.chapter_number !== null && mission.chapter_number <= chapter) {
+        descendants.add(mission.id);
+        const partner = graph.partnerById.get(mission.id);
+        if (partner !== undefined) {
+          descendants.add(partner);
+        }
+      }
+    }
+    return Array.from(descendants);
+  }
+
+  if (parentId === MAIN_STORY_100_ID) {
+    for (const c of CHAPTER_TROPHY_SEQUENCE) {
+      descendants.add(c.trophyId);
+    }
+    for (const mission of graph.storyMandatoryItems) {
+      descendants.add(mission.id);
+      const partner = graph.partnerById.get(mission.id);
+      if (partner !== undefined) {
+        descendants.add(partner);
+      }
+    }
+    return Array.from(descendants);
+  }
+
+  const rule = graph.groupRulesByParentId.get(parentId);
+  if (rule) {
+    for (const childId of rule.childIds) {
+      descendants.add(childId);
+      const partner = graph.partnerById.get(childId);
+      if (partner !== undefined) {
+        descendants.add(partner);
+      }
+    }
+  }
+  return Array.from(descendants);
+}
+
+/** Collect every ID still justified as "auto" by any remaining "manual" entry in nextMap. */
+function collectSupportedByRemainingManual(
+  nextMap: CompletionMap,
+  graph: TrackerSyncGraph,
+): Set<number> {
+  const supported = new Set<number>();
+
+  for (const [keyStr, source] of Object.entries(nextMap)) {
+    if (source !== "manual") {
+      continue;
+    }
+    const manualId = Number(keyStr);
+    const chapter = graph.chapterByTrophyId.get(manualId);
+    if (chapter !== undefined) {
+      for (const c of CHAPTER_TROPHY_SEQUENCE) {
+        if (c.chapter <= chapter) {
+          supported.add(c.trophyId);
+        }
+      }
+      for (const mission of graph.storyMandatoryItems) {
+        if (mission.chapter_number !== null && mission.chapter_number <= chapter) {
+          supported.add(mission.id);
+          const partner = graph.partnerById.get(mission.id);
+          if (partner !== undefined) {
+            supported.add(partner);
+          }
+        }
+      }
+      continue;
+    }
+
+    if (manualId === MAIN_STORY_100_ID) {
+      for (const c of CHAPTER_TROPHY_SEQUENCE) {
+        supported.add(c.trophyId);
+      }
+      for (const mission of graph.storyMandatoryItems) {
+        supported.add(mission.id);
+        const partner = graph.partnerById.get(mission.id);
+        if (partner !== undefined) {
+          supported.add(partner);
+        }
+      }
+      continue;
+    }
+
+    const rule = graph.groupRulesByParentId.get(manualId);
+    if (rule) {
+      for (const childId of rule.childIds) {
+        supported.add(childId);
+        const partner = graph.partnerById.get(childId);
+        if (partner !== undefined) {
+          supported.add(partner);
+        }
+      }
+    }
+
+    const missionIdx = graph.storyMandatoryIndexById.get(manualId);
+    if (missionIdx !== undefined) {
+      for (let i = 0; i <= missionIdx - 1; i += 1) {
+        const m = graph.storyMandatoryItems[i];
+        supported.add(m.id);
+        const p = graph.partnerById.get(m.id);
+        if (p !== undefined) {
+          supported.add(p);
+        }
+      }
+    }
+
+    const partnerId = graph.partnerById.get(manualId);
+    if (partnerId !== undefined) {
+      supported.add(partnerId);
+      const partnerMissionIdx = graph.storyMandatoryIndexById.get(partnerId);
+      if (partnerMissionIdx !== undefined) {
+        for (let i = 0; i <= partnerMissionIdx - 1; i += 1) {
+          const m = graph.storyMandatoryItems[i];
+          supported.add(m.id);
+          const p = graph.partnerById.get(m.id);
+          if (p !== undefined) {
+            supported.add(p);
+          }
+        }
+      }
+    }
+  }
+
+  return supported;
+}
+
 /**
- * Compute next manual/auto CompletionMap and exact list of newly added auto-synced IDs
- * without mutating the input map.
+ * Compute next manual/auto CompletionMap, parent suppression overrides, and newly added auto IDs.
+ * Unchecking a parent summary/chapter card removes its orphaned "auto" descendants while keeping
+ * every "manual" item intact. Unchecking a child never cascade-unchecks any sibling item.
  */
 export function computeToggleWithSources(
   currentMap: CompletionMap,
   toggledId: number,
   graph: TrackerSyncGraph,
+  suppressedParents: Iterable<number> = [],
 ): ToggleSyncResult {
   if (isStrictAutoOnlyParent(toggledId)) {
-    return { nextMap: currentMap, addedAutoIds: [], willCheck: toggledId in currentMap };
+    return {
+      nextMap: currentMap,
+      nextSuppressedParents: Array.from(suppressedParents),
+      addedAutoIds: [],
+      willCheck: toggledId in currentMap,
+    };
   }
 
   const nextMap: CompletionMap = { ...currentMap };
+  const suppressedSet = new Set(suppressedParents);
   const willCheck = !(toggledId in nextMap);
   const toggledChapter = graph.chapterByTrophyId.get(toggledId);
   const directMandatoryIdx = graph.storyMandatoryIndexById.get(toggledId);
@@ -457,12 +826,20 @@ export function computeToggleWithSources(
   const pairedMandatoryIdx =
     pairedId !== undefined ? graph.storyMandatoryIndexById.get(pairedId) : undefined;
   const missionCascadeIdx = directMandatoryIdx ?? pairedMandatoryIdx;
+  const groupRule = graph.groupRulesByParentId.get(toggledId);
 
   if (willCheck) {
     nextMap[toggledId] = "manual";
+    clearAncestorSuppressions(toggledId, suppressedSet, graph);
     applyPairAddAuto(toggledId, nextMap, graph);
 
     if (toggledChapter !== undefined) {
+      for (const { chapter, trophyId } of CHAPTER_TROPHY_SEQUENCE) {
+        if (chapter <= toggledChapter) {
+          suppressedSet.delete(trophyId);
+        }
+      }
+      suppressedSet.delete(MAIN_STORY_100_ID);
       for (const mission of graph.storyMandatoryItems) {
         if (mission.chapter_number !== null && mission.chapter_number <= toggledChapter) {
           addAutoId(mission.id, nextMap);
@@ -475,138 +852,112 @@ export function computeToggleWithSources(
         addAutoId(m.id, nextMap);
         applyPairAddAuto(m.id, nextMap, graph);
       }
-    } else {
-      const groupRule = graph.groupRulesByParentId.get(toggledId);
-      if (groupRule) {
-        let doneCount = groupRule.childIds.filter((id) => id in nextMap).length;
-        for (const childId of groupRule.childIds) {
-          if (doneCount >= groupRule.requiredCount) {
-            break;
-          }
-          if (!(childId in nextMap)) {
-            addAutoId(childId, nextMap);
-            applyPairAddAuto(childId, nextMap, graph);
-            doneCount += 1;
-          }
+    } else if (groupRule) {
+      if (toggledId === MAIN_STORY_100_ID) {
+        for (const { trophyId } of CHAPTER_TROPHY_SEQUENCE) {
+          suppressedSet.delete(trophyId);
+        }
+      }
+      if (toggledId === SMALL_BANKS_100_ID) {
+        suppressedSet.delete(LARGE_VAULTS_TROPHY_ID);
+      }
+      let doneCount = groupRule.childIds.filter((id) => id in nextMap).length;
+      for (const childId of groupRule.childIds) {
+        if (doneCount >= groupRule.requiredCount) {
+          break;
+        }
+        if (!(childId in nextMap)) {
+          addAutoId(childId, nextMap);
+          applyPairAddAuto(childId, nextMap, graph);
+          doneCount += 1;
         }
       }
     }
   } else {
     delete nextMap[toggledId];
-    if (pairedId !== undefined) {
-      delete nextMap[pairedId];
-    }
 
-    if (toggledChapter !== undefined) {
-      // Step A: Find highest preceding chapter trophy explicitly marked 'manual' so its manual
-      // milestone is preserved, then purge all cascaded 'auto' descendants across chapters 1..N (and >= N).
-      let protectedChapterFloor = 0;
-      for (const { chapter, trophyId } of CHAPTER_TROPHY_SEQUENCE) {
-        if (chapter < toggledChapter && nextMap[trophyId] === "manual") {
-          protectedChapterFloor = chapter;
+    if (toggledChapter !== undefined || groupRule !== undefined) {
+      // Parent / chapter uncheck: remove orphaned "auto" descendants while preserving "manual" ones.
+      const descendants = collectParentCascadeDescendants(toggledId, graph);
+      const supported = collectSupportedByRemainingManual(nextMap, graph);
+      for (const descId of descendants) {
+        if (nextMap[descId] === "auto" && !supported.has(descId)) {
+          delete nextMap[descId];
         }
       }
-
-      for (const { chapter, trophyId } of CHAPTER_TROPHY_SEQUENCE) {
-        if (chapter >= toggledChapter) {
-          delete nextMap[trophyId];
-        } else if (chapter > protectedChapterFloor) {
-          removeAutoId(trophyId, nextMap);
-        }
-      }
-
-      for (const mission of graph.storyMandatoryItems) {
-        if (mission.chapter_number !== null && mission.chapter_number > protectedChapterFloor) {
-          removeAutoId(mission.id, nextMap);
-          const mPartner = graph.partnerById.get(mission.id);
-          if (mPartner !== undefined) {
-            removeAutoId(mPartner, nextMap);
-          }
-        }
-      }
-
-      // Remove linked summary items if they were auto-synced.
-      removeAutoId(MAIN_STORY_100_ID, nextMap);
-      removeAutoId(META_100_TROPHY_ID, nextMap);
-      removeAutoId(META_PLATINUM_TROPHY_ID, nextMap);
-
-      // Consistency fallback: if all missions of toggledChapter were marked manual, clear them
-      // so the explicitly unchecked chapter trophy cannot snap back on in Step B.
-      const chapterRule = graph.groupRulesByParentId.get(toggledId);
-      if (chapterRule && chapterRule.childIds.every((id) => id in nextMap)) {
-        for (const childId of chapterRule.childIds) {
-          delete nextMap[childId];
-          const cPartner = graph.partnerById.get(childId);
-          if (cPartner !== undefined) {
-            delete nextMap[cPartner];
-          }
-        }
-      }
-    } else if (missionCascadeIdx !== undefined) {
-      for (let i = missionCascadeIdx - 1; i < graph.storyMandatoryItems.length; i += 1) {
-        const m = graph.storyMandatoryItems[i];
-        if (m.id === toggledId || m.id === pairedId) {
-          delete nextMap[m.id];
-          const mPartner = graph.partnerById.get(m.id);
-          if (mPartner !== undefined) {
-            delete nextMap[mPartner];
-          }
-          continue;
-        }
-        removeAutoId(m.id, nextMap);
-        const mPartner = graph.partnerById.get(m.id);
-        if (mPartner !== undefined) {
-          removeAutoId(mPartner, nextMap);
-        }
-      }
-      removeAutoId(MAIN_STORY_100_ID, nextMap);
-      removeAutoId(META_100_TROPHY_ID, nextMap);
-      removeAutoId(META_PLATINUM_TROPHY_ID, nextMap);
+      suppressedSet.add(toggledId);
     } else {
-      const groupRule = graph.groupRulesByParentId.get(toggledId);
-      if (groupRule) {
-        for (const childId of groupRule.childIds) {
-          removeAutoId(childId, nextMap);
-          const cPartner = graph.partnerById.get(childId);
-          if (cPartner !== undefined) {
-            removeAutoId(cPartner, nextMap);
-          }
-        }
-        if (toggledId === MAIN_STORY_100_ID) {
-          for (const { trophyId } of CHAPTER_TROPHY_SEQUENCE) {
-            removeAutoId(trophyId, nextMap);
-          }
-        }
-        if (toggledId === SMALL_BANKS_100_ID) {
-          removeAutoId(LARGE_VAULTS_TROPHY_ID, nextMap);
-        }
-        removeAutoId(META_100_TROPHY_ID, nextMap);
-        removeAutoId(META_PLATINUM_TROPHY_ID, nextMap);
-
-        if (groupRule.childIds.filter((id) => id in nextMap).length >= groupRule.requiredCount) {
-          for (const childId of groupRule.childIds) {
-            delete nextMap[childId];
-            const cPartner = graph.partnerById.get(childId);
-            if (cPartner !== undefined) {
-              delete nextMap[cPartner];
-            }
-          }
+      // Single child uncheck: never cascade-uncheck siblings; clear ancestor suppression overrides.
+      clearAncestorSuppressions(toggledId, suppressedSet, graph);
+      if (pairedId !== undefined && nextMap[pairedId] === "auto") {
+        const supported = collectSupportedByRemainingManual(nextMap, graph);
+        if (!supported.has(pairedId)) {
+          delete nextMap[pairedId];
         }
       }
     }
   }
 
-  // Step B: Reconcile bottom-up consistency without re-adding purged 'auto' descendants.
-  reconcileStrictBottomUp(nextMap, graph);
+  reconcileStrictBottomUp(nextMap, graph, suppressedSet);
+
+  const nextSuppressedParents = Array.from(suppressedSet)
+    .filter((id) => !(id in nextMap))
+    .sort((a, b) => a - b);
 
   const addedAutoIds = willCheck
     ? completionMapToIds(nextMap).filter((id) => id !== toggledId && !(id in currentMap))
     : [];
 
-  return { nextMap, addedAutoIds, willCheck };
+  return { nextMap, nextSuppressedParents, addedAutoIds, willCheck };
 }
 
-/** Toggle a single item and propagate bidirectional & linear story cross-tab sync cleanly. */
+/** Toggle an entire questline group on/off, preserving individually checked "manual" tasks on uncheck. */
+export function computeQuestlineToggle(
+  currentMap: CompletionMap,
+  questline: QuestlineGroup,
+  graph: TrackerSyncGraph,
+  suppressedParents: Iterable<number> = [],
+): ToggleSyncResult {
+  const nextMap: CompletionMap = { ...currentMap };
+  const suppressedSet = new Set(suppressedParents);
+  const allDone =
+    questline.taskIds.length > 0 && questline.taskIds.every((id) => id in nextMap);
+  const willCheck = !allDone;
+
+  if (willCheck) {
+    for (const taskId of questline.taskIds) {
+      addAutoId(taskId, nextMap);
+      clearAncestorSuppressions(taskId, suppressedSet, graph);
+    }
+  } else {
+    for (const taskId of questline.taskIds) {
+      if (nextMap[taskId] === "auto") {
+        delete nextMap[taskId];
+      }
+      clearAncestorSuppressions(taskId, suppressedSet, graph);
+    }
+    const supported = collectSupportedByRemainingManual(nextMap, graph);
+    for (const supportedId of supported) {
+      if (questline.taskIds.includes(supportedId) && !(supportedId in nextMap)) {
+        nextMap[supportedId] = "auto";
+      }
+    }
+  }
+
+  reconcileStrictBottomUp(nextMap, graph, suppressedSet);
+
+  const nextSuppressedParents = Array.from(suppressedSet)
+    .filter((id) => !(id in nextMap))
+    .sort((a, b) => a - b);
+
+  const addedAutoIds = willCheck
+    ? completionMapToIds(nextMap).filter((id) => !(id in currentMap))
+    : [];
+
+  return { nextMap, nextSuppressedParents, addedAutoIds, willCheck };
+}
+
+/** Toggle a single item and propagate cross-tab sync cleanly. */
 export function toggleItemWithSync(
   completedIds: number[],
   toggledId: number,

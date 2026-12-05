@@ -27,6 +27,7 @@ from scripts.translations import (
     STORY_NOTES_EN,
     STORY_NOTES_PL,
     TROPHY_NOTES_EN,
+    TROPHY_NOTES_PL,
 )
 
 _CHARACTER_INST_PL: dict[str, str] = {
@@ -171,7 +172,7 @@ def load_cheats_from_csv(data_dir: Path = DATA_DIR) -> list[dict[str, Any]]:
 
 
 def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, Any]]:
-    """Load all 299 tracker items across CSV files 01-05 with stable IDs 1..299."""
+    """Load all 291 tracker items across CSV files 01-05 with stable IDs 1..291."""
     items: list[dict[str, Any]] = []
     next_id = 1
 
@@ -188,6 +189,9 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         is_trophy = trophy_grade != "None"
         is_100_req = record_type in ("Trophy + 100% Requirement", "100% Requirement Only")
         is_summary = (csv_id in (1, 2)) or (record_type == "100% Requirement Only")
+        title_en = "All Bank Robberies (22)" if csv_id == 58 else row["name_en"].strip()
+        title_pl = "Napady na wszystkie banki (22)" if csv_id == 58 else row["name_pl"].strip()
+        resolved_desc_pl = TROPHY_NOTES_PL.get(csv_id, desc_pl)
 
         items.append(
             {
@@ -195,10 +199,10 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "slug": slugify(f"{next_id}-{row['name_en']}", prefix="trophy"),
                 "category": "trophies_checklist",
                 "subcategory": record_type,
-                "title_en": row["name_en"].strip(),
-                "title_pl": row["name_pl"].strip(),
-                "description_en": TROPHY_NOTES_EN.get(csv_id, desc_pl),
-                "description_pl": desc_pl,
+                "title_en": title_en,
+                "title_pl": title_pl,
+                "description_en": TROPHY_NOTES_EN.get(csv_id, resolved_desc_pl),
+                "description_pl": resolved_desc_pl,
                 "region": None,
                 "required_for_100": is_100_req,
                 "required_for_platinum": is_trophy,
@@ -265,6 +269,13 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "chapter_name_pl": chapter_pl,
                 "playable_character": playable_char,
                 "is_mandatory_91": is_mandatory,
+                "time_sensitive_note": (
+                    "Missable"
+                    if mission_num == 24
+                    else "Story Lock"
+                    if mission_num in missable_story_missions
+                    else None
+                ),
                 "is_summary_row": False,
                 "parent_100_id": 56 if is_mandatory else None,
                 "chapter_trophy_id": _CHAPTER_TROPHY_MAP.get(chapter_num) if is_mandatory else None,
@@ -277,7 +288,12 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         csv_id = int(row["id"])
         counts_for_sf = row["counts_for_sf_trophy"].strip().lower() == "true"
         time_note_raw = row["time_sensitive_or_missable"].strip()
-        time_note = None if time_note_raw == "No" else time_note_raw
+        if time_note_raw == "No":
+            time_note = None
+        elif time_note_raw == "Optional":
+            time_note = "Side Gig"
+        else:
+            time_note = time_note_raw
         unlock_ch = int(row["unlock_chapter"])
         quest_cat = row["category"].strip()
         quest_giver = row["quest_giver_or_group"].strip()
@@ -361,12 +377,27 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         district_pl = "Lokalizacja do weryfikacji" if district == "To verify on map" else district
         county_en = "County TBD" if county == "To verify" else county
         county_pl = "Hrabstwo do weryfikacji" if county == "To verify" else county
-        bank_type_pl = "Mały bank" if bank_type == "Small Bank" else "Skarbiec dużego banku"
         targets_pl = (
             "Skarbiec + Kasetka + Sejf"
             if targets == "Vault + Cash Drawer + Safe"
             else "Kasetka + Sejf"
         )
+
+        if bank_type == "Small Bank":
+            bank_scope_en = (
+                "Small Bank (1 of 14 small branches; 22 banks total with 8 large vaults)"
+            )
+            bank_scope_pl = (
+                f"Mały bank (1 z 14 małych oddziałów; 22 banki łącznie z 8 skarbcami · {county_pl})"
+            )
+        else:
+            bank_scope_en = (
+                "Large Bank Vault (1 of 8 large vaults; 22 banks total with 14 small branches)"
+            )
+            bank_scope_pl = (
+                f"Skarbiec dużego banku (1 z 8 dużych skarbców; 22 banki łącznie z 14 małymi "
+                f"oddziałami · {county_pl})"
+            )
 
         items.append(
             {
@@ -377,12 +408,12 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 "title_en": f"{bank_name} — {district_en}",
                 "title_pl": f"{bank_name} — {district_pl}",
                 "description_en": (
-                    f"{bank_type} · Targets: {targets} · Est. payout: ${payout} · "
-                    f"Unlocks after {unlock_mission} (Ch. {unlock_ch})"
+                    f"{bank_scope_en} · Targets: {targets} · Est. payout: ${payout} · "
+                    f"Available after mission '{unlock_mission}' (Ch. {unlock_ch})."
                 ),
                 "description_pl": (
-                    f"{bank_type_pl} ({county_pl}) · Cele: {targets_pl} · Szac. łup: ${payout} · "
-                    f"Odblokowanie po misji {unlock_mission} (Rozdz. {unlock_ch})"
+                    f"{bank_scope_pl} · Cele: {targets_pl} · Szac. łup: ${payout} · "
+                    f"Dostępne po misji {unlock_mission} (Rozdz. {unlock_ch})."
                 ),
                 "region": f"{district_en}, {county_en}",
                 "required_for_100": True,
@@ -402,7 +433,7 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
         )
         next_id += 1
 
-    # File 05: Collectibles & Compendium (48 items -> IDs 252..299)
+    # File 05: Collectibles & Sub-Groups (40 items -> IDs 252..291)
     for row in _read_csv(data_dir, "05_collectibles_and_compendium.csv"):
         csv_id = int(row["id"])
         req_plat_note = row["required_for_platinum"].strip()
@@ -471,7 +502,7 @@ def _upsert_cheats(session: Session, rows: list[dict[str, Any]]) -> int:
 
 
 def _upsert_progress_items(session: Session, rows: list[dict[str, Any]]) -> int:
-    """Replace stale tracker items and upsert all 299 real rows by stable ID."""
+    """Replace stale tracker items and upsert all 291 real rows by stable ID."""
     valid_ids = {row["id"] for row in rows}
     session.execute(delete(ProgressItem).where(ProgressItem.id.notin_(valid_ids)))
     session.flush()

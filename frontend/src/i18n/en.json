@@ -156,8 +156,8 @@
       "title": "100% & Platinum Progress Tracker",
       "shortTitle": "Tracker",
       "metaTitle": "100% & Platinum Progress Tracker — GTAGRINDER.COM",
-      "metaDescription": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 91 story missions, 65 side quests, 22 banks, and 48 collectible & compendium categories.",
-      "description": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 91 story missions, 65 side quests, 22 banks, and 48 collectible & compendium categories.",
+      "metaDescription": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 93 story missions (91 mandatory), 20 side questlines (64 tasks), 22 banks, and 40 collectible sub-groups.",
+      "description": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 93 story missions (91 mandatory), 20 side questlines (64 tasks), 22 banks, and 40 collectible sub-groups.",
       "phase4Note": "Check off completed tasks below — missions, banks, and collectibles automatically sync progress to Trophies (55) and the 100% Checklist (35).",
       "columns": {
         "id": "ID",
@@ -178,31 +178,35 @@
           "linkText": "generate a progress transfer code at the bottom of the page",
           "suffix": " to sync across devices."
         },
-        "searchPlaceholder": "Search title, quest giver, district, or notes...",
+        "searchPlaceholder": "Search missions, trophies, banks, collectibles, or quest givers...",
         "statusLabel": "Status",
         "statuses": {
           "all": "All",
           "completed": "Completed",
           "remaining": "Remaining"
         },
-        "missableOnly": "Missable / Time-Sensitive",
-        "missableBadge": "Missable / Timed",
+        "missableOnly": "Missable / Timed / Solo",
+        "missableBadge": "MISSABLE",
         "requiredBadge": "100% REQ",
         "platinumBadge": "Platinum Req",
         "platinumLabel": "Trophy threshold",
         "required100Label": "For 100% (Platinum)",
         "mandatory91Badge": "Mandatory (91)",
-        "optionalStoryBadge": "OPTIONAL TASK",
-        "honestAbeChapterLabel": "Chapter 5 (Optional)",
-        "honestAbeDescription": "Optionally counted story task ($150,000 transfer via the BuckMe app)",
+        "optionalBadge": "OPTIONAL",
+        "questPrereqBadge": "QUEST PREREQ",
         "missionNumberLabel": "Mission #{num}",
         "chapterLabel": "Ch. {num}",
         "payoutLabel": "Est. Payout",
         "itemsCountLabel": "{count} items",
-        "unlockLabel": "Unlocks after",
+        "unlockLabel": "Available after mission",
         "targetsLabel": "Targets",
         "weightLabel": "Weight",
         "platinumCardBadge": "PLATINUM",
+        "expandChildren": "Show {count} items",
+        "collapseChildren": "Hide {count} items",
+        "drawerChapterHeading": "Chapter {num}",
+        "drawerSmallBanksHeading": "14 Small Bank Branches (after Ch. 3 'Credit Check')",
+        "drawerLargeVaultsHeading": "8 Large Bank Vaults (after Ch. 4 'That's Where The Money Is...')",
         "cascadeConfirmTitle": "Confirm Auto-Sync",
         "cascadeConfirmBody": "Are you sure you want to mark \"{itemName}\" and {count} related items as completed?",
         "cascadeConfirmYes": "Confirm",
@@ -216,10 +220,16 @@
         "strictParentHints": {
           "1": "Strict auto-unlock: check off all other 54 trophies in Trophies (55) to unlock Platinum.",
           "2": "Strict auto-unlock: complete all 34 concrete 100% requirements in 100% Checklist (35) to unlock.",
-          "6": "Strict auto-unlock: complete at least 8 Strangers & Freaks questlines in Side Quests & Activities.",
-          "7": "Strict auto-unlock: check off the specific card sets you finished (min. 15 of 18) in Collectibles & Compendium.",
-          "41": "Strict auto-unlock: check off at least 5 of 7 Kenton treasure sets in Collectibles & Compendium."
+          "6": "Strict auto-unlock: complete at least 8 Strangers & Freaks questlines below or in the Strangers & Freaks tab.",
+          "7": "Strict auto-unlock: expand and check off at least 15 of 18 card sets inside this card.",
+          "41": "Strict auto-unlock: expand and check off at least 5 of 7 Kenton treasure sets inside this card."
         },
+        "questlineTasksProgress": "{done} / {total} tasks",
+        "questlineSfBadge": "STRANGERS & FREAKS (8 REQ)",
+        "questlineOptionalBadge": "OPTIONAL QUESTLINE",
+        "questlineUnlockChapter": "Unlocks Ch. {num}",
+        "questlineLinkedTrophy": "Trophy: {title}",
+        "questlineCompleteBadge": "Complete",
         "subProgress": {
           "storyMandatory": "{done} / {total} mandatory missions",
           "banksAll": "{done} / {total} banks",
@@ -263,10 +273,7 @@
           "all": "All",
           "checklist_100": "100% Checklist",
           "trophies": "Trophies",
-          "story_missions": "Story Missions",
-          "side_quests": "Side Quests & Activities",
-          "banks": "Banks",
-          "collectibles": "Collectibles & Compendium"
+          "strangers_freaks": "Strangers & Freaks"
         },
         "categories": {
           "all": "All",
@@ -294,9 +301,11 @@
             "Solo Only": "Solo Only"
           },
           "timeSensitiveNotes": {
+            "Missable": "MISSABLE",
             "Night Only": "NIGHT ONLY",
-            "Time-Sensitive!": "MISSABLE / TIMED",
-            "Optional": "OPTIONAL",
+            "Time-Sensitive!": "TIMED",
+            "Story Lock": "STORY LOCK",
+            "Side Gig": "SIDE GIG",
             "Solo Only": "SOLO ONLY"
           },
           "weights": {
@@ -378,7 +387,7 @@
             "$100,000": "$100,000",
             "$200,000": "$200,000",
             "$250,000 (PowerPyx) / $100,000 (Xboxygen)": "$250,000 (PowerPyx) / $100,000 (Xboxygen)",
-            "0 (Optional)": "0 (Optional)",
+            "0 (Optional)": "Required for 'The Final Flush'",
             "1 (Final mission)": "1 (Final mission)",
             "10": "10",
             "100": "100",

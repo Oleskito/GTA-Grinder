@@ -38,13 +38,7 @@ const t = getTranslations(locale);
 const weapons = weaponsRaw as Weapon[];
 const vehicles = vehiclesRaw as Vehicle[];
 const trackerItems = trackerRaw as ProgressItem[];
-const actionableTrackerCount = trackerItems.filter(
-  (item) =>
-    !item.is_summary_row &&
-    (item.category !== "story_missions" ||
-      item.is_mandatory_91 === true ||
-      item.id === 165),
-).length;
+const actionableTrackerCount = trackerItems.filter((item) => !item.is_summary_row).length;
 const cheats = cheatsRaw as Cheat[];
 const businesses = roiRaw as Business[];
 

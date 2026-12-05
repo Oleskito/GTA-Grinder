@@ -3,6 +3,8 @@ import {
   AlertTriangle,
   Award,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   Lock,
@@ -16,23 +18,29 @@ import { formatMessage, getTranslations, pickLocalized, type Locale } from "@/i1
 import {
   decodeSyncCode,
   encodeSyncCode,
-  loadCompletedState,
-  saveCompletedState,
+  loadTrackerState,
+  saveTrackerState,
   type CompletionMap,
 } from "@/lib/trackerSync";
 import {
   buildTrackerSyncGraph,
   completionMapToIds,
+  computeQuestlineToggle,
   computeToggleWithSources,
+  EXPANDABLE_DRAWER_PARENT_IDS,
+  getDrawerChildrenForItem,
+  getEntriesForTab,
   getItemSubProgress,
-  getTrackerDisplaySortOrder,
-  HONEST_ABE_ITEM_ID,
+  isCollectibleSideQuestPrereq,
+  isPureOptionalItem,
   isStrictAutoOnlyParent,
-  matchesTrackerTab,
   parse100Weight,
   reconcileDerivedUpwardMap,
+  STRANGERS_FREAKS_TROPHY_ID,
   TRACKER_TAB_ORDER,
+  type QuestlineGroup,
   type SubProgressInfo,
+  type TrackerDisplayEntry,
   type TrackerTab,
 } from "@/lib/trackerSyncRules";
 import { cn } from "@/lib/utils";
@@ -114,10 +122,12 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   const [hydrated, setHydrated] = useState(false);
   const [completedMap, setCompletedMap] = useState<CompletionMap>({});
+  const [suppressedParents, setSuppressedParents] = useState<number[]>([]);
   const [search, setSearch] = useState("");
   const [activeTab, setActiveTab] = useState<TrackerTab>("all");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [missableOnly, setMissableOnly] = useState(false);
+  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(() => new Set());
 
   const [importInput, setImportInput] = useState("");
   const [syncAlert, setSyncAlert] = useState<{
@@ -130,17 +140,22 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     itemName: string;
     addedCount: number;
     nextMap: CompletionMap;
+    nextSuppressedParents: number[];
   } | null>(null);
   const [undoToast, setUndoToast] = useState<{
     previousMap: CompletionMap;
+    previousSuppressedParents: number[];
     count: number;
   } | null>(null);
   const copyTimerRef = useRef<number | null>(null);
   const undoTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const loadedMap = loadCompletedState(validIds);
-    setCompletedMap(reconcileDerivedUpwardMap(loadedMap, graph));
+    const loadedState = loadTrackerState(validIds);
+    setCompletedMap(
+      reconcileDerivedUpwardMap(loadedState.map, graph, loadedState.suppressedParents),
+    );
+    setSuppressedParents(loadedState.suppressedParents);
     setHydrated(true);
     return () => {
       if (copyTimerRef.current !== null) {
@@ -170,21 +185,16 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
   const tabCounts = useMemo(() => {
     const counts: Record<TrackerTab, number> = {
-      all: graph.actionableItems.length,
-      checklist_100: graph.checklist100Items.length,
-      trophies: graph.trophyItems.length,
-      story_missions: graph.storyMandatoryItems.length,
-      side_quests: graph.sideQuestItems.length,
-      banks: graph.banksItems.length,
-      collectibles: 0,
+      all: 0,
+      checklist_100: 0,
+      trophies: 0,
+      strangers_freaks: 0,
     };
-    for (const item of items) {
-      if (item.category === "collectibles") {
-        counts.collectibles += 1;
-      }
+    for (const tab of TRACKER_TAB_ORDER) {
+      counts[tab] = getEntriesForTab(tab, graph).length;
     }
     return counts;
-  }, [items, graph]);
+  }, [graph]);
 
   const progressStats = useMemo(() => {
     const req100Done = graph.checklist100Items.filter((item) => completedSet.has(item.id)).length;
@@ -228,62 +238,134 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     return encodeSyncCode(completedIds);
   }, [hydrated, completedIds]);
 
-  const filteredItems = useMemo(() => {
+  function buildItemSearchableText(item: ProgressItem): string {
+    return [
+      item.title_en,
+      item.title_pl,
+      item.description_en ?? "",
+      item.description_pl ?? "",
+      item.subcategory ?? "",
+      translateMetaValue(ui.metadata.subcategories, item.subcategory) ?? "",
+      item.region ?? "",
+      translateMetaValue(ui.metadata.regions, item.region) ?? "",
+      item.chapter_name_en ?? "",
+      item.chapter_name_pl ?? "",
+      item.quest_giver ?? "",
+      item.district ?? "",
+      item.county ?? "",
+      item.unlock_mission ?? "",
+      translateMetaValue(ui.metadata.timeSensitiveNotes, item.time_sensitive_note) ?? "",
+      translateMetaValue(ui.metadata.trophyGrades, item.trophy_grade) ?? "",
+      isPureOptionalItem(item) ? `${ui.optionalBadge} optional opcjonalne` : "",
+    ]
+      .join(" ")
+      .toLowerCase();
+  }
+
+  interface FilteredRenderEntry {
+    entry: TrackerDisplayEntry;
+    matchedChildIds: Set<number> | null;
+    autoExpandSearch: boolean;
+  }
+
+  const filteredEntries = useMemo((): FilteredRenderEntry[] => {
     const query = search.trim().toLowerCase();
-    return [...items]
-      .sort((a, b) => getTrackerDisplaySortOrder(a) - getTrackerDisplaySortOrder(b) || a.id - b.id)
-      .filter((item) => {
-        if (!matchesTrackerTab(item, activeTab)) {
-          return false;
-        }
-        const isDone = completedSet.has(item.id);
+    const rawEntries = getEntriesForTab(activeTab, graph);
+    const result: FilteredRenderEntry[] = [];
+
+    for (const entry of rawEntries) {
+      if (entry.kind === "questline") {
+        const ql = entry.questline;
+        const isDone = ql.taskIds.length > 0 && ql.taskIds.every((id) => completedSet.has(id));
         if (statusFilter === "completed" && !isDone) {
-          return false;
+          continue;
         }
         if (statusFilter === "remaining" && isDone) {
-          return false;
+          continue;
         }
-        if (missableOnly && !item.is_missable && !item.time_sensitive_note) {
-          return false;
+        const hasTimedTask = ql.tasks.some(
+          (task) => task.is_missable || Boolean(task.time_sensitive_note),
+        );
+        if (missableOnly && !hasTimedTask) {
+          continue;
         }
         if (!query) {
-          return true;
+          result.push({ entry, matchedChildIds: null, autoExpandSearch: false });
+          continue;
         }
-        const searchableText = [
-          item.title_en,
-          item.title_pl,
-          item.description_en ?? "",
-          item.description_pl ?? "",
-          item.subcategory ?? "",
-          translateMetaValue(ui.metadata.subcategories, item.subcategory) ?? "",
-          item.region ?? "",
-          translateMetaValue(ui.metadata.regions, item.region) ?? "",
-          item.chapter_name_en ?? "",
-          item.chapter_name_pl ?? "",
-          item.quest_giver ?? "",
-          item.district ?? "",
-          item.county ?? "",
-          item.unlock_mission ?? "",
-          translateMetaValue(ui.metadata.timeSensitiveNotes, item.time_sensitive_note) ?? "",
-          translateMetaValue(ui.metadata.trophyGrades, item.trophy_grade) ?? "",
-          item.id === HONEST_ABE_ITEM_ID ? ui.honestAbeChapterLabel : "",
-          item.id === HONEST_ABE_ITEM_ID ? ui.honestAbeDescription : "",
-        ]
-          .join(" ")
-          .toLowerCase();
-        return searchableText.includes(query);
+        const giverMatches = ql.questGiver.toLowerCase().includes(query);
+        const matchingTasks = ql.tasks.filter((task) =>
+          buildItemSearchableText(task).includes(query),
+        );
+        if (!giverMatches && matchingTasks.length === 0) {
+          continue;
+        }
+        const matchedSet = matchingTasks.length > 0 ? new Set(matchingTasks.map((t) => t.id)) : null;
+        result.push({
+          entry,
+          matchedChildIds: !giverMatches && matchedSet ? matchedSet : null,
+          autoExpandSearch: matchingTasks.length > 0,
+        });
+        continue;
+      }
+
+      const item = entry.item;
+      const isDone = completedSet.has(item.id);
+      if (statusFilter === "completed" && !isDone) {
+        continue;
+      }
+      if (statusFilter === "remaining" && isDone) {
+        continue;
+      }
+
+      const drawerChildren =
+        item.id === STRANGERS_FREAKS_TROPHY_ID
+          ? graph.questlines.filter((q) => q.countsForSfTrophy).flatMap((q) => q.tasks)
+          : EXPANDABLE_DRAWER_PARENT_IDS.has(item.id)
+            ? getDrawerChildrenForItem(item.id, graph)
+            : [];
+
+      const hasTimedChild = drawerChildren.some(
+        (child) => child.is_missable || Boolean(child.time_sensitive_note),
+      );
+      if (missableOnly && !item.is_missable && !item.time_sensitive_note && !hasTimedChild) {
+        continue;
+      }
+
+      if (!query) {
+        result.push({ entry, matchedChildIds: null, autoExpandSearch: false });
+        continue;
+      }
+
+      const parentMatches = buildItemSearchableText(item).includes(query);
+      const matchingChildren = drawerChildren.filter((child) =>
+        buildItemSearchableText(child).includes(query),
+      );
+      if (!parentMatches && matchingChildren.length === 0) {
+        continue;
+      }
+      result.push({
+        entry,
+        matchedChildIds:
+          matchingChildren.length > 0 ? new Set(matchingChildren.map((c) => c.id)) : null,
+        autoExpandSearch: matchingChildren.length > 0,
       });
-  }, [
-    items,
-    activeTab,
-    statusFilter,
-    missableOnly,
-    search,
-    completedSet,
-    ui.metadata,
-    ui.honestAbeChapterLabel,
-    ui.honestAbeDescription,
-  ]);
+    }
+
+    return result;
+  }, [activeTab, graph, statusFilter, missableOnly, search, completedSet, ui.metadata, ui.optionalBadge]);
+
+  function toggleDrawer(key: string) {
+    setExpandedKeys((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
+      return next;
+    });
+  }
 
   function clearUndoToast() {
     if (undoTimerRef.current !== null) {
@@ -293,24 +375,31 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     setUndoToast(null);
   }
 
-  function updateCompletedMap(nextMap: CompletionMap) {
+  function updateTrackerState(nextMap: CompletionMap, nextSuppressed: number[]) {
     setCompletedMap(nextMap);
-    saveCompletedState(nextMap);
+    setSuppressedParents(nextSuppressed);
+    saveTrackerState({ map: nextMap, suppressedParents: nextSuppressed });
   }
 
   function commitCascadeMap(
     previousMap: CompletionMap,
+    previousSuppressed: number[],
     nextMap: CompletionMap,
+    nextSuppressed: number[],
     addedAutoCount: number,
   ) {
-    updateCompletedMap(nextMap);
+    updateTrackerState(nextMap, nextSuppressed);
     setSyncAlert(null);
 
     if (addedAutoCount > 2) {
       if (undoTimerRef.current !== null) {
         window.clearTimeout(undoTimerRef.current);
       }
-      setUndoToast({ previousMap: { ...previousMap }, count: addedAutoCount });
+      setUndoToast({
+        previousMap: { ...previousMap },
+        previousSuppressedParents: [...previousSuppressed],
+        count: addedAutoCount,
+      });
       undoTimerRef.current = window.setTimeout(() => {
         setUndoToast(null);
         undoTimerRef.current = null;
@@ -321,11 +410,8 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   }
 
   function handleToggleItem(id: number) {
-    const { nextMap, addedAutoIds, willCheck } = computeToggleWithSources(
-      completedMap,
-      id,
-      graph,
-    );
+    const { nextMap, nextSuppressedParents, addedAutoIds, willCheck } =
+      computeToggleWithSources(completedMap, id, graph, suppressedParents);
     if (nextMap === completedMap) {
       return;
     }
@@ -339,18 +425,47 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         itemName,
         addedCount: addedAutoIds.length,
         nextMap,
+        nextSuppressedParents,
       });
       return;
     }
 
-    commitCascadeMap(completedMap, nextMap, addedAutoIds.length);
+    commitCascadeMap(
+      completedMap,
+      suppressedParents,
+      nextMap,
+      nextSuppressedParents,
+      addedAutoIds.length,
+    );
+  }
+
+  function handleToggleQuestline(questline: QuestlineGroup) {
+    const { nextMap, nextSuppressedParents, addedAutoIds } = computeQuestlineToggle(
+      completedMap,
+      questline,
+      graph,
+      suppressedParents,
+    );
+    commitCascadeMap(
+      completedMap,
+      suppressedParents,
+      nextMap,
+      nextSuppressedParents,
+      addedAutoIds.length,
+    );
   }
 
   function handleConfirmPendingCascade() {
     if (!pendingCascade) {
       return;
     }
-    commitCascadeMap(completedMap, pendingCascade.nextMap, pendingCascade.addedCount);
+    commitCascadeMap(
+      completedMap,
+      suppressedParents,
+      pendingCascade.nextMap,
+      pendingCascade.nextSuppressedParents,
+      pendingCascade.addedCount,
+    );
     setPendingCascade(null);
   }
 
@@ -358,7 +473,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     if (!undoToast) {
       return;
     }
-    updateCompletedMap(undoToast.previousMap);
+    updateTrackerState(undoToast.previousMap, undoToast.previousSuppressedParents);
     clearUndoToast();
   }
 
@@ -397,7 +512,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     for (const id of result.ids) {
       importedMap[id] = "manual";
     }
-    updateCompletedMap(reconcileDerivedUpwardMap(importedMap, graph));
+    updateTrackerState(reconcileDerivedUpwardMap(importedMap, graph), []);
     clearUndoToast();
     setPendingCascade(null);
     setImportInput("");
@@ -414,7 +529,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
   }
 
   function handleConfirmReset() {
-    updateCompletedMap({});
+    updateTrackerState({}, []);
     clearUndoToast();
     setPendingCascade(null);
     setConfirmingReset(false);
@@ -621,7 +736,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         <div className="flex items-center justify-between border-t border-[#18181B]/20 pt-2 font-mono-num text-[11px] uppercase text-[#52525B]">
           <span>
             {formatMessage(ui.showingCount, {
-              shown: filteredItems.length,
+              shown: filteredEntries.length,
               total: currentTabTotal,
             })}
           </span>
@@ -640,7 +755,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
       {/* Checklist Items */}
       <div className="editorial-panel overflow-hidden">
-        {filteredItems.length === 0 ? (
+        {filteredEntries.length === 0 ? (
           <div className="p-8 text-center space-y-3">
             <p className="text-sm font-semibold text-[#52525B]">{ui.emptyState}</p>
             <button
@@ -653,13 +768,286 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           </div>
         ) : (
           <div className="divide-y divide-[#18181B]/25">
-            {filteredItems.map((item) => {
+            {filteredEntries.map(({ entry, matchedChildIds, autoExpandSearch }) => {
+              const renderChildRow = (child: ProgressItem, showDescription = false) => {
+                const childDone = hydrated && completedSet.has(child.id);
+                const childTitle = pickLocalized(locale, child.title_en, child.title_pl);
+                const childDesc = pickLocalized(locale, child.description_en, child.description_pl);
+                const childMissionNum =
+                  child.category === "story_missions"
+                    ? (graph.storyMissionNumberById.get(child.id) ?? null)
+                    : null;
+                const childTimeNote = translateMetaValue(
+                  ui.metadata.timeSensitiveNotes,
+                  child.time_sensitive_note,
+                );
+                const childIsPureOptional = isPureOptionalItem(child);
+                const childChar =
+                  child.playable_character &&
+                  (translateMetaValue(ui.metadata.playableCharacters, child.playable_character) ??
+                    child.playable_character);
+                const childMeta =
+                  child.category === "banks"
+                    ? [
+                        child.district && child.county
+                          ? `${child.district}, ${child.county}`
+                          : null,
+                        child.estimated_payout_usd ? `$${child.estimated_payout_usd}` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")
+                    : child.items_count !== null
+                      ? formatMessage(ui.itemsCountLabel, { count: child.items_count })
+                      : childChar;
+
+                return (
+                  <button
+                    key={child.id}
+                    type="button"
+                    role="checkbox"
+                    aria-checked={childDone}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleToggleItem(child.id);
+                    }}
+                    className={cn(
+                      "w-full flex items-start justify-between gap-3 px-2.5 py-2 text-left border border-[#18181B]/20 transition-colors",
+                      childDone
+                        ? "bg-[#EBE8E0] hover:bg-[#E4E0D5]"
+                        : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
+                    )}
+                  >
+                    <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                      <span
+                        className={cn(
+                          "mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
+                          childDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
+                        )}
+                        aria-hidden="true"
+                      >
+                        {childDone && <Check className="h-3 w-3 stroke-[3]" />}
+                      </span>
+
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {childMissionNum !== null && (
+                            <span className="shrink-0 border border-[#18181B] bg-[#18181B] px-1 py-0.5 font-mono-num text-[9px] font-bold uppercase text-[#F5F3EE]">
+                              #{childMissionNum}
+                            </span>
+                          )}
+
+                          <span
+                            className={cn(
+                              "text-xs font-semibold",
+                              childDone ? "line-through text-[#52525B]" : "text-[#18181B]",
+                            )}
+                          >
+                            {childTitle}
+                          </span>
+
+                          {childIsPureOptional && (
+                            <span className="shrink-0 border border-[#18181B] bg-[#EBE8E0] px-1 py-0.5 font-mono-num text-[9px] font-bold uppercase text-[#52525B]">
+                              {ui.optionalBadge}
+                            </span>
+                          )}
+
+                          {childTimeNote && (
+                            <span
+                              className={cn(
+                                "shrink-0 border border-[#18181B] px-1 py-0.5 font-mono-num text-[9px] font-bold uppercase text-[#18181B]",
+                                child.is_missable ? "bg-[#F59E0B]" : "bg-[#EBE8E0]",
+                              )}
+                            >
+                              {childTimeNote}
+                            </span>
+                          )}
+                        </div>
+
+                        {showDescription && childDesc && (
+                          <p className="text-[11px] text-[#52525B] leading-snug">{childDesc}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    {childMeta && (
+                      <span className="shrink-0 font-mono-num text-[10px] text-[#52525B] text-right pt-0.5">
+                        {childMeta}
+                      </span>
+                    )}
+                  </button>
+                );
+              };
+
+              if (entry.kind === "questline") {
+                const ql = entry.questline;
+                const qlDoneCount = ql.taskIds.filter((id) => completedSet.has(id)).length;
+                const isDone = hydrated && ql.taskIds.length > 0 && qlDoneCount === ql.taskIds.length;
+                const isExpanded = autoExpandSearch || expandedKeys.has(ql.id);
+                const charLabel = translateMetaValue(
+                  ui.metadata.playableCharacters,
+                  ql.playableCharacter,
+                );
+                const linkedTrophyItem =
+                  ql.linkedTrophyId !== null ? graph.itemsById.get(ql.linkedTrophyId) : undefined;
+                const linkedTrophyTitle = linkedTrophyItem
+                  ? pickLocalized(locale, linkedTrophyItem.title_en, linkedTrophyItem.title_pl)
+                  : null;
+                const qlTimedNotes = Array.from(
+                  new Set(
+                    ql.tasks
+                      .filter((task) => task.is_missable)
+                      .map((task) =>
+                        translateMetaValue(
+                          ui.metadata.timeSensitiveNotes,
+                          task.time_sensitive_note,
+                        ),
+                      )
+                      .filter((n): n is string => Boolean(n)),
+                  ),
+                );
+                const visibleTasks = matchedChildIds
+                  ? ql.tasks.filter((task) => matchedChildIds.has(task.id))
+                  : ql.tasks;
+
+                return (
+                  <div
+                    key={ql.id}
+                    className={cn("transition-colors", isDone ? "bg-[#EBE8E0]" : "bg-[#FFFFFF]")}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-stretch">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isDone}
+                        onClick={() => handleToggleQuestline(ql)}
+                        className={cn(
+                          "min-w-0 flex-1 p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
+                          isDone ? "hover:bg-[#E4E0D5]" : "hover:bg-[#F5F3EE]",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
+                            isDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
+                          )}
+                          aria-hidden="true"
+                        >
+                          {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        </span>
+
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={cn(
+                                "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                                ql.countsForSfTrophy
+                                  ? "bg-[#14B8A6] text-[#18181B]"
+                                  : "bg-[#EBE8E0] text-[#52525B]",
+                              )}
+                            >
+                              {ql.countsForSfTrophy
+                                ? ui.questlineSfBadge
+                                : ui.questlineOptionalBadge}
+                            </span>
+
+                            <span
+                              className={cn(
+                                "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                                isDone
+                                  ? "bg-[#14B8A6] text-[#18181B]"
+                                  : "bg-[#FFFFFF] text-[#18181B]",
+                              )}
+                            >
+                              {formatMessage(ui.questlineTasksProgress, {
+                                done: hydrated ? qlDoneCount : 0,
+                                total: ql.taskIds.length,
+                              })}
+                            </span>
+
+                            {isDone && (
+                              <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                                {ui.questlineCompleteBadge}
+                              </span>
+                            )}
+
+                            <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                              {formatMessage(ui.questlineUnlockChapter, { num: ql.unlockChapter })}
+                            </span>
+
+                            {charLabel && (
+                              <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                                {charLabel}
+                              </span>
+                            )}
+
+                            {linkedTrophyTitle && (
+                              <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                                <Award className="h-3 w-3" />
+                                <span>
+                                  {formatMessage(ui.questlineLinkedTrophy, {
+                                    title: linkedTrophyTitle,
+                                  })}
+                                </span>
+                              </span>
+                            )}
+
+                            {qlTimedNotes.map((note) => (
+                              <span
+                                key={note}
+                                className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]"
+                              >
+                                <AlertTriangle className="h-3 w-3" />
+                                <span>{note}</span>
+                              </span>
+                            ))}
+                          </div>
+
+                          <h3
+                            className={cn(
+                              "text-sm sm:text-base font-bold",
+                              isDone ? "line-through text-[#52525B]" : "text-[#18181B]",
+                            )}
+                          >
+                            {ql.questGiver}
+                          </h3>
+                        </div>
+                      </button>
+
+                      <div className="flex items-start px-3.5 pb-3.5 sm:px-4 sm:py-4 sm:pl-0 shrink-0">
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => toggleDrawer(ql.id)}
+                          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-2.5 py-1.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                        >
+                          {isExpanded ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            {formatMessage(
+                              isExpanded ? ui.collapseChildren : ui.expandChildren,
+                              { count: visibleTasks.length },
+                            )}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {isExpanded && visibleTasks.length > 0 && (
+                      <div className="border-t-[1.5px] border-[#18181B] bg-[#F5F3EE] px-3.5 py-3 sm:px-5 sm:py-3.5 grid grid-cols-1 gap-1.5">
+                        {visibleTasks.map((task) => renderChildRow(task, true))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              const item = entry.item;
               const isDone = hydrated && completedSet.has(item.id);
-              const isHonestAbe = item.id === HONEST_ABE_ITEM_ID;
               const title = pickLocalized(locale, item.title_en, item.title_pl);
-              const description = isHonestAbe
-                ? ui.honestAbeDescription
-                : pickLocalized(locale, item.description_en, item.description_pl);
+              const description = pickLocalized(locale, item.description_en, item.description_pl);
               const chapterName = pickLocalized(
                 locale,
                 item.chapter_name_en,
@@ -692,7 +1080,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
               const regionLabel = translateMetaValue(ui.metadata.regions, item.region);
               const storyMissionNumber =
                 item.category === "story_missions"
-                  ? (graph.storyMandatoryIndexById.get(item.id) ?? null)
+                  ? (graph.storyMissionNumberById.get(item.id) ?? null)
                   : null;
               const isStrictLocked = isStrictAutoOnlyParent(item.id);
               const strictHintMap = ui.strictParentHints as Record<string, string>;
@@ -705,6 +1093,36 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                 : null;
               const isAutoSyncedComplete =
                 isDone && subProgress !== null && item.category === "trophies_checklist";
+
+              const drawerKey = `item:${item.id}`;
+              const hasDrawer = EXPANDABLE_DRAWER_PARENT_IDS.has(item.id);
+              const allDrawerChildren =
+                item.id === STRANGERS_FREAKS_TROPHY_ID
+                  ? []
+                  : hasDrawer
+                    ? getDrawerChildrenForItem(item.id, graph)
+                    : [];
+              const visibleDrawerChildren = matchedChildIds
+                ? allDrawerChildren.filter((child) => matchedChildIds.has(child.id))
+                : allDrawerChildren;
+              const sfDrawerQuestlines =
+                item.id === STRANGERS_FREAKS_TROPHY_ID
+                  ? graph.questlines.filter((ql) => {
+                      if (!ql.countsForSfTrophy) {
+                        return false;
+                      }
+                      if (!matchedChildIds) {
+                        return true;
+                      }
+                      return ql.tasks.some((task) => matchedChildIds.has(task.id));
+                    })
+                  : [];
+              const drawerItemCount =
+                item.id === STRANGERS_FREAKS_TROPHY_ID
+                  ? sfDrawerQuestlines.length
+                  : visibleDrawerChildren.length;
+              const isExpanded =
+                hasDrawer && (autoExpandSearch || expandedKeys.has(drawerKey));
 
               const metaEntries: Array<{ key: string; text: string }> = [];
               if (platinumNoteLabel) {
@@ -733,203 +1151,335 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
               }
 
               const isPlatinumMainTrophy = item.trophy_grade === "Platinum";
-              const typeBadgeLabel = isHonestAbe
-                ? ui.categories.side_quests
-                : item.category === "trophies_checklist"
+              const typeBadgeLabel =
+                item.category === "trophies_checklist"
                   ? isPlatinumMainTrophy
                     ? ui.platinumCardBadge
                     : translateMetaValue(ui.metadata.subcategories, item.subcategory) ??
                       ui.tabs.trophies
                   : ui.categories[item.category];
+              const isPureOptional = isPureOptionalItem(item);
+              const isQuestPrereq = isCollectibleSideQuestPrereq(item);
 
               return (
-                <button
+                <div
                   key={item.id}
-                  type="button"
-                  role="checkbox"
-                  aria-checked={isDone}
-                  aria-disabled={isStrictLocked ? true : undefined}
-                  title={strictHint ?? undefined}
-                  onClick={() => handleToggleItem(item.id)}
-                  className={cn(
-                    "w-full p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
-                    isStrictLocked && "cursor-default",
-                    isDone
-                      ? "bg-[#EBE8E0] hover:bg-[#E4E0D5]"
-                      : isStrictLocked
-                        ? "bg-[#FFFFFF]"
-                        : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
-                  )}
+                  className={cn("transition-colors", isDone ? "bg-[#EBE8E0]" : "bg-[#FFFFFF]")}
                 >
-                  <span
-                    className={cn(
-                      "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
-                      isDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
-                      isStrictLocked && !isDone && "bg-[#EBE8E0]",
-                    )}
-                    aria-hidden="true"
-                  >
-                    {isDone ? (
-                      <Check className="h-3.5 w-3.5 stroke-[3]" />
-                    ) : isStrictLocked ? (
-                      <Lock className="h-3 w-3 text-[#52525B]" />
-                    ) : null}
-                  </span>
-
-                  <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {storyMissionNumber !== null && (
-                        <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
-                          {formatMessage(ui.missionNumberLabel, { num: storyMissionNumber })}
-                        </span>
-                      )}
-
-                      <span
-                        className={cn(
-                          "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
-                          isPlatinumMainTrophy
-                            ? "bg-[#14B8A6] text-[#18181B]"
-                            : "bg-[#F5F3EE] text-[#18181B]",
-                        )}
-                      >
-                        {typeBadgeLabel}
-                      </span>
-
-                      {trophyGradeLabel && item.trophy_grade && !isPlatinumMainTrophy && (
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
-                            getTrophyGradeStyle(item.trophy_grade),
-                          )}
-                        >
-                          <Award className="h-3 w-3" />
-                          <span>{trophyGradeLabel}</span>
-                        </span>
-                      )}
-
-                      {item.required_for_100 && item.category !== "trophies_checklist" && (
-                        <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                          {ui.requiredBadge}
-                        </span>
-                      )}
-
-                      {subProgressText && (
-                        <span
-                          className={cn(
-                            "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
-                            isAutoSyncedComplete
-                              ? "bg-[#14B8A6] text-[#18181B]"
-                              : "bg-[#FFFFFF] text-[#18181B]",
-                          )}
-                        >
-                          {subProgressText}
-                        </span>
-                      )}
-
-                      {isAutoSyncedComplete ? (
-                        <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
-                          {ui.autoSyncedBadge}
-                        </span>
-                      ) : (
-                        isStrictLocked && (
-                          <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                            <Lock className="h-3 w-3" />
-                            <span>{ui.strictParentBadge}</span>
-                          </span>
-                        )
-                      )}
-
-                      {item.chapter_number !== null && (
-                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {isHonestAbe
-                            ? ui.honestAbeChapterLabel
-                            : `${formatMessage(ui.chapterLabel, { num: item.chapter_number })}${
-                                chapterName ? ` · ${chapterName}` : ""
-                              }`}
-                        </span>
-                      )}
-
-                      {playableCharacterLabel && (
-                        <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {playableCharacterLabel}
-                        </span>
-                      )}
-
-                      {item.is_mandatory_91 === false && (
-                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
-                          {ui.optionalStoryBadge}
-                        </span>
-                      )}
-
-                      {item.quest_giver && (
-                        <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {item.quest_giver}
-                        </span>
-                      )}
-
-                      {item.estimated_payout_usd && (
-                        <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                          ${item.estimated_payout_usd}
-                        </span>
-                      )}
-
-                      {item.items_count !== null && (
-                        <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                          {formatMessage(ui.itemsCountLabel, { count: item.items_count })}
-                        </span>
-                      )}
-
-                      {(item.is_missable || timeSensitiveLabel) && (
-                        <span
-                          className={cn(
-                            "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]",
-                            item.is_missable ? "bg-[#F59E0B]" : "bg-[#EBE8E0]",
-                          )}
-                        >
-                          {item.is_missable && <AlertTriangle className="h-3 w-3" />}
-                          <span>{timeSensitiveLabel ?? ui.missableBadge}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <h3
+                  <div className="flex flex-col sm:flex-row sm:items-stretch">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={isDone}
+                      aria-disabled={isStrictLocked ? true : undefined}
+                      title={strictHint ?? undefined}
+                      onClick={() => handleToggleItem(item.id)}
                       className={cn(
-                        "text-sm sm:text-base font-bold",
-                        isDone ? "line-through text-[#52525B]" : "text-[#18181B]",
+                        "min-w-0 flex-1 p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
+                        isStrictLocked && "cursor-default",
+                        isDone
+                          ? "hover:bg-[#E4E0D5]"
+                          : isStrictLocked
+                            ? ""
+                            : "hover:bg-[#F5F3EE]",
                       )}
                     >
-                      {title}
-                    </h3>
+                      <span
+                        className={cn(
+                          "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
+                          isDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
+                          isStrictLocked && !isDone && "bg-[#EBE8E0]",
+                        )}
+                        aria-hidden="true"
+                      >
+                        {isDone ? (
+                          <Check className="h-3.5 w-3.5 stroke-[3]" />
+                        ) : isStrictLocked ? (
+                          <Lock className="h-3 w-3 text-[#52525B]" />
+                        ) : null}
+                      </span>
 
-                    {metaEntries.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-y-1 font-mono-num text-[11px] leading-snug text-[#52525B] break-words">
-                        {metaEntries.map((entry, idx) => (
-                          <Fragment key={entry.key}>
-                            {idx > 0 && (
-                              <span className="mx-2 opacity-40" aria-hidden="true">
-                                |
-                              </span>
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {storyMissionNumber !== null && (
+                            <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                              {formatMessage(ui.missionNumberLabel, { num: storyMissionNumber })}
+                            </span>
+                          )}
+
+                          <span
+                            className={cn(
+                              "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                              isPlatinumMainTrophy
+                                ? "bg-[#14B8A6] text-[#18181B]"
+                                : "bg-[#F5F3EE] text-[#18181B]",
                             )}
-                            <span>{entry.text}</span>
-                          </Fragment>
-                        ))}
+                          >
+                            {typeBadgeLabel}
+                          </span>
+
+                          {trophyGradeLabel && item.trophy_grade && !isPlatinumMainTrophy && (
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                                getTrophyGradeStyle(item.trophy_grade),
+                              )}
+                            >
+                              <Award className="h-3 w-3" />
+                              <span>{trophyGradeLabel}</span>
+                            </span>
+                          )}
+
+                          {item.required_for_100 && item.category !== "trophies_checklist" && (
+                            <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                              {ui.requiredBadge}
+                            </span>
+                          )}
+
+                          {isPureOptional && (
+                            <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                              {ui.optionalBadge}
+                            </span>
+                          )}
+
+                          {isQuestPrereq && (
+                            <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                              {ui.questPrereqBadge}
+                            </span>
+                          )}
+
+                          {subProgressText && (
+                            <span
+                              className={cn(
+                                "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                                isAutoSyncedComplete
+                                  ? "bg-[#14B8A6] text-[#18181B]"
+                                  : "bg-[#FFFFFF] text-[#18181B]",
+                              )}
+                            >
+                              {subProgressText}
+                            </span>
+                          )}
+
+                          {isAutoSyncedComplete ? (
+                            <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                              {ui.autoSyncedBadge}
+                            </span>
+                          ) : (
+                            isStrictLocked && (
+                              <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                                <Lock className="h-3 w-3" />
+                                <span>{ui.strictParentBadge}</span>
+                              </span>
+                            )
+                          )}
+
+                          {item.chapter_number !== null && (
+                            <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                              {`${formatMessage(ui.chapterLabel, { num: item.chapter_number })}${
+                                chapterName ? ` · ${chapterName}` : ""
+                              }`}
+                            </span>
+                          )}
+
+                          {playableCharacterLabel && (
+                            <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                              {playableCharacterLabel}
+                            </span>
+                          )}
+
+                          {item.quest_giver && (
+                            <span className="border border-[#18181B] bg-[#FFFFFF] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                              {item.quest_giver}
+                            </span>
+                          )}
+
+                          {item.estimated_payout_usd && (
+                            <span className="border border-[#18181B] bg-[#14B8A6] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                              ${item.estimated_payout_usd}
+                            </span>
+                          )}
+
+                          {item.items_count !== null && (
+                            <span className="border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
+                              {formatMessage(ui.itemsCountLabel, { count: item.items_count })}
+                            </span>
+                          )}
+
+                          {(item.is_missable || timeSensitiveLabel) && (
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]",
+                                item.is_missable ? "bg-[#F59E0B]" : "bg-[#EBE8E0]",
+                              )}
+                            >
+                              {item.is_missable && <AlertTriangle className="h-3 w-3" />}
+                              <span>{timeSensitiveLabel ?? ui.missableBadge}</span>
+                            </span>
+                          )}
+                        </div>
+
+                        <h3
+                          className={cn(
+                            "text-sm sm:text-base font-bold",
+                            isDone ? "line-through text-[#52525B]" : "text-[#18181B]",
+                          )}
+                        >
+                          {title}
+                        </h3>
+
+                        {metaEntries.length > 0 && (
+                          <div className="flex flex-wrap items-center gap-y-1 font-mono-num text-[11px] leading-snug text-[#52525B] break-words">
+                            {metaEntries.map((entryMeta, idx) => (
+                              <Fragment key={entryMeta.key}>
+                                {idx > 0 && (
+                                  <span className="mx-2 opacity-40" aria-hidden="true">
+                                    |
+                                  </span>
+                                )}
+                                <span>{entryMeta.text}</span>
+                              </Fragment>
+                            ))}
+                          </div>
+                        )}
+
+                        {description && (
+                          <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+                            {description}
+                          </p>
+                        )}
+
+                        {strictHint && !isDone && (
+                          <div className="flex items-center gap-1.5 border-l-[3px] border-[#F59E0B] bg-[#F5F3EE] px-2.5 py-1.5 text-xs font-medium text-[#18181B]">
+                            <Lock className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
+                            <span>{strictHint}</span>
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </button>
 
-                    {description && (
-                      <p className="text-xs sm:text-sm text-[#52525B] leading-relaxed">
-                        {description}
-                      </p>
-                    )}
-
-                    {strictHint && !isDone && (
-                      <div className="flex items-center gap-1.5 border-l-[3px] border-[#F59E0B] bg-[#F5F3EE] px-2.5 py-1.5 text-xs font-medium text-[#18181B]">
-                        <Lock className="h-3.5 w-3.5 shrink-0 text-[#F59E0B]" />
-                        <span>{strictHint}</span>
+                    {hasDrawer && drawerItemCount > 0 && (
+                      <div className="flex items-start px-3.5 pb-3.5 sm:px-4 sm:py-4 sm:pl-0 shrink-0">
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => toggleDrawer(drawerKey)}
+                          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-2.5 py-1.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                        >
+                          {isExpanded ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                          <span>
+                            {formatMessage(
+                              isExpanded ? ui.collapseChildren : ui.expandChildren,
+                              { count: drawerItemCount },
+                            )}
+                          </span>
+                        </button>
                       </div>
                     )}
                   </div>
-                </button>
+
+                  {hasDrawer && isExpanded && drawerItemCount > 0 && (
+                    <div className="border-t-[1.5px] border-[#18181B] bg-[#F5F3EE] px-3.5 py-3 sm:px-5 sm:py-3.5 space-y-3">
+                      {item.id === STRANGERS_FREAKS_TROPHY_ID ? (
+                        sfDrawerQuestlines.map((ql) => {
+                          const qlDoneCount = ql.taskIds.filter((id) =>
+                            completedSet.has(id),
+                          ).length;
+                          const qlComplete = qlDoneCount === ql.taskIds.length;
+                          const visibleQlTasks = matchedChildIds
+                            ? ql.tasks.filter((task) => matchedChildIds.has(task.id))
+                            : ql.tasks;
+                          return (
+                            <div key={ql.id} className="space-y-1.5">
+                              <div className="flex items-center justify-between font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                                <span>{ql.questGiver}</span>
+                                <span className={qlComplete ? "text-[#14B8A6]" : undefined}>
+                                  {qlDoneCount} / {ql.taskIds.length}
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-1 gap-1.5">
+                                {visibleQlTasks.map((task) => renderChildRow(task, false))}
+                              </div>
+                            </div>
+                          );
+                        })
+                      ) : item.id === 58 ? (
+                        <>
+                          {visibleDrawerChildren.some(
+                            (child) => child.subcategory === "Small Bank",
+                          ) && (
+                            <div className="space-y-1.5">
+                              <p className="font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                                {ui.drawerSmallBanksHeading}
+                              </p>
+                              <div className="grid grid-cols-1 gap-1.5">
+                                {visibleDrawerChildren
+                                  .filter((child) => child.subcategory === "Small Bank")
+                                  .map((child) => renderChildRow(child, false))}
+                              </div>
+                            </div>
+                          )}
+                          {visibleDrawerChildren.some(
+                            (child) => child.subcategory === "Large Bank Vault",
+                          ) && (
+                            <div className="space-y-1.5">
+                              <p className="font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                                {ui.drawerLargeVaultsHeading}
+                              </p>
+                              <div className="grid grid-cols-1 gap-1.5">
+                                {visibleDrawerChildren
+                                  .filter((child) => child.subcategory === "Large Bank Vault")
+                                  .map((child) => renderChildRow(child, false))}
+                              </div>
+                            </div>
+                          )}
+                        </>
+                      ) : item.id === 56 ? (
+                        [1, 2, 3, 4, 5].map((chapterNum) => {
+                          const chapterMissions = visibleDrawerChildren.filter(
+                            (child) => child.chapter_number === chapterNum,
+                          );
+                          if (chapterMissions.length === 0) {
+                            return null;
+                          }
+                          const firstMission = chapterMissions[0];
+                          const chapName = pickLocalized(
+                            locale,
+                            firstMission.chapter_name_en,
+                            firstMission.chapter_name_pl,
+                          );
+                          const chapDone = chapterMissions.filter((m) =>
+                            completedSet.has(m.id),
+                          ).length;
+                          return (
+                            <div key={chapterNum} className="space-y-1.5">
+                              <div className="flex items-center justify-between font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                                <span>
+                                  {formatMessage(ui.drawerChapterHeading, { num: chapterNum })}
+                                  {chapName ? ` · ${chapName}` : ""}
+                                </span>
+                                <span>
+                                  {chapDone} / {chapterMissions.length}
+                                </span>
+                              </div>
+                              <div className="grid grid-cols-1 gap-1.5">
+                                {chapterMissions.map((child) => renderChildRow(child, false))}
+                              </div>
+                            </div>
+                          );
+                        })
+                      ) : (
+                        <div className="grid grid-cols-1 gap-1.5">
+                          {visibleDrawerChildren.map((child) => renderChildRow(child, false))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               );
             })}
           </div>

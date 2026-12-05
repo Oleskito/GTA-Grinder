@@ -38,12 +38,4 @@ id,subcategory,name_en,name_pl,pl_translation_status,items_count,required_for_pl
 37,Stunts,Under the Bridges,Loty pod mostami,official,202,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
 38,Stunts,Knife Flights,Loty na żyletkę,official,40,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
 39,Stunts,Base Jumps,Skoki base jump,official,25,250 total stunts,300 total stunts,Część puli 397 wyczynów kaskaderskich
-40,Other Collectibles,WAiNK Locations,Lokacje WAiNK,official,100,100,100,"Landmarks, Curiosities i Sculptures skanowane telefonem"
-41,Other Collectibles,Cocaine Flamingos,Kokainowe flamingi,official,125,0 (50 unlocks cheat),100,Różowe figurki do zestrzelenia
-42,Other Collectibles,"Magazines, Books & Comics","Czasopisma, książki i komiksy",official,34,0,30,27 magazynów/komiksów + 7 wymian książek
-43,Other Collectibles,Discovered Styles (Tattoos & Watches),Odkryte style (tatuaże i zegarki),official,79,0,70,Tatuaże z magazynów + luksusowe zegarki
-44,Other Collectibles,Basketball Hoops,Kosze do koszykówki,official,100,0,90,90 różnych obręczy na mapie
 45,Other Collectibles,No Flusher Tags,Tagi No Flusher,official,15,0 (unlocks Dr. Merle),0 (Optional),Odblokowuje zadanie poboczne The Final Flush
-46,Compendium,Animals Studied,Zbadane gatunki zwierząt,official,255,0,100,7 grup zwierząt badanych lornetką
-47,Compendium,Base Model Vehicles Scanned,Podstawowe modele pojazdów,official,277,100,200,Skanowane aplikacją WAiNK (280 aut specjalnych się nie liczy)
-48,Compendium,Standard Issue Weapons,Standardowe bronie,official,66,0,50,"53 palne, 9 białych, 4 materiały wybuchowe"

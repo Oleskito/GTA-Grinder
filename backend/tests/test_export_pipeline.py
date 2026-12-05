@@ -35,7 +35,7 @@ def db_session() -> Generator[Session, None, None]:
 
 
 def test_seed_is_idempotent_with_real_csv_datasets(db_session: Session) -> None:
-    """Running seed_database twice populates 61 cheats and 299 tracker items with no mocks."""
+    """Running seed_database twice populates 61 cheats and 291 tracker items with no mocks."""
     first_counts = seed_database(db_session)
     second_counts = seed_database(db_session)
 
@@ -45,7 +45,7 @@ def test_seed_is_idempotent_with_real_csv_datasets(db_session: Session) -> None:
         "attachments": 0,
         "weapon_attachments": 0,
         "vehicles": 0,
-        "progress_items": 299,
+        "progress_items": 291,
         "cheats": 61,
         "businesses": 0,
     }
@@ -53,11 +53,11 @@ def test_seed_is_idempotent_with_real_csv_datasets(db_session: Session) -> None:
     assert db_session.scalar(select(func.count()).select_from(Weapon)) == 0
     assert db_session.scalar(select(func.count()).select_from(Vehicle)) == 0
     assert db_session.scalar(select(func.count()).select_from(Business)) == 0
-    assert db_session.scalar(select(func.count()).select_from(ProgressItem)) == 299
+    assert db_session.scalar(select(func.count()).select_from(ProgressItem)) == 291
     assert db_session.scalar(select(func.count()).select_from(Cheat)) == 61
 
     actual_ids = list(db_session.scalars(select(ProgressItem.id).order_by(ProgressItem.id)).all())
-    assert actual_ids == list(range(1, 300))
+    assert actual_ids == list(range(1, 292))
 
 
 def test_export_static_writes_real_utf8_json_datasets(
@@ -83,8 +83,8 @@ def test_export_static_writes_real_utf8_json_datasets(
     tracker_raw = (tmp_path / "tracker.json").read_text(encoding="utf-8")
     tracker_data = json.loads(tracker_raw)
     validated_tracker = [ProgressItemExportSchema.model_validate(item) for item in tracker_data]
-    assert len(validated_tracker) == 299
-    assert [item.id for item in validated_tracker] == list(range(1, 300))
+    assert len(validated_tracker) == 291
+    assert [item.id for item in validated_tracker] == list(range(1, 292))
 
     category_counts: dict[str, int] = {}
     for item in validated_tracker:
@@ -96,7 +96,7 @@ def test_export_static_writes_real_utf8_json_datasets(
         "story_missions": 93,
         "side_quests": 64,
         "banks": 22,
-        "collectibles": 48,
+        "collectibles": 40,
     }
     trophies_count = sum(
         1
@@ -114,10 +114,24 @@ def test_export_static_writes_real_utf8_json_datasets(
     large_vaults_count = sum(1 for item in validated_tracker if item.chapter_trophy_id == 9)
     assert trophies_count == 55
     assert req100_count == 35
-    assert actionable_count == 280
+    assert actionable_count == 272
     assert mandatory_91_count == 91
     assert banks_linked_count == 22
     assert large_vaults_count == 8
+
+    items_by_id = {item.id: item for item in validated_tracker}
+    # Missions #24 (Ambulance Chaser, id=96) and #93 (Honest Abe, id=165) are optional.
+    assert items_by_id[96].category == "story_missions"
+    assert items_by_id[96].is_mandatory_91 is False
+    assert items_by_id[96].required_for_100 is False
+    assert items_by_id[96].required_for_platinum is False
+    assert items_by_id[96].time_sensitive_note == "Missable"
+    assert items_by_id[92].time_sensitive_note == "Story Lock"
+    assert items_by_id[163].time_sensitive_note == "Story Lock"
+    assert items_by_id[165].category == "story_missions"
+    assert items_by_id[165].is_mandatory_91 is False
+    assert items_by_id[165].required_for_100 is False
+    assert items_by_id[165].required_for_platinum is False
 
     cheats_raw = (tmp_path / "cheats.json").read_text(encoding="utf-8")
     assert "Dodaje 250 000 $" in cheats_raw

@@ -214,10 +214,14 @@ TROPHY_NOTES_EN: dict[int, str] = {
     5: "Earn gold medals at Griffin and Rodgers Ranch shooting ranges.",
     6: "Complete 8 Strangers & Freaks questlines across Leonida.",
     7: "Complete full sets of collectible trading cards.",
-    8: "Scan 100 locations (landmarks, sculptures, curiosities) in the WAiNK app.",
+    8: (
+        "Scan 100 locations (Landmarks, Curiosities, and Sculptures) using the WAiNK app on "
+        "your phone."
+    ),
     9: (
-        "Rob large bank vaults in Vice City and escape the police "
-        "(unlocked after 'That's Where The Money Is...' in Ch. 4)."
+        "Rob the 8 large bank vaults in Vice City (available after mission 'That's Where The "
+        "Money Is...' in Ch. 4) and escape the police — counts toward the 22 total banks "
+        "alongside 14 small branches (available after mission 'Credit Check' in Ch. 3)."
     ),
     10: "Try each of the 9 activity types at least once.",
     11: "Complete Top Fun drone time trials across 14 locations.",
@@ -231,7 +235,10 @@ TROPHY_NOTES_EN: dict[int, str] = {
         "Rob 3 stores in a row with your partner without losing wanted level "
         "(50 or 100 stores required for 100%)."
     ),
-    19: "Scan base model vehicles with the WAiNK app.",
+    19: (
+        "Scan 200 of 277 base model vehicles with the WAiNK app (100 for trophy; 280 standout "
+        "vehicles do not count)."
+    ),
     20: "Eliminate 5 enemies during a single Combat Focus activation.",
     21: "Rob a jewelry store without being detected.",
     22: "Rob an armored security van and escape.",
@@ -273,21 +280,65 @@ TROPHY_NOTES_EN: dict[int, str] = {
     55: "Knock down a target with a melee drive-by strike from a moving vehicle.",
     56: "All 91 mandatory story missions across 5 chapters.",
     57: "Side quests and optional tasks from the map and phone.",
-    58: "Unlocked after 'Credit Check' (Ch. 3). Requires Cash Drawer + Safe.",
-    59: "Unlocked after 'Credit Check' (Ch. 3).",
+    58: (
+        "Rob all 22 banks: 14 small branches (available after mission 'Credit Check', Ch. 3; "
+        "Cash Drawer + Safe) and 8 large vaults (available after mission 'That's Where The "
+        "Money Is...', Ch. 4; Vault + Cash Drawer + Safe)."
+    ),
+    59: "Available after mission 'Credit Check' (Ch. 3).",
     60: "Total value of narcotics fenced.",
     61: "Total value of jewelry fenced.",
     62: "Sell stolen vehicles via Moses, Pay 'n' Spray, or Randy's Wish List.",
-    63: "27 magazines/comics + 7 Book Swaps.",
-    64: "Shoot 100 out of 125 Cocaine Flamingo figurines.",
+    63: "Collect 30 of 34 publications: 27 magazines/comics + 7 Book Swaps.",
+    64: "Shoot 100 out of 125 pink Cocaine Flamingo figurines (shooting 50 unlocks a cheat).",
     65: "Unlock both special in-game music playlists.",
-    66: "Magazine tattoos (scanned with WAiNK) + luxury watches.",
+    66: "Discover 70 of 79 styles: magazine tattoos (scanned with WAiNK) + luxury watches.",
     67: "Tracked separately from standard street races.",
     68: "Defeat 5 different opponents in pool.",
     69: "Dino Golf Challenge, Frontier Adventure Golf, King Gator Adventure Golf.",
-    70: "Sink shots into 90 different basketball hoops across the map.",
-    71: "53 firearms, 9 melee weapons, 4 explosives.",
-    72: "Studied with binoculars (dog and cat breeds count separately).",
+    70: "Sink shots into 90 of 100 distinct basketball hoops across the map.",
+    71: "Acquire 50 of 66 standard issue weapons: 53 firearms, 9 melee weapons, and 4 explosives.",
+    72: (
+        "Study 100 of 255 animal species across 7 animal groups with binoculars (dog and cat "
+        "breeds count separately)."
+    ),
+}
+
+TROPHY_NOTES_PL: dict[int, str] = {
+    8: (
+        "Zeskanuj 100 lokacji (zabytki, rzeźby, ciekawostki — Landmarks, Curiosities, Sculptures) "
+        "aplikacją WAiNK w telefonie."
+    ),
+    9: (
+        "Obrabuj 8 dużych skarbców bankowych w Vice City (dostępne po misji "
+        "That's Where The Money Is... w Rozdz. 4) i ucieknij policji — stanowią część puli "
+        "22 banków razem z 14 małymi oddziałami (dostępne po misji Credit Check w Rozdz. 3)."
+    ),
+    19: (
+        "Zeskanuj aplikacją WAiNK 200 z 277 podstawowych modeli pojazdów (100 do trofeum; "
+        "280 aut specjalnych się nie liczy)."
+    ),
+    58: (
+        "Obrabuj wszystkie 22 banki: 14 małych oddziałów (dostępne po misji Credit Check, "
+        "Rozdz. 3; kasetka i sejf) oraz 8 dużych skarbców (dostępne po misji "
+        "That's Where The Money Is..., Rozdz. 4; skarbiec, kasetka i sejf)."
+    ),
+    59: "Dostępne po misji Credit Check (Rozdz. 3).",
+    63: "Zbierz 30 z 34 publikacji: 27 magazynów/komiksów + 7 wymian książek (Book Swaps).",
+    64: (
+        "Zestrzel 100 ze 125 różowych figurek kokainowych flamingów (zestrzelenie 50 "
+        "odblokowuje kod)."
+    ),
+    66: (
+        "Odkryj 70 z 79 stylów: tatuaże z magazynów (skanowane aplikacją WAiNK) + luksusowe "
+        "zegarki."
+    ),
+    70: "Traf piłką do 90 ze 100 różnych obręczy do koszykówki na mapie.",
+    71: "Zdobądź 50 z 66 standardowych broni: 53 palne, 9 broni białych i 4 materiały wybuchowe.",
+    72: (
+        "Zbadaj lornetką 100 z 255 gatunków w 7 grupach zwierząt (różne rasy psów i kotów "
+        "liczą się osobno)."
+    ),
 }
 
 STORY_NOTES_EN: dict[int, str] = {
@@ -297,13 +348,14 @@ STORY_NOTES_EN: dict[int, str] = {
     11: "Lucia's release from prison",
     12: "Unlocks the BuckMe banking app",
     20: (
-        "Missable window: temporarily locks several Leonida Keys side activities once triggered "
+        "Story lock window: temporarily locks several Leonida Keys side activities once triggered "
         "— finish nearby tasks first."
     ),
     22: "Completes Chapter 1; Trophy: Paradise Lost",
     24: (
         "Missable: complete before starting 'Slam Dunk', otherwise police recover the ambulance "
-        "and the mission disappears permanently."
+        "and the mission disappears permanently. Optional — does not affect 100% completion "
+        "or Platinum."
     ),
     27: "Unlocks vehicle theft and tracker registration",
     28: "Listed as 'Got Pills?' in some sources",
@@ -331,51 +383,62 @@ STORY_NOTES_EN: dict[int, str] = {
         "open activities."
     ),
     92: "Story finale (3 endings); Trophy: You Gotta Know When to Get Off",
-    93: "Optional story task counted separately ($150,000 BuckMe transfer)",
+    93: (
+        "Optional story task ($150,000 transfer via the BuckMe app) — counted separately, "
+        "does not affect 100% completion or Platinum."
+    ),
 }
 
 STORY_NOTES_PL: dict[int, str] = {
     20: (
-        "Zadanie pomijalne (okno czasowe): po uruchomieniu blokuje tymczasowo część zadań "
+        "Blokada fabularna (okno czasowe): po uruchomieniu blokuje tymczasowo część zadań "
         "pobocznych w Leonida Keys — najpierw dokończ lokalne aktywności."
     ),
     24: (
         "Zadanie pomijalne: ukończ je przed misją „Wsad” (Slam Dunk), inaczej policja odzyska "
-        "karetkę i zadanie przepadnie."
+        "karetkę i zadanie przepadnie. Opcjonalne — nie wpływa na 100% ukończenia ani "
+        "Platynowe Trofeum."
     ),
     91: (
         "Punkt bez powrotu przed finałem Rozdziału 5 — wykonaj ręczny zapis gry, aby nie stracić "
         "dostępu do otwartych aktywności."
     ),
+    93: (
+        "Opcjonalne zadanie fabularne (przelew 150 000 $ przez aplikację BuckMe) — liczone osobno, "
+        "nie wpływa na 100% ukończenia ani Platynowe Trofeum."
+    ),
 }
 
 SIDE_QUEST_NOTES_EN: dict[int, str] = {
     1: "Introduces vehicle theft jobs",
-    3: "Unlocked after mission 'Island Dreams'",
+    3: "Available after mission 'Island Dreams'",
     4: "Kenton disappears after Ch. 1 and returns before Ch. 3",
     5: "Trophy: This Was No Boat Accident",
     6: "Night only (in-game nighttime): investigate sightings in Grassrivers after dark.",
     8: "Night only (in-game nighttime): track down Mr. Mangrove in Grassrivers after dark.",
     9: "Port Gellhorn",
-    11: "Unlocked after mission 'Coffee Break'",
+    11: "Available after mission 'Coffee Break'",
     12: "Trophy: Fair Game + 1% toward 100%",
-    13: "Unlocked after story mission 'Moses'",
+    13: "Available after mission 'Moses'",
     16: "Ambrosia region",
     21: (
         "Time-sensitive encounter: accept and finish immediately when it spawns on the map "
         "before the timer/window expires."
     ),
     23: "Unlocks jewelry stores for Smash N Grabs",
-    24: "Optional Chapter 3 side gig for Yasmani involving ATM hits — check your phone to start.",
-    26: "Optional Chapter 3 theft job to steal the Gold Blammer — complete whenever available.",
-    27: "Optional Chapter 3 bank heist jobs for Yasmani — complete as extra side cash/progress.",
+    24: (
+        "Chapter 3 side gig for Yasmani involving ATM hits (counts toward Strangers & Freaks) "
+        "— check your phone to start."
+    ),
+    26: "Chapter 3 theft gig to steal the Gold Blammer (counts toward Strangers & Freaks).",
+    27: "Chapter 3 bank heist gigs for Yasmani (counts toward Strangers & Freaks).",
     28: "Unlocks 8 large bank vaults across Vice City",
-    30: "Unlocked after mission 'Clonin' Keys, Makin' Gs'",
+    30: "Available after mission 'Clonin' Keys, Makin' Gs'",
     34: "Trophy: Supply & Demand",
-    35: "Unlocked after story mission 'Tyrone'",
+    35: "Available after mission 'Tyrone'",
     36: "Trophy: Spin On This!",
     52: "Solo only: approach Eddie Acosta's party alone without your partner.",
-    53: "Unlocked after collecting all 15 No Flusher tags",
+    53: "Available after collecting all 15 No Flusher tags",
     57: (
         "Solo only: triggered by arriving alone without your partner — switch or dismiss your "
         "companion first."
@@ -385,25 +448,28 @@ SIDE_QUEST_NOTES_EN: dict[int, str] = {
 }
 
 SIDE_QUEST_NOTES_PL: dict[int, str] = {
+    3: "Dostępne po misji Island Dreams",
     6: "Dostępne wyłącznie w nocy (czas w grze) na terenie Grassrivers — wypatruj ikony po zmroku.",
     8: "Dostępne wyłącznie w nocy (czas w grze) na bagnach Grassrivers — pomóż Kirkowi po zmroku.",
-    21: (
-        "Zadanie czasowe (pomijalne): pojawia się tymczasowo na mapie — wykonaj je od razu, "
-        "zanim zniknie."
-    ),
+    11: "Dostępne po misji Coffee Break",
+    13: "Dostępne po misji Moses",
+    21: "Zadanie czasowe: pojawia się tymczasowo na mapie — wykonaj je od razu, zanim zniknie.",
     24: (
-        "Opcjonalne zlecenie poboczne dla Yasmaniego (akcje przy bankomatach) — aktywujesz je "
-        "od Rozdziału 3."
+        "Zlecenie poboczne dla Yasmaniego (akcje przy bankomatach) od Rozdziału 3 — zalicza się "
+        "do wymogu trofeum Nieznajomi i dziwacy."
     ),
     26: (
-        "Opcjonalne zadanie kradzieży złotego Blammera od Rozdziału 3 — zalicza się do "
-        "opcjonalnej puli zadań."
+        "Zlecenie kradzieży złotego Blammera od Rozdziału 3 — zalicza się do wymogu trofeum "
+        "Nieznajomi i dziwacy."
     ),
     27: (
-        "Opcjonalne napady bankowe na zlecenie Yasmaniego w Rozdziale 3 — dodatkowy zarobek "
-        "i postęp opcjonalny."
+        "Zlecenia napadów bankowych na rzecz Yasmaniego w Rozdziale 3 — zaliczają się do wymogu "
+        "trofeum Nieznajomi i dziwacy."
     ),
+    30: "Dostępne po misji Clonin' Keys, Makin' Gs",
+    35: "Dostępne po misji Tyrone",
     52: "Wymóg solo: pojedź na imprezę Eddiego Acosty w pojedynkę, bez towarzysza.",
+    53: "Dostępne po zebraniu 15 tagów No Flusher",
     57: "Wymóg solo: podejdź do zadania Billy'ego samotnie (oddziel się wcześniej od partnera).",
 }
 
@@ -421,7 +487,7 @@ COLLECTIBLE_NOTES_EN: dict[int, str] = {
     26: "Lummox County (Mount Kalaga National Park by the tower) — Jason + Lucia (2 sessions)",
     27: "Lummox County (northwest of Tallaloko above waterfall) — Jason + Lucia (2 sessions)",
     28: "Lummox County (Ascent Mountain peak — unlocks last, together)",
-    29: "Shipwreck with 10 gold doubloons (unlocked after 'Island Dreams')",
+    29: "Shipwreck with 10 gold doubloons (available after mission 'Island Dreams')",
     30: "Shipwreck (5 treasures)",
     31: "Shipwreck (7 treasures)",
     32: "Shipwreck (6 treasures)",
@@ -432,17 +498,16 @@ COLLECTIBLE_NOTES_EN: dict[int, str] = {
     37: "Part of the 397 total stunts pool",
     38: "Part of the 397 total stunts pool",
     39: "Part of the 397 total stunts pool",
-    40: "Landmarks, Curiosities, and Sculptures scanned with your phone",
-    41: "Pink flamingo figurines to shoot",
-    42: "27 magazines/comics + 7 Book Swaps",
-    43: "Magazine tattoos + luxury watches",
-    44: "90 distinct basketball hoops across the map",
-    45: "Unlocks the side quest 'The Final Flush'",
-    46: "7 animal groups studied with binoculars",
-    47: "Scanned via WAiNK app (280 standout vehicles do not count)",
-    48: "53 firearms, 9 melee weapons, 4 explosives",
+    45: (
+        "Collect all 15 No Flusher tags to unlock the Strangers & Freaks side quest "
+        "'The Final Flush'"
+    ),
 }
 
 COLLECTIBLE_NOTES_PL: dict[int, str] = {
-    40: "Zabytki, osobliwości i rzeźby skanowane aplikacją WAiNK w telefonie.",
+    29: "Wrak z 10 złotymi dublonami (dostępne po misji Island Dreams)",
+    45: (
+        "Zbierz wszystkie 15 tagów No Flusher, aby odblokować zadanie poboczne "
+        "Nieznajomych i dziwaków „The Final Flush”."
+    ),
 }

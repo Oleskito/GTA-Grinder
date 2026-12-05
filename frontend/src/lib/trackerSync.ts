@@ -10,6 +10,12 @@ interface SyncPayload {
 
 interface StoredTrackerPayload extends SyncPayload {
   sources?: Record<string, CompletionSource>;
+  suppressed?: number[];
+}
+
+export interface TrackerStoredState {
+  map: CompletionMap;
+  suppressedParents: number[];
 }
 
 export type SyncDecodeResult =
@@ -89,15 +95,15 @@ export function decodeSyncCode(
   return { ok: true, ids: matched, ignoredCount };
 }
 
-/** Safely read completed IDs and manual/auto sources from localStorage on the client. */
-export function loadCompletedState(validIds: Set<number>): CompletionMap {
+/** Safely read completed IDs, selection sources, and parent uncheck overrides from localStorage. */
+export function loadTrackerState(validIds: Set<number>): TrackerStoredState {
   if (typeof window === "undefined") {
-    return {};
+    return { map: {}, suppressedParents: [] };
   }
   try {
     const raw = window.localStorage.getItem(TRACKER_STORAGE_KEY);
     if (!raw) {
-      return {};
+      return { map: {}, suppressedParents: [] };
     }
     const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed)) {
@@ -109,7 +115,7 @@ export function loadCompletedState(validIds: Set<number>): CompletionMap {
       for (const id of ids) {
         map[id] = "manual";
       }
-      return map;
+      return { map, suppressedParents: [] };
     }
     if (
       typeof parsed === "object" &&
@@ -127,12 +133,24 @@ export function loadCompletedState(validIds: Set<number>): CompletionMap {
         const storedSource = rawSources?.[String(id)];
         map[id] = storedSource === "auto" ? "auto" : "manual";
       }
-      return map;
+      const rawSuppressed = (parsed as StoredTrackerPayload).suppressed;
+      const suppressedParents = Array.isArray(rawSuppressed)
+        ? normalizeIdList(
+            rawSuppressed.filter((v): v is number => typeof v === "number"),
+            validIds,
+          ).filter((id) => !(id in map))
+        : [];
+      return { map, suppressedParents };
     }
-    return {};
+    return { map: {}, suppressedParents: [] };
   } catch {
-    return {};
+    return { map: {}, suppressedParents: [] };
   }
+}
+
+/** Safely read completed IDs and manual/auto sources from localStorage on the client. */
+export function loadCompletedState(validIds: Set<number>): CompletionMap {
+  return loadTrackerState(validIds).map;
 }
 
 /** Safely read completed IDs from localStorage on the client. */
@@ -142,26 +160,33 @@ export function loadCompletedIds(validIds: Set<number>): number[] {
     .sort((a, b) => a - b);
 }
 
-/** Persist completed IDs and selection sources to localStorage cleanly. */
-export function saveCompletedState(completionMap: CompletionMap): void {
+/** Persist completed IDs, selection sources, and suppressed parent IDs to localStorage. */
+export function saveTrackerState(state: TrackerStoredState): void {
   if (typeof window === "undefined") {
     return;
   }
   try {
-    const ids = normalizeIdList(Object.keys(completionMap).map((key) => Number(key)));
+    const ids = normalizeIdList(Object.keys(state.map).map((key) => Number(key)));
     const sources: Record<string, CompletionSource> = {};
     for (const id of ids) {
-      sources[String(id)] = completionMap[id] === "auto" ? "auto" : "manual";
+      sources[String(id)] = state.map[id] === "auto" ? "auto" : "manual";
     }
+    const suppressed = normalizeIdList(state.suppressedParents).filter((id) => !(id in state.map));
     const payload: StoredTrackerPayload = {
       v: 1,
       done: ids,
       sources,
+      ...(suppressed.length > 0 ? { suppressed } : {}),
     };
     window.localStorage.setItem(TRACKER_STORAGE_KEY, JSON.stringify(payload));
   } catch {
     // Ignore storage quota or privacy-mode errors gracefully.
   }
+}
+
+/** Persist completed IDs and selection sources to localStorage cleanly. */
+export function saveCompletedState(completionMap: CompletionMap): void {
+  saveTrackerState({ map: completionMap, suppressedParents: [] });
 }
 
 /** Persist completed IDs to localStorage in deterministic sorted schema-v1 JSON. */
