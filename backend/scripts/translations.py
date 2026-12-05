@@ -305,26 +305,30 @@ TROPHY_NOTES_EN: dict[int, str] = {
 }
 
 TROPHY_NOTES_PL: dict[int, str] = {
-    8: (
-        "Zeskanuj 100 lokacji (zabytki, rzeźby, ciekawostki — Landmarks, Curiosities, Sculptures) "
-        "aplikacją WAiNK w telefonie."
-    ),
+    8: "Zeskanuj 100 lokacji (zabytki, rzeźby, ciekawostki) aplikacją WAiNK w telefonie.",
     9: (
-        "Obrabuj 8 dużych skarbców bankowych w Vice City (dostępne po misji "
-        "That's Where The Money Is... w Rozdz. 4) i ucieknij policji — stanowią część puli "
-        "22 banków razem z 14 małymi oddziałami (dostępne po misji Credit Check w Rozdz. 3)."
+        "Obrabuj 8 dużych skarbców bankowych w Vice City (dostępne po zadaniu „Tam gdzie są "
+        "pieniądze…” w Rozdz. 4) i ucieknij policji — stanowią część puli 22 banków razem z 14 "
+        "małymi oddziałami (dostępne po misji „Zdolności kredytowe” w Rozdz. 3)."
     ),
     19: (
         "Zeskanuj aplikacją WAiNK 200 z 277 podstawowych modeli pojazdów (100 do trofeum; "
         "280 aut specjalnych się nie liczy)."
     ),
+    29: "Ukończ misję „Łowienie okazji” (Rozdział 1).",
+    34: "Ukończ misję „Wypad na śniadanie” (Rozdział 2).",
+    35: "Ukończ napad „Skok na kartel” (Rozdział 3).",
+    36: "Ukończ misję „Dziecinna igraszka” (Rozdział 4).",
+    37: "Ukończ misję „Gwiazdy wieczoru” (Rozdział 4).",
+    38: "Ukończ misję „Skok na VCIA” (Rozdział 4).",
+    39: "Ukończ misję „Operacja Dzika Chwała” (Rozdział 5).",
     58: (
-        "Obrabuj wszystkie 22 banki: 14 małych oddziałów (dostępne po misji Credit Check, "
-        "Rozdz. 3; kasetka i sejf) oraz 8 dużych skarbców (dostępne po misji "
-        "That's Where The Money Is..., Rozdz. 4; skarbiec, kasetka i sejf)."
+        "Obrabuj wszystkie 22 banki: 14 małych oddziałów (dostępne po misji „Zdolności "
+        "kredytowe”, Rozdz. 3; kasetka i sejf) oraz 8 dużych skarbców (dostępne po zadaniu "
+        "„Tam gdzie są pieniądze…”, Rozdz. 4; skarbiec, kasetka i sejf)."
     ),
-    59: "Dostępne po misji Credit Check (Rozdz. 3).",
-    63: "Zbierz 30 z 34 publikacji: 27 magazynów/komiksów + 7 wymian książek (Book Swaps).",
+    59: "Dostępne po misji „Zdolności kredytowe” (Rozdz. 3).",
+    63: "Zbierz 30 z 34 publikacji: 27 magazynów i komiksów + 7 wymian książek.",
     64: (
         "Zestrzel 100 ze 125 różowych figurek kokainowych flamingów (zestrzelenie 50 "
         "odblokowuje kod)."
@@ -390,19 +394,30 @@ STORY_NOTES_EN: dict[int, str] = {
 }
 
 STORY_NOTES_PL: dict[int, str] = {
+    2: "Trofeum: „Raj na ziemi”",
     20: (
         "Blokada fabularna (okno czasowe): po uruchomieniu blokuje tymczasowo część zadań "
         "pobocznych w Leonida Keys — najpierw dokończ lokalne aktywności."
     ),
+    22: "Kończy Rozdział 1; Trofeum: „Raj utracony”",
     24: (
-        "Zadanie pomijalne: ukończ je przed misją „Wsad” (Slam Dunk), inaczej policja odzyska "
-        "karetkę i zadanie przepadnie. Opcjonalne — nie wpływa na 100% ukończenia ani "
-        "Platynowe Trofeum."
+        "Zadanie pomijalne: ukończ je przed misją „Wsad”, inaczej policja odzyska karetkę i "
+        "zadanie przepadnie. Opcjonalne — nie wpływa na 100% ukończenia ani Platynowe Trofeum."
     ),
+    31: "Przywraca przełączanie postaci; Trofeum: „Zaufanie”",
+    35: "Trofeum: „C**e, dupa, hajs z towaru”",
+    60: "Finał Rozdziału 3; Trofeum: „Rozbić bank”",
+    61: "Trofeum: „Vice City, skarbie!”",
+    77: "Trofeum: „Sprawy rodzinne”",
+    78: "Trofeum: „DWNPLASK”",
+    83: "Trofeum: „Porwanie siłowe”",
+    85: "Finał Rozdziału 4; Trofeum: „Na szczycie świata”",
+    90: "Trofeum: „Burza śnieżna”",
     91: (
         "Punkt bez powrotu przed finałem Rozdziału 5 — wykonaj ręczny zapis gry, aby nie stracić "
         "dostępu do otwartych aktywności."
     ),
+    92: "Finał fabuły (3 zakończenia); Trofeum: „Trzeba wiedzieć, kiedy odpuścić”",
     93: (
         "Opcjonalne zadanie fabularne (przelew 150 000 $ przez aplikację BuckMe) — liczone osobno, "
         "nie wpływa na 100% ukończenia ani Platynowe Trofeum."
@@ -448,29 +463,35 @@ SIDE_QUEST_NOTES_EN: dict[int, str] = {
 }
 
 SIDE_QUEST_NOTES_PL: dict[int, str] = {
-    3: "Dostępne po misji Island Dreams",
+    3: "Dostępne po misji „Island Dreams”",
+    5: "Trofeum: „To nie był żaden wypadek”",
     6: "Dostępne wyłącznie w nocy (czas w grze) na terenie Grassrivers — wypatruj ikony po zmroku.",
     8: "Dostępne wyłącznie w nocy (czas w grze) na bagnach Grassrivers — pomóż Kirkowi po zmroku.",
-    11: "Dostępne po misji Coffee Break",
-    13: "Dostępne po misji Moses",
+    11: "Dostępne po misji „Przerwa na kawę”",
+    12: "Trofeum: „Zwierzyna łowna” + 1% do 100%",
+    13: "Dostępne po misji „Moses”",
     21: "Zadanie czasowe: pojawia się tymczasowo na mapie — wykonaj je od razu, zanim zniknie.",
     24: (
         "Zlecenie poboczne dla Yasmaniego (akcje przy bankomatach) od Rozdziału 3 — zalicza się "
-        "do wymogu trofeum Nieznajomi i dziwacy."
+        "do wymogu trofeum „Nieznajomi i dziwacy”."
     ),
     26: (
         "Zlecenie kradzieży złotego Blammera od Rozdziału 3 — zalicza się do wymogu trofeum "
-        "Nieznajomi i dziwacy."
+        "„Nieznajomi i dziwacy”."
     ),
     27: (
         "Zlecenia napadów bankowych na rzecz Yasmaniego w Rozdziale 3 — zaliczają się do wymogu "
-        "trofeum Nieznajomi i dziwacy."
+        "trofeum „Nieznajomi i dziwacy”."
     ),
-    30: "Dostępne po misji Clonin' Keys, Makin' Gs",
-    35: "Dostępne po misji Tyrone",
+    30: "Dostępne po misji „Ukradnij Zorrusso dla Randy'ego”",
+    34: "Trofeum: „Popyt i podaż”",
+    35: "Dostępne po misji „Tyrone”",
+    36: "Trofeum: „Zakręć tym!”",
     52: "Wymóg solo: pojedź na imprezę Eddiego Acosty w pojedynkę, bez towarzysza.",
     53: "Dostępne po zebraniu 15 tagów No Flusher",
     57: "Wymóg solo: podejdź do zadania Billy'ego samotnie (oddziel się wcześniej od partnera).",
+    59: "Trofeum: „Samotny jeździec”",
+    64: "Trofeum: „Droga do resocjalizacji”",
 }
 
 COLLECTIBLE_NOTES_EN: dict[int, str] = {
@@ -505,9 +526,9 @@ COLLECTIBLE_NOTES_EN: dict[int, str] = {
 }
 
 COLLECTIBLE_NOTES_PL: dict[int, str] = {
-    29: "Wrak z 10 złotymi dublonami (dostępne po misji Island Dreams)",
+    29: "Wrak z 10 złotymi dublonami (dostępne po misji „Island Dreams”)",
     45: (
         "Zbierz wszystkie 15 tagów No Flusher, aby odblokować zadanie poboczne "
-        "Nieznajomych i dziwaków „The Final Flush”."
+        "Nieznajomych i dziwaków „Ostateczne spłukanie”."
     ),
 }

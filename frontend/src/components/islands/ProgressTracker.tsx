@@ -23,6 +23,8 @@ import {
   type CompletionMap,
 } from "@/lib/trackerSync";
 import {
+  buildChildSearchableText,
+  buildParentSearchableText,
   buildTrackerSyncGraph,
   completionMapToIds,
   computeQuestlineToggle,
@@ -38,7 +40,9 @@ import {
   reconcileDerivedUpwardMap,
   STRANGERS_FREAKS_TROPHY_ID,
   TRACKER_TAB_ORDER,
+  TRACKER_TABS_WITH_COUNT,
   type QuestlineGroup,
+  type SearchMetadataLookup,
   type SubProgressInfo,
   type TrackerDisplayEntry,
   type TrackerTab,
@@ -188,6 +192,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
       all: 0,
       checklist_100: 0,
       trophies: 0,
+      story_missions: 0,
       strangers_freaks: 0,
     };
     for (const tab of TRACKER_TAB_ORDER) {
@@ -238,29 +243,17 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     return encodeSyncCode(completedIds);
   }, [hydrated, completedIds]);
 
-  function buildItemSearchableText(item: ProgressItem): string {
-    return [
-      item.title_en,
-      item.title_pl,
-      item.description_en ?? "",
-      item.description_pl ?? "",
-      item.subcategory ?? "",
-      translateMetaValue(ui.metadata.subcategories, item.subcategory) ?? "",
-      item.region ?? "",
-      translateMetaValue(ui.metadata.regions, item.region) ?? "",
-      item.chapter_name_en ?? "",
-      item.chapter_name_pl ?? "",
-      item.quest_giver ?? "",
-      item.district ?? "",
-      item.county ?? "",
-      item.unlock_mission ?? "",
-      translateMetaValue(ui.metadata.timeSensitiveNotes, item.time_sensitive_note) ?? "",
-      translateMetaValue(ui.metadata.trophyGrades, item.trophy_grade) ?? "",
-      isPureOptionalItem(item) ? `${ui.optionalBadge} optional opcjonalne` : "",
-    ]
-      .join(" ")
-      .toLowerCase();
-  }
+  const searchMeta = useMemo<SearchMetadataLookup>(
+    () => ({
+      subcategories: ui.metadata.subcategories,
+      regions: ui.metadata.regions,
+      timeSensitiveNotes: ui.metadata.timeSensitiveNotes,
+      playableCharacters: ui.metadata.playableCharacters,
+      trophyGrades: ui.metadata.trophyGrades,
+      optionalBadge: ui.optionalBadge,
+    }),
+    [ui.metadata, ui.optionalBadge],
+  );
 
   interface FilteredRenderEntry {
     entry: TrackerDisplayEntry;
@@ -274,6 +267,50 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     const result: FilteredRenderEntry[] = [];
 
     for (const entry of rawEntries) {
+      if (entry.kind === "chapter") {
+        const ch = entry.chapter;
+        const isDone = completedSet.has(ch.trophyId);
+        if (statusFilter === "completed" && !isDone) {
+          continue;
+        }
+        if (statusFilter === "remaining" && isDone) {
+          continue;
+        }
+        const hasTimedMission = ch.allMissions.some(
+          (m) => m.is_missable || Boolean(m.time_sensitive_note),
+        );
+        if (missableOnly && !hasTimedMission) {
+          continue;
+        }
+        if (!query) {
+          result.push({ entry, matchedChildIds: null, autoExpandSearch: false });
+          continue;
+        }
+        const chapterHeaderText = [
+          `chapter ${ch.chapterNumber}`,
+          `rozdział ${ch.chapterNumber}`,
+          ch.chapterNameEn,
+          ch.chapterNamePl,
+        ]
+          .join(" ")
+          .toLowerCase();
+        const headerMatches = chapterHeaderText.includes(query);
+        const matchingMissions = ch.allMissions.filter((m) =>
+          buildChildSearchableText(m, searchMeta).includes(query),
+        );
+        if (!headerMatches && matchingMissions.length === 0) {
+          continue;
+        }
+        const matchedSet =
+          matchingMissions.length > 0 ? new Set(matchingMissions.map((m) => m.id)) : null;
+        result.push({
+          entry,
+          matchedChildIds: !headerMatches && matchedSet ? matchedSet : null,
+          autoExpandSearch: matchingMissions.length > 0,
+        });
+        continue;
+      }
+
       if (entry.kind === "questline") {
         const ql = entry.questline;
         const isDone = ql.taskIds.length > 0 && ql.taskIds.every((id) => completedSet.has(id));
@@ -295,7 +332,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         }
         const giverMatches = ql.questGiver.toLowerCase().includes(query);
         const matchingTasks = ql.tasks.filter((task) =>
-          buildItemSearchableText(task).includes(query),
+          buildChildSearchableText(task, searchMeta).includes(query),
         );
         if (!giverMatches && matchingTasks.length === 0) {
           continue;
@@ -337,9 +374,9 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
         continue;
       }
 
-      const parentMatches = buildItemSearchableText(item).includes(query);
+      const parentMatches = buildParentSearchableText(item, searchMeta).includes(query);
       const matchingChildren = drawerChildren.filter((child) =>
-        buildItemSearchableText(child).includes(query),
+        buildChildSearchableText(child, searchMeta).includes(query),
       );
       if (!parentMatches && matchingChildren.length === 0) {
         continue;
@@ -353,7 +390,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     }
 
     return result;
-  }, [activeTab, graph, statusFilter, missableOnly, search, completedSet, ui.metadata, ui.optionalBadge]);
+  }, [activeTab, graph, statusFilter, missableOnly, search, completedSet, searchMeta]);
 
   function toggleDrawer(key: string) {
     setExpandedKeys((prev) => {
@@ -409,7 +446,7 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
     }
   }
 
-  function handleToggleItem(id: number) {
+  function handleToggleItem(id: number, labelOverride?: string) {
     const { nextMap, nextSuppressedParents, addedAutoIds, willCheck } =
       computeToggleWithSources(completedMap, id, graph, suppressedParents);
     if (nextMap === completedMap) {
@@ -418,9 +455,9 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
 
     if (willCheck && addedAutoIds.length > 15) {
       const targetItem = graph.itemsById.get(id);
-      const itemName = targetItem
-        ? pickLocalized(locale, targetItem.title_en, targetItem.title_pl)
-        : `#${id}`;
+      const itemName =
+        labelOverride ??
+        (targetItem ? pickLocalized(locale, targetItem.title_en, targetItem.title_pl) : `#${id}`);
       setPendingCascade({
         itemName,
         addedCount: addedAutoIds.length,
@@ -714,7 +751,9 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
           aria-label={t.modules.tracker.columns.category}
         >
           {TRACKER_TAB_ORDER.map((tab) => {
-            const label = `${ui.tabs[tab]} (${tabCounts[tab]})`;
+            const label = TRACKER_TABS_WITH_COUNT.has(tab)
+              ? `${ui.tabs[tab]} (${tabCounts[tab]})`
+              : ui.tabs[tab];
             return (
               <button
                 key={tab}
@@ -877,6 +916,137 @@ export default function ProgressTracker({ items, locale }: ProgressTrackerProps)
                   </button>
                 );
               };
+
+              if (entry.kind === "chapter") {
+                const ch = entry.chapter;
+                const chapterTitle = `${formatMessage(ui.drawerChapterHeading, { num: ch.chapterNumber })}: ${pickLocalized(locale, ch.chapterNameEn, ch.chapterNamePl)}`;
+                const mandatoryDone = ch.mandatoryIds.filter((id) => completedSet.has(id)).length;
+                const allMandatoryDone =
+                  ch.mandatoryIds.length > 0 && mandatoryDone === ch.mandatoryIds.length;
+                const isDone = hydrated && completedSet.has(ch.trophyId);
+                const isExpanded = autoExpandSearch || expandedKeys.has(ch.id);
+                const chapterTrophy = graph.itemsById.get(ch.trophyId);
+                const chapterTrophyTitle = chapterTrophy
+                  ? pickLocalized(locale, chapterTrophy.title_en, chapterTrophy.title_pl)
+                  : null;
+                const chTimedNotes = Array.from(
+                  new Set(
+                    ch.allMissions
+                      .filter((m) => m.is_missable)
+                      .map((m) =>
+                        translateMetaValue(ui.metadata.timeSensitiveNotes, m.time_sensitive_note),
+                      )
+                      .filter((n): n is string => Boolean(n)),
+                  ),
+                );
+                const visibleMissions = matchedChildIds
+                  ? ch.allMissions.filter((m) => matchedChildIds.has(m.id))
+                  : ch.allMissions;
+
+                return (
+                  <div
+                    key={ch.id}
+                    className={cn("transition-colors", isDone ? "bg-[#EBE8E0]" : "bg-[#FFFFFF]")}
+                  >
+                    <div className="flex flex-col sm:flex-row sm:items-stretch">
+                      <button
+                        type="button"
+                        role="checkbox"
+                        aria-checked={isDone}
+                        onClick={() => handleToggleItem(ch.trophyId, chapterTitle)}
+                        className={cn(
+                          "min-w-0 flex-1 p-3.5 sm:p-4 text-left transition-colors flex items-start gap-3",
+                          isDone ? "hover:bg-[#E4E0D5]" : "hover:bg-[#F5F3EE]",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-[1.5px] border-[#18181B]",
+                            isDone ? "bg-[#14B8A6] text-[#18181B]" : "bg-[#FFFFFF]",
+                          )}
+                          aria-hidden="true"
+                        >
+                          {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                        </span>
+
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="border border-[#18181B] bg-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#F5F3EE]">
+                              {formatMessage(ui.chapterLabel, { num: ch.chapterNumber })}
+                            </span>
+
+                            <span
+                              className={cn(
+                                "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                                allMandatoryDone
+                                  ? "bg-[#14B8A6] text-[#18181B]"
+                                  : "bg-[#FFFFFF] text-[#18181B]",
+                              )}
+                            >
+                              {formatMessage(ui.chapterMandatoryProgress, {
+                                done: hydrated ? mandatoryDone : 0,
+                                total: ch.mandatoryIds.length,
+                              })}
+                            </span>
+
+                            {chapterTrophyTitle && (
+                              <span className="inline-flex items-center gap-1 border border-[#18181B] bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                                <Award className="h-3 w-3" />
+                                <span>
+                                  {formatMessage(ui.questlineLinkedTrophy, {
+                                    title: chapterTrophyTitle,
+                                  })}
+                                </span>
+                              </span>
+                            )}
+
+                            {chTimedNotes.map((note) => (
+                              <span
+                                key={note}
+                                className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]"
+                              >
+                                <AlertTriangle className="h-3 w-3" />
+                                <span>{note}</span>
+                              </span>
+                            ))}
+                          </div>
+
+                          <h3
+                            className={cn(
+                              "text-sm sm:text-base font-bold",
+                              isDone ? "line-through text-[#52525B]" : "text-[#18181B]",
+                            )}
+                          >
+                            {chapterTitle}
+                          </h3>
+                        </div>
+                      </button>
+
+                      <div className="flex items-start px-3.5 pb-3.5 sm:px-4 sm:py-4 sm:pl-0 shrink-0">
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          onClick={() => toggleDrawer(ch.id)}
+                          className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-2.5 py-1.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                        >
+                          {isExpanded ? (
+                            <ChevronUp className="h-3.5 w-3.5" />
+                          ) : (
+                            <ChevronDown className="h-3.5 w-3.5" />
+                          )}
+                          <span>{isExpanded ? ui.collapseMissions : ui.expandMissions}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {isExpanded && visibleMissions.length > 0 && (
+                      <div className="border-t-[1.5px] border-[#18181B] bg-[#F5F3EE] px-3.5 py-3 sm:px-5 sm:py-3.5 grid grid-cols-1 gap-1.5">
+                        {visibleMissions.map((mission) => renderChildRow(mission, true))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
 
               if (entry.kind === "questline") {
                 const ql = entry.questline;

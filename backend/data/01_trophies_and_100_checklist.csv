@@ -6,8 +6,8 @@ id,record_type,name_en,name_pl,pl_translation_status,trophy_grade,visibility,req
 5,Trophy + 100% Requirement,The Shootist,Strzelec konkursowy,official,Silver,Visible,42 gold medals,42 gold medals,42,1%,Złote medale na strzelnicach Griffin i Rodgers Ranch.
 6,Trophy,Strangers & Freaks,Nieznajomi i dziwacy,official,Silver,Visible,8 questlines,Counted under 100 Optional Tasks,14 questlines,6% (shared),Ukończ 8 wątków fabularnych nieznajomych w Leonidzie.
 7,Trophy + 100% Requirement,Don't Touch My Deck,Wara od mojej talii,official,Silver,Visible,3 sets,15 sets,18 sets (480 cards),1%,Skompletuj pełne zestawy kart kolekcjonerskich.
-8,Trophy + 100% Requirement,You WAiNKer!,Cuda WiANKi,official,Silver,Visible,100 locations,100 locations,100+,1%,"Zeskanuj 100 lokacji (zabytki, rzeźby, ciekawostki — Landmarks, Curiosities, Sculptures) aplikacją WAiNK w telefonie."
-9,Trophy + 100% Requirement,Maximum Withdrawal,Zerowanie konta,official,Silver,Visible,5 large bank vaults,8 large bank vaults,8,2%,Obrabuj skarbce dużych banków w Vice City i ucieknij policji (odblokowane po misji That's Where The Money Is... w Rozdz. 4).
+8,Trophy + 100% Requirement,You WAiNKer!,Cuda WiANKi,official,Silver,Visible,100 locations,100 locations,100+,1%,Zeskanuj 100 lokacji (zabytki, rzeźby, ciekawostki) aplikacją WAiNK w telefonie.
+9,Trophy + 100% Requirement,Maximum Withdrawal,Zerowanie konta,official,Silver,Visible,5 large bank vaults,8 large bank vaults,8,2%,"Obrabuj 8 dużych skarbców bankowych w Vice City (dostępne po zadaniu „Tam gdzie są pieniądze…” w Rozdz. 4) i ucieknij policji — stanowią część puli 22 banków razem z 14 małymi oddziałami (dostępne po misji „Zdolności kredytowe” w Rozdz. 3)."
 10,Trophy,Master of None,Wszechstronność,official,Bronze,Visible,9 activity types (1 each),Included in other categories,9 types,N/A,Wypróbuj każdy z 9 typów aktywności co najmniej raz.
 11,Trophy + 100% Requirement,Top Fun,Top Fun,official,Bronze,Visible,14 locations (1st trial),42 trials (14x3),42,1%,Próby czasowe dronów Top Fun w 14 lokacjach.
 12,Trophy + 100% Requirement,"Earn Cash, Not Kudos","Zgarniaj kasę, nie pochwały",official,Bronze,Visible,20 unique races,30 unique races,40,1%,Wygraj unikalne wyścigi na różnych trasach.
@@ -27,17 +27,17 @@ id,record_type,name_en,name_pl,pl_translation_status,trophy_grade,visibility,req
 26,Trophy,Treat Yo Self,Trzeba sobie dogadzać,official,Bronze,Visible,"$100,000 spent",N/A,Unlimited,N/A,Wydaj łącznie 100 000 $ w sklepach.
 27,Trophy,Little Boxes,Pudełeczka,official,Bronze,Visible,"8 garages ($160,000 total)",N/A,8,N/A,Kup wszystkie 8 nieruchomości garażowych (od Rozdziału 2).
 28,Trophy,On the Spot,Pod ręką,official,Bronze,Visible,10 vehicles registered,N/A,10+,N/A,Zarejestruj 10 pojazdów w aplikacji Scooter Bros.
-29,Trophy,Just Like Paradise,Raj na ziemi,official,Bronze,Hidden,1 (Mission: Gone Fishing),Included in 91 Main Missions,1,50% (shared),Ukończ misję Gone Fishing (Rozdział 1).
+29,Trophy,Just Like Paradise,Raj na ziemi,official,Bronze,Hidden,1 (Mission: Gone Fishing),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Łowienie okazji” (Rozdział 1).
 30,Trophy,Paradise Lost,Raj utracony,official,Bronze,Hidden,1 (Chapter 1),Included in 91 Main Missions,22 missions,50% (shared),Ukończ Rozdział 1.
 31,Trophy,T**s Ass Drug Money,"C**e, dupa, hajs z towaru",official,Bronze,Hidden,1 (Chapter 2),Included in 91 Main Missions,11 missions,50% (shared),Ukończ Rozdział 2.
 32,Trophy,"Vice City, Baby!","Vice City, skarbie!",official,Bronze,Hidden,1 (Chapter 3),Included in 91 Main Missions,26 missions,50% (shared),Ukończ Rozdział 3.
 33,Trophy,"Top Of The World, Ma",Na szczycie świata,official,Bronze,Hidden,1 (Chapter 4),Included in 91 Main Missions,25 missions,50% (shared),Ukończ Rozdział 4.
-34,Trophy,Trust,Zaufanie,official,Bronze,Hidden,1 (Mission: Breakfast Run),Included in 91 Main Missions,1,50% (shared),Ukończ misję Breakfast Run (Rozdział 2).
-35,Trophy,Break the Bank,Rozbić bank,official,Bronze,Hidden,1 (Mission: The Cartel Heist),Included in 91 Main Missions,1,50% (shared),Ukończ napad The Cartel Heist (Rozdział 3).
-36,Trophy,Family Matters,Sprawy rodzinne,official,Bronze,Hidden,1 (Mission: Child's Play),Included in 91 Main Missions,1,50% (shared),Ukończ misję Child's Play (Rozdział 4).
-37,Trophy,DWNFALL,DWNPLASK,official,Bronze,Hidden,1 (Mission: Headliners),Included in 91 Main Missions,1,50% (shared),Ukończ misję Headliners (Rozdział 4).
-38,Trophy,Hi-Jacked,Porwanie siłowe,official,Bronze,Hidden,1 (Mission: VCIA Takedown),Included in 91 Main Missions,1,50% (shared),Ukończ misję VCIA Takedown (Rozdział 4).
-39,Trophy,Snow Storm,Burza śnieżna,official,Bronze,Hidden,1 (Mission: Operation Savage Glory),Included in 91 Main Missions,1,50% (shared),Ukończ misję Operation Savage Glory (Rozdział 5).
+34,Trophy,Trust,Zaufanie,official,Bronze,Hidden,1 (Mission: Breakfast Run),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Wypad na śniadanie” (Rozdział 2).
+35,Trophy,Break the Bank,Rozbić bank,official,Bronze,Hidden,1 (Mission: The Cartel Heist),Included in 91 Main Missions,1,50% (shared),Ukończ napad „Skok na kartel” (Rozdział 3).
+36,Trophy,Family Matters,Sprawy rodzinne,official,Bronze,Hidden,1 (Mission: Child's Play),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Dziecinna igraszka” (Rozdział 4).
+37,Trophy,DWNFALL,DWNPLASK,official,Bronze,Hidden,1 (Mission: Headliners),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Gwiazdy wieczoru” (Rozdział 4).
+38,Trophy,Hi-Jacked,Porwanie siłowe,official,Bronze,Hidden,1 (Mission: VCIA Takedown),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Skok na VCIA” (Rozdział 4).
+39,Trophy,Snow Storm,Burza śnieżna,official,Bronze,Hidden,1 (Mission: Operation Savage Glory),Included in 91 Main Missions,1,50% (shared),Ukończ misję „Operacja Dzika Chwała” (Rozdział 5).
 40,Trophy,Road to Rehabilitation,Droga do resocjalizacji,official,Bronze,Hidden,1 (Andy questline),Counted under 100 Optional Tasks,5 tasks,6% (shared),"Ukończ finałową misję dla Andy'ego (tylko Lucia, od Rozdz. 3)."
 41,Trophy + 100% Requirement,This Was No Boat Accident,To nie był żaden wypadek,official,Bronze,Hidden,1 (Kenton questline),5 / 7 treasure sets + 33/33 underwater,7 sets / 33 sites,2% (1%+1%),Ukończ finałową misję dla Kentona (wraca w Rozdz. 3).
 42,Trophy,The Lone Rider,Samotny jeździec,official,Bronze,Hidden,1 (Billy questline),Counted under 100 Optional Tasks,5 tasks,6% (shared),Ukończ finałową misję dla Billy'ego (od Rozdz. 2).
@@ -56,12 +56,12 @@ id,record_type,name_en,name_pl,pl_translation_status,trophy_grade,visibility,req
 55,Trophy,Ten Pin,Kręgle,official,Bronze,Hidden,1 (Melee drive-by),N/A,1,N/A,Potrąć/przewróć cel atakiem wręcz z jadącego pojazdu.
 56,100% Requirement Only,Main Story Missions,Misje głównego wątku,official,None,N/A,91 (covered by story trophies),91,91,50%,Wszystkie 91 obowiązkowych misji fabularnych z 5 rozdziałów.
 57,100% Requirement Only,Optional Tasks,Zadania opcjonalne,official,None,N/A,N/A (8 S&F required),100,200+,6%,Zadania poboczne i opcjonalne z mapy i telefonu.
-58,100% Requirement Only,Bank Jobs (Small Banks),Napady na małe banki,official,None,N/A,N/A,22,22,2%,Odblokowane po misji Credit Check (Rozdz. 3). Wymaga kasetki i sejfu.
-59,100% Requirement Only,Payday Loan Jobs,Napady na punkty pożyczkowe,official,None,N/A,N/A,7,7,2%,Odblokowane po misji Credit Check (Rozdz. 3).
+58,100% Requirement Only,Bank Jobs (Small Banks),Napady na małe banki,official,None,N/A,N/A,22,22,2%,"Obrabuj wszystkie 22 banki: 14 małych oddziałów (dostępne po misji „Zdolności kredytowe”, Rozdz. 3; kasetka i sejf) oraz 8 dużych skarbców (dostępne po zadaniu „Tam gdzie są pieniądze…”, Rozdz. 4; skarbiec, kasetka i sejf)."
+59,100% Requirement Only,Payday Loan Jobs,Napady na punkty pożyczkowe,official,None,N/A,N/A,7,7,2%,Dostępne po misji „Zdolności kredytowe” (Rozdz. 3).
 60,100% Requirement Only,Narcotics Fenced,Sprzedaż narkotyków u pasera,official,None,N/A,N/A,"$100,000",Unlimited,2%,Łączna wartość sprzedanych narkotyków.
 61,100% Requirement Only,Jewelry Fenced,Sprzedaż biżuterii u pasera,official,None,N/A,N/A,"$100,000",Unlimited,2%,Łączna wartość sprzedanej biżuterii.
 62,100% Requirement Only,Vehicles Fenced,Sprzedaż kradzionych aut u pasera,official,None,N/A,N/A,"$200,000",Unlimited,2%,"Sprzedaż aut przez Mosesa, Pay n Spray lub listę życzeń Randy'ego."
-63,100% Requirement Only,"Magazines, Books & Comics","Czasopisma, książki i komiksy",official,None,N/A,N/A,30,34,1%,Zbierz 30 z 34 publikacji: 27 magazynów/komiksów + 7 wymian książek (Book Swaps).
+63,100% Requirement Only,"Magazines, Books & Comics","Czasopisma, książki i komiksy",official,None,N/A,N/A,30,34,1%,Zbierz 30 z 34 publikacji: 27 magazynów i komiksów + 7 wymian książek.
 64,100% Requirement Only,Cocaine Flamingos,Kokainowe flamingi,official,None,N/A,N/A (50 unlocks cheat),100,125,1%,Zestrzel 100 ze 125 różowych figurek kokainowych flamingów (zestrzelenie 50 odblokowuje kod).
 65,100% Requirement Only,Unique Playlists,Unikalne playlisty muzyczne,official,None,N/A,N/A,2,2,1%,Odblokowanie obu specjalnych playlist w grze.
 66,100% Requirement Only,Discovered Styles,Odkryte style (tatuaże i zegarki),official,None,N/A,N/A,70,79,1%,Odkryj 70 z 79 stylów: tatuaże z magazynów (skanowane aplikacją WAiNK) + luksusowe zegarki.

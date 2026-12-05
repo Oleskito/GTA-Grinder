@@ -204,6 +204,9 @@
         "platinumCardBadge": "PLATINUM",
         "expandChildren": "Show {count} items",
         "collapseChildren": "Hide {count} items",
+        "expandMissions": "Show missions",
+        "collapseMissions": "Hide missions",
+        "chapterMandatoryProgress": "{done} / {total} mandatory",
         "drawerChapterHeading": "Chapter {num}",
         "drawerSmallBanksHeading": "14 Small Bank Branches (after Ch. 3 'Credit Check')",
         "drawerLargeVaultsHeading": "8 Large Bank Vaults (after Ch. 4 'That's Where The Money Is...')",
@@ -273,6 +276,7 @@
           "all": "All",
           "checklist_100": "100% Checklist",
           "trophies": "Trophies",
+          "story_missions": "Story Missions",
           "strangers_freaks": "Strangers & Freaks"
         },
         "categories": {

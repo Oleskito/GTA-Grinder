@@ -399,6 +399,11 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 f"oddziałami · {county_pl})"
             )
 
+        unlock_mission_pl = {
+            "Credit Check": "„Zdolności kredytowe”",
+            "That's Where The Money Is...": "„Tam gdzie są pieniądze…”",
+        }.get(unlock_mission, f"„{unlock_mission}”")
+
         items.append(
             {
                 "id": next_id,
@@ -413,7 +418,7 @@ def load_progress_items_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, A
                 ),
                 "description_pl": (
                     f"{bank_scope_pl} · Cele: {targets_pl} · Szac. łup: ${payout} · "
-                    f"Dostępne po misji {unlock_mission} (Rozdz. {unlock_ch})."
+                    f"Dostępne po misji {unlock_mission_pl} (Rozdz. {unlock_ch})."
                 ),
                 "region": f"{district_en}, {county_en}",
                 "required_for_100": True,

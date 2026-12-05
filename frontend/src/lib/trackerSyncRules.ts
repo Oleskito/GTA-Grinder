@@ -1,14 +1,27 @@
 import type { CompletionMap } from "@/lib/trackerSync";
 import type { ProgressItem } from "@/types/data";
 
-export type TrackerTab = "all" | "checklist_100" | "trophies" | "strangers_freaks";
+export type TrackerTab =
+  | "all"
+  | "checklist_100"
+  | "trophies"
+  | "story_missions"
+  | "strangers_freaks";
 
 export const TRACKER_TAB_ORDER: readonly TrackerTab[] = [
   "all",
   "checklist_100",
   "trophies",
+  "story_missions",
   "strangers_freaks",
 ];
+
+/** Tabs that display their item count in parentheses next to the label. */
+export const TRACKER_TABS_WITH_COUNT: ReadonlySet<TrackerTab> = new Set([
+  "all",
+  "checklist_100",
+  "trophies",
+]);
 
 /** Derived meta-trophies that unlock strictly from completing all underlying items. */
 export const META_PLATINUM_TROPHY_ID = 1;
@@ -117,6 +130,18 @@ export interface QuestlineGroup {
   tasks: ProgressItem[];
 }
 
+export interface ChapterGroup {
+  id: string;
+  chapterNumber: number;
+  chapterNameEn: string;
+  chapterNamePl: string;
+  trophyId: number;
+  sortOrder: number;
+  allMissions: ProgressItem[];
+  mandatoryMissions: ProgressItem[];
+  mandatoryIds: number[];
+}
+
 export interface TrackerSyncGraph {
   allItems: ProgressItem[];
   itemsById: Map<number, ProgressItem>;
@@ -129,6 +154,7 @@ export interface TrackerSyncGraph {
   actionableItems: ProgressItem[];
   storyAllItems: ProgressItem[];
   storyMandatoryItems: ProgressItem[];
+  chapters: ChapterGroup[];
   sideQuestItems: ProgressItem[];
   questlines: QuestlineGroup[];
   banksItems: ProgressItem[];
@@ -147,6 +173,7 @@ export interface TrackerSyncGraph {
 
 export type TrackerDisplayEntry =
   | { kind: "item"; item: ProgressItem; sortOrder: number }
+  | { kind: "chapter"; chapter: ChapterGroup; sortOrder: number }
   | { kind: "questline"; questline: QuestlineGroup; sortOrder: number };
 
 /** Return true if item represents a concrete actionable objective (272 non-summary items). */
@@ -327,6 +354,23 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
     });
   }
 
+  const chapters: ChapterGroup[] = CHAPTER_TROPHY_SEQUENCE.map(({ chapter, trophyId }) => {
+    const allMissions = storyAllItems.filter((m) => m.chapter_number === chapter);
+    const mandatoryMissions = allMissions.filter((m) => m.is_mandatory_91 === true);
+    const first = allMissions[0];
+    return {
+      id: `chapter:${chapter}`,
+      chapterNumber: chapter,
+      chapterNameEn: first?.chapter_name_en ?? `Chapter ${chapter}`,
+      chapterNamePl: first?.chapter_name_pl ?? `Rozdział ${chapter}`,
+      trophyId,
+      sortOrder: chapter,
+      allMissions,
+      mandatoryMissions,
+      mandatoryIds: mandatoryMissions.map((m) => m.id),
+    };
+  });
+
   return {
     allItems: sortedAllItems,
     itemsById,
@@ -339,6 +383,7 @@ export function buildTrackerSyncGraph(items: ProgressItem[]): TrackerSyncGraph {
     actionableItems,
     storyAllItems,
     storyMandatoryItems,
+    chapters,
     sideQuestItems,
     questlines,
     banksItems,
@@ -368,13 +413,6 @@ export function getEntriesForTab(tab: TrackerTab, graph: TrackerSyncGraph): Trac
             sortOrder: item.sort_order,
           }),
         ),
-        ...graph.questlines.map(
-          (questline): TrackerDisplayEntry => ({
-            kind: "questline",
-            questline,
-            sortOrder: questline.sortOrder,
-          }),
-        ),
         ...graph.standaloneCollectibleItems.map(
           (item): TrackerDisplayEntry => ({
             kind: "item",
@@ -396,6 +434,12 @@ export function getEntriesForTab(tab: TrackerTab, graph: TrackerSyncGraph): Trac
         kind: "item",
         item,
         sortOrder: item.sort_order,
+      }));
+    case "story_missions":
+      return graph.chapters.map((chapter) => ({
+        kind: "chapter",
+        chapter,
+        sortOrder: chapter.sortOrder,
       }));
     case "strangers_freaks":
       return graph.questlines.map((questline) => ({
@@ -430,9 +474,85 @@ export function matchesTrackerTab(item: ProgressItem, tab: TrackerTab): boolean 
       return item.category === "trophies_checklist" && item.required_for_100;
     case "trophies":
       return item.category === "trophies_checklist" && item.required_for_platinum;
+    case "story_missions":
+      return item.category === "story_missions";
     case "strangers_freaks":
       return item.category === "side_quests";
   }
+}
+
+export interface SearchMetadataLookup {
+  subcategories: Record<string, string>;
+  regions: Record<string, string>;
+  timeSensitiveNotes: Record<string, string>;
+  playableCharacters?: Record<string, string>;
+  trophyGrades: Record<string, string>;
+  optionalBadge: string;
+}
+
+/**
+ * Strip generic category phrases from child descriptions so searching parent titles
+ * (e.g. "Nieznajomi", "Strangers & Freaks") does not auto-expand child drawers.
+ */
+function stripGenericCategoryNoise(text: string): string {
+  return text
+    .replace(/„?nieznajom\p{L}*(\s+i\s+dziwak\p{L}*)?”?/giu, " ")
+    .replace(/strangers\s*&\s*freaks/gi, " ")
+    .replace(/w\s+trofeum\s+nieznajom\p{L}*/giu, " ");
+}
+
+/** Build searchable text for top-level cards (includes category & full description). */
+export function buildParentSearchableText(
+  item: ProgressItem,
+  meta: SearchMetadataLookup,
+): string {
+  return [
+    item.title_en,
+    item.title_pl,
+    item.description_en ?? "",
+    item.description_pl ?? "",
+    item.subcategory ?? "",
+    meta.subcategories[item.subcategory ?? ""] ?? "",
+    item.region ?? "",
+    meta.regions[item.region ?? ""] ?? "",
+    item.chapter_name_en ?? "",
+    item.chapter_name_pl ?? "",
+    item.quest_giver ?? "",
+    item.district ?? "",
+    item.county ?? "",
+    item.unlock_mission ?? "",
+    meta.timeSensitiveNotes[item.time_sensitive_note ?? ""] ?? "",
+    meta.trophyGrades[item.trophy_grade ?? ""] ?? "",
+    isPureOptionalItem(item) ? `${meta.optionalBadge} optional opcjonalne` : "",
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
+/** Build searchable text for accordion child items (excludes generic category labels). */
+export function buildChildSearchableText(
+  child: ProgressItem,
+  meta: SearchMetadataLookup,
+): string {
+  return [
+    child.title_en,
+    child.title_pl,
+    stripGenericCategoryNoise(child.description_en ?? ""),
+    stripGenericCategoryNoise(child.description_pl ?? ""),
+    child.region ?? "",
+    meta.regions[child.region ?? ""] ?? "",
+    child.chapter_name_en ?? "",
+    child.chapter_name_pl ?? "",
+    child.quest_giver ?? "",
+    child.district ?? "",
+    child.county ?? "",
+    child.unlock_mission ?? "",
+    meta.timeSensitiveNotes[child.time_sensitive_note ?? ""] ?? "",
+    meta.playableCharacters?.[child.playable_character ?? ""] ?? "",
+    isPureOptionalItem(child) ? `${meta.optionalBadge} optional opcjonalne` : "",
+  ]
+    .join(" ")
+    .toLowerCase();
 }
 
 /** Parse the leading integer weight from strings like "50%" or "2% (1%+1%)". */
@@ -886,8 +1006,53 @@ export function computeToggleWithSources(
         }
       }
       suppressedSet.add(toggledId);
+    } else if (missionCascadeIdx !== undefined) {
+      // Linear story mission uncheck:
+      // 1. Delete 1:1 paired mission/trophy if any, and forward-cascade all subsequent mandatory
+      //    story missions (j > k) plus any chapter/main-story parents that are no longer satisfied.
+      if (pairedId !== undefined) {
+        delete nextMap[pairedId];
+      }
+      clearAncestorSuppressions(toggledId, suppressedSet, graph);
+
+      const toggledMission = graph.storyMandatoryItems[missionCascadeIdx - 1];
+      const toggledMissionChapter = toggledMission?.chapter_number ?? 1;
+      for (const { chapter, trophyId } of CHAPTER_TROPHY_SEQUENCE) {
+        if (chapter >= toggledMissionChapter) {
+          delete nextMap[trophyId];
+        }
+      }
+      delete nextMap[MAIN_STORY_100_ID];
+
+      for (let i = missionCascadeIdx; i < graph.storyMandatoryItems.length; i += 1) {
+        const subsequent = graph.storyMandatoryItems[i];
+        delete nextMap[subsequent.id];
+        const subsequentPair = graph.partnerById.get(subsequent.id);
+        if (subsequentPair !== undefined) {
+          delete nextMap[subsequentPair];
+        }
+        clearAncestorSuppressions(subsequent.id, suppressedSet, graph);
+      }
+
+      // 2. Recompute preceding missions justified by any remaining "manual" item, and purge
+      //    orphaned preceding "auto" story missions (and their paired "auto" trophies).
+      const supported = collectSupportedByRemainingManual(nextMap, graph);
+      for (let i = 0; i < missionCascadeIdx - 1; i += 1) {
+        const preceding = graph.storyMandatoryItems[i];
+        if (nextMap[preceding.id] === "auto" && !supported.has(preceding.id)) {
+          delete nextMap[preceding.id];
+        }
+        const precedingPair = graph.partnerById.get(preceding.id);
+        if (
+          precedingPair !== undefined &&
+          nextMap[precedingPair] === "auto" &&
+          !supported.has(precedingPair)
+        ) {
+          delete nextMap[precedingPair];
+        }
+      }
     } else {
-      // Single child uncheck: never cascade-uncheck siblings; clear ancestor suppression overrides.
+      // Non-story single child uncheck: never cascade-uncheck siblings; clear ancestor suppression overrides.
       clearAncestorSuppressions(toggledId, suppressedSet, graph);
       if (pairedId !== undefined && nextMap[pairedId] === "auto") {
         const supported = collectSupportedByRemainingManual(nextMap, graph);
