@@ -23,12 +23,16 @@ import { cn } from "@/lib/utils";
 import {
   filterAndSortWeapons,
   formatWeaponStat,
+  getMainCategoryForWeapon,
+  localizeWeaponHowToGet,
   MAX_COMPARE_WEAPONS,
   toggleCompareWeaponId,
-  WEAPON_CATEGORY_ORDER,
+  WEAPON_MAIN_CATEGORY_ORDER,
   WEAPON_MOD_SLOT_ORDER,
   WEAPON_SORT_FIELDS,
+  WEAPON_SUBCATEGORIES_BY_MAIN,
   type WeaponCategoryFilter,
+  type WeaponMainCategory,
   type WeaponSortField,
   type WeaponVariantFilter,
 } from "@/lib/weaponsFilter";
@@ -63,7 +67,8 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
   const cols = t.modules.weapons.columns;
 
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<WeaponCategoryFilter>("all");
+  const [mainCategory, setMainCategory] = useState<WeaponMainCategory>("all");
+  const [subcategory, setSubcategory] = useState<WeaponCategoryFilter>("all");
   const [variant, setVariant] = useState<WeaponVariantFilter>("all");
   const [sortBy, setSortBy] = useState<WeaponSortField>("name");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
@@ -88,9 +93,36 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isCompareModalOpen, compareIds.length]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<WeaponCategoryFilter, number> = {
+  const variantCounts = useMemo(() => {
+    let standard = 0;
+    let unique = 0;
+    for (const weapon of weapons) {
+      if (weapon.is_unique) {
+        unique += 1;
+      } else {
+        standard += 1;
+      }
+    }
+    return {
       all: weapons.length,
+      standard,
+      unique,
+    } satisfies Record<WeaponVariantFilter, number>;
+  }, [weapons]);
+
+  const variantScopedWeapons = useMemo(() => {
+    if (variant === "standard") {
+      return weapons.filter((w) => !w.is_unique);
+    }
+    if (variant === "unique") {
+      return weapons.filter((w) => w.is_unique);
+    }
+    return weapons;
+  }, [weapons, variant]);
+
+  const { categoryCounts, mainCategoryCounts } = useMemo(() => {
+    const subCounts: Record<WeaponCategoryFilter, number> = {
+      all: variantScopedWeapons.length,
       Pistols: 0,
       Revolvers: 0,
       "Submachine Guns": 0,
@@ -103,22 +135,32 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
       Explosives: 0,
       Melee: 0,
     };
-    for (const weapon of weapons) {
-      counts[weapon.category_en] += 1;
+    const mainCounts: Record<WeaponMainCategory, number> = {
+      all: variantScopedWeapons.length,
+      sidearms: 0,
+      longarms: 0,
+      equipment: 0,
+    };
+    for (const weapon of variantScopedWeapons) {
+      subCounts[weapon.category_en] += 1;
+      const parent = getMainCategoryForWeapon(weapon.category_en);
+      mainCounts[parent] += 1;
     }
-    return counts;
-  }, [weapons]);
+    return { categoryCounts: subCounts, mainCategoryCounts: mainCounts };
+  }, [variantScopedWeapons]);
 
   const filteredWeapons = useMemo(
     () =>
       filterAndSortWeapons(weapons, {
         search,
-        category,
+        mainCategory,
+        subcategory,
         variant,
         sortBy,
         sortDir,
+        locale,
       }),
-    [weapons, search, category, variant, sortBy, sortDir],
+    [weapons, search, mainCategory, subcategory, variant, sortBy, sortDir, locale],
   );
 
   const weaponsById = useMemo(
@@ -146,7 +188,8 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
     [compareWeapons],
   );
 
-  const hasActiveFilters = search !== "" || category !== "all" || variant !== "all";
+  const hasActiveFilters =
+    search !== "" || mainCategory !== "all" || subcategory !== "all" || variant !== "all";
 
   function handleSortColumn(field: WeaponSortField) {
     if (sortBy === field) {
@@ -173,9 +216,15 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
     setCompareIds((prev) => toggleCompareWeaponId(prev, weaponId));
   }
 
+  function handleSelectMainCategory(nextMain: WeaponMainCategory) {
+    setMainCategory(nextMain);
+    setSubcategory("all");
+  }
+
   function resetFilters() {
     setSearch("");
-    setCategory("all");
+    setMainCategory("all");
+    setSubcategory("all");
     setVariant("all");
   }
 
@@ -311,7 +360,9 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                     {ui.slotStatuses[cw.modifications.slot_status]}
                   </span>
                   <div className="mt-0.5 text-[#52525B]">
-                    {pickLocalized(locale, cw.modifications.summary_en, cw.modifications.summary_pl)}
+                    {cw.category_en === "Melee" || cw.category_en === "Explosives"
+                      ? ui.notCustomizableEquipment
+                      : pickLocalized(locale, cw.modifications.summary_en, cw.modifications.summary_pl)}
                   </div>
                 </td>
               ))}
@@ -326,7 +377,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                   key={cw.id}
                   className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#52525B]"
                 >
-                  {cw.how_to_get}
+                  {localizeWeaponHowToGet(cw.how_to_get, locale)}
                 </td>
               ))}
             </tr>
@@ -366,6 +417,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                 <button
                   key={opt}
                   type="button"
+                  aria-pressed={variant === opt}
                   onClick={() => setVariant(opt)}
                   className={cn(
                     "font-mono-num px-2.5 py-2 text-xs font-bold uppercase border-r border-[#18181B] last:border-r-0 transition-colors",
@@ -374,7 +426,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                       : "text-[#18181B] hover:bg-[#EBE8E0]",
                   )}
                 >
-                  {ui.variants[opt]}
+                  {`${ui.variants[opt]} (${variantCounts[opt]})`}
                 </button>
               ))}
             </div>
@@ -411,41 +463,89 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
           </div>
         </div>
 
-        {/* 11 Category Filter Tabs */}
-        <div
-          className="flex flex-wrap items-center gap-1.5"
-          role="group"
-          aria-label={cols.category}
-        >
-          {WEAPON_CATEGORY_ORDER.map((cat) => {
-            const label =
-              cat === "all"
-                ? `${ui.categories.all} (${categoryCounts.all})`
-                : `${ui.categories[cat]} (${categoryCounts[cat]})`;
-            return (
+        {/* Two-Level Category Hierarchy (Main Category -> Subcategory) */}
+        <div className="space-y-2">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label={cols.category}
+          >
+            {WEAPON_MAIN_CATEGORY_ORDER.map((mainCat) => {
+              const isSelected = mainCategory === mainCat;
+              return (
+                <button
+                  key={mainCat}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelectMainCategory(mainCat)}
+                  className={cn(
+                    "border-[1.5px] border-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase transition-colors",
+                    isSelected
+                      ? "bg-[#18181B] text-[#F5F3EE]"
+                      : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
+                  )}
+                >
+                  {`${ui.mainCategories[mainCat]} (${mainCategoryCounts[mainCat]})`}
+                </button>
+              );
+            })}
+          </div>
+
+          {mainCategory !== "all" && (
+            <div
+              className="flex flex-wrap items-center gap-1.5 border-l-[3px] border-[#14B8A6] pl-2.5"
+              role="group"
+              aria-label={ui.mainCategories[mainCategory]}
+            >
               <button
-                key={cat}
                 type="button"
-                onClick={() => setCategory(cat)}
+                aria-pressed={subcategory === "all"}
+                onClick={() => setSubcategory("all")}
                 className={cn(
                   "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
-                  category === cat
-                    ? "bg-[#18181B] text-[#F5F3EE]"
-                    : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
+                  subcategory === "all"
+                    ? "bg-[#14B8A6] text-[#18181B]"
+                    : "bg-[#FFFFFF] text-[#18181B] hover:bg-[#EBE8E0]",
                 )}
               >
-                {label}
+                {`${ui.allInMainCategory[mainCategory]} (${mainCategoryCounts[mainCategory]})`}
               </button>
-            );
-          })}
+
+              {WEAPON_SUBCATEGORIES_BY_MAIN[mainCategory].map((sub) => {
+                const isSubSelected = subcategory === sub;
+                return (
+                  <button
+                    key={sub}
+                    type="button"
+                    aria-pressed={isSubSelected}
+                    onClick={() => setSubcategory(sub)}
+                    className={cn(
+                      "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
+                      isSubSelected
+                        ? "bg-[#14B8A6] text-[#18181B]"
+                        : "bg-[#FFFFFF] text-[#18181B] hover:bg-[#EBE8E0]",
+                    )}
+                  >
+                    {`${ui.subcategoryTabs[sub]} (${categoryCounts[sub]})`}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between border-t border-[#18181B]/20 pt-2 font-mono-num text-[11px] uppercase text-[#52525B]">
           <span>
-            {formatMessage(ui.showingCount, {
-              shown: filteredWeapons.length,
-              total: weapons.length,
-            })}
+            {mainCategory === "all"
+              ? formatMessage(ui.showingCount, {
+                  shown: filteredWeapons.length,
+                  total: mainCategoryCounts.all,
+                })
+              : formatMessage(ui.showingCountInCategory, {
+                  shown: filteredWeapons.length,
+                  total: mainCategoryCounts[mainCategory],
+                  category: ui.mainCategories[mainCategory],
+                })}
           </span>
           <div className="flex items-center gap-3">
             {compareWeapons.length === 0 && (
@@ -759,7 +859,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                               {ui.howToGetLabel}
                             </div>
                             <div className="mt-0.5 text-xs font-medium text-[#18181B]">
-                              {weapon.how_to_get}
+                              {localizeWeaponHowToGet(weapon.how_to_get, locale)}
                             </div>
                           </div>
                         </div>
@@ -785,56 +885,67 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                                 {ui.slotStatuses[weapon.modifications.slot_status]}
                               </span>
 
-                              {weapon.modifications.total_slots !== null && (
-                                <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
-                                  {formatMessage(ui.slotsCountLabel, {
-                                    count: weapon.modifications.total_slots,
-                                  })}
-                                </span>
-                              )}
+                              {weapon.modifications.total_slots !== null &&
+                                weapon.category_en !== "Melee" &&
+                                weapon.category_en !== "Explosives" && (
+                                  <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                                    {formatMessage(ui.slotsCountLabel, {
+                                      count: weapon.modifications.total_slots,
+                                    })}
+                                  </span>
+                                )}
                             </div>
                           </div>
 
-                          <p className="text-xs text-[#52525B]">{modSummary}</p>
+                          {weapon.category_en === "Melee" ||
+                          weapon.category_en === "Explosives" ? (
+                            <div className="border border-[#18181B]/30 bg-[#F5F3EE] px-3 py-2 text-xs font-medium text-[#52525B]">
+                              {ui.notCustomizableEquipment}
+                            </div>
+                          ) : (
+                            <>
+                              <p className="text-xs text-[#52525B]">{modSummary}</p>
 
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                            {WEAPON_MOD_SLOT_ORDER.map((slotKey) => {
-                              const slotCfg = weapon.modifications.slots[slotKey];
-                              const state = slotCfg.available;
-                              const isPreset =
-                                state === true &&
-                                weapon.modifications.slot_status === "unique_preset";
-                              const stateLabel =
-                                state === null
-                                  ? ui.slotStates.pending
-                                  : state
-                                    ? isPreset
-                                      ? ui.slotStates.preset
-                                      : ui.slotStates.available
-                                    : ui.slotStates.unavailable;
+                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                {WEAPON_MOD_SLOT_ORDER.map((slotKey) => {
+                                  const slotCfg = weapon.modifications.slots[slotKey];
+                                  const state = slotCfg.available;
+                                  const isPreset =
+                                    state === true &&
+                                    weapon.modifications.slot_status === "unique_preset";
+                                  const stateLabel =
+                                    state === null
+                                      ? ui.slotStates.pending
+                                      : state
+                                        ? isPreset
+                                          ? ui.slotStates.preset
+                                          : ui.slotStates.available
+                                        : ui.slotStates.unavailable;
 
-                              return (
-                                <div
-                                  key={slotKey}
-                                  className={cn(
-                                    "border px-2 py-1.5 font-mono-num",
-                                    state === true
-                                      ? isPreset
-                                        ? "border-[#18181B] bg-[#F59E0B]/20 text-[#18181B]"
-                                        : "border-[#18181B] bg-[#14B8A6]/20 text-[#18181B]"
-                                      : state === null
-                                        ? "border-dashed border-[#18181B]/50 bg-[#F5F3EE] text-[#52525B]"
-                                        : "border-[#18181B]/25 bg-[#F5F3EE]/60 text-[#52525B]",
-                                  )}
-                                >
-                                  <div className="text-[10px] font-bold uppercase">
-                                    {ui.slots[slotKey]}
-                                  </div>
-                                  <div className="text-[10px]">{stateLabel}</div>
-                                </div>
-                              );
-                            })}
-                          </div>
+                                  return (
+                                    <div
+                                      key={slotKey}
+                                      className={cn(
+                                        "border px-2 py-1.5 font-mono-num",
+                                        state === true
+                                          ? isPreset
+                                            ? "border-[#18181B] bg-[#F59E0B]/20 text-[#18181B]"
+                                            : "border-[#18181B] bg-[#14B8A6]/20 text-[#18181B]"
+                                          : state === null
+                                            ? "border-dashed border-[#18181B]/50 bg-[#F5F3EE] text-[#52525B]"
+                                            : "border-[#18181B]/25 bg-[#F5F3EE]/60 text-[#52525B]",
+                                      )}
+                                    >
+                                      <div className="text-[10px] font-bold uppercase">
+                                        {ui.slots[slotKey]}
+                                      </div>
+                                      <div className="text-[10px]">{stateLabel}</div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </>
+                          )}
                         </div>
                       </div>
                     </div>

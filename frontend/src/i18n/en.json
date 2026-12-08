@@ -57,7 +57,7 @@
         "allCategories": "All",
         "variantFilterLabel": "Variants",
         "variants": {
-          "all": "All (141)",
+          "all": "All",
           "standard": "Standard Only",
           "unique": "Unique Only"
         },
@@ -65,6 +65,7 @@
         "sortAsc": "Asc",
         "sortDesc": "Desc",
         "showingCount": "Showing {shown} of {total} weapons",
+        "showingCountInCategory": "Showing {shown} of {total} {category}",
         "emptyState": "No weapons match your current search or filter settings.",
         "clearFilters": "Reset filters",
         "uniqueBadge": "Unique",
@@ -98,6 +99,31 @@
           "pending": "Pending"
         },
         "notApplicable": "—",
+        "notCustomizableEquipment": "Not customizable (melee / explosive)",
+        "mainCategories": {
+          "all": "All",
+          "sidearms": "Sidearms",
+          "longarms": "Longarms",
+          "equipment": "Equipment"
+        },
+        "allInMainCategory": {
+          "sidearms": "All Sidearms",
+          "longarms": "All Longarms",
+          "equipment": "All Equipment"
+        },
+        "subcategoryTabs": {
+          "Pistols": "Pistols",
+          "Revolvers": "Revolvers",
+          "Submachine Guns": "Submachine Guns",
+          "Shotguns": "Shotguns",
+          "Assault Rifles": "Assault Rifles",
+          "Tactical Rifles": "Tactical Rifles",
+          "Machine Guns": "Machine Guns",
+          "Sniper Rifles": "Sniper Rifles",
+          "Launchers": "Launchers",
+          "Explosives": "Explosives",
+          "Melee": "Melee Weapons"
+        },
         "categories": {
           "all": "All",
           "Pistols": "Pistols",

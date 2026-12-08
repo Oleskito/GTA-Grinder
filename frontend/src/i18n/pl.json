@@ -37,7 +37,7 @@
       "title": "Arsenał Broni i Porównywarka",
       "shortTitle": "Bronie",
       "metaTitle": "Arsenał Broni i Porównywarka Statystyk — GTAGRINDER.COM",
-      "metaDescription": "Przeglądaj wszystkie 141 broni i unikalnych wariantów w GTA VI w 11 kategoriach: obrażenia, celność, prowadzenie, zasięg, magazynek, ceny i sloty modyfikacji.",
+      "metaDescription": "Przeglądaj wszystkie 141 broni i unikalnych wariantów w GTA VI w 11 kategoriach: obrażenia, celność, obsługa, zasięg, magazynek, ceny i sloty modyfikacji.",
       "description": "Filtrowana baza 141 broni i wariantów unikalnych do GTA VI ze zweryfikowanymi statystykami, miejscami zdobycia, porównywarką i slotami modyfikacji.",
       "phase4Note": "Kliknij dowolną broń poniżej, aby rozwinąć paski statystyk, opis zdobycia i sloty modyfikacji, albo zaznacz Porównaj przy maks. 4 broniach.",
       "emptyNoticeTitle": "Trwa weryfikacja statystyk broni",
@@ -47,7 +47,7 @@
         "category": "Klasa",
         "damage": "OBR",
         "accuracy": "CEL",
-        "handling": "PRO",
+        "handling": "OBS",
         "range": "ZAS",
         "magSize": "MAG",
         "price": "Cena ($)"
@@ -57,7 +57,7 @@
         "allCategories": "Wszystkie",
         "variantFilterLabel": "Warianty",
         "variants": {
-          "all": "Wszystkie (141)",
+          "all": "Wszystkie",
           "standard": "Tylko standardowe",
           "unique": "Tylko unikalne"
         },
@@ -65,6 +65,7 @@
         "sortAsc": "Rosnąco",
         "sortDesc": "Malejąco",
         "showingCount": "Wyświetlono {shown} z {total} broni",
+        "showingCountInCategory": "Wyświetlono {shown} z {total} — {category}",
         "emptyState": "Brak broni pasujących do wyszukiwania lub wybranych filtrów.",
         "clearFilters": "Wyczyść filtry",
         "uniqueBadge": "Unikalna",
@@ -98,6 +99,31 @@
           "pending": "W weryfikacji"
         },
         "notApplicable": "—",
+        "notCustomizableEquipment": "Brak modyfikacji (broń biała / wybuchowa)",
+        "mainCategories": {
+          "all": "Wszystkie",
+          "sidearms": "Broń krótka",
+          "longarms": "Broń długa",
+          "equipment": "Wyposażenie"
+        },
+        "allInMainCategory": {
+          "sidearms": "Cała broń krótka",
+          "longarms": "Cała broń długa",
+          "equipment": "Całe wyposażenie"
+        },
+        "subcategoryTabs": {
+          "Pistols": "Pistolety",
+          "Revolvers": "Rewolwery",
+          "Submachine Guns": "Pistolety maszynowe",
+          "Shotguns": "Strzelby",
+          "Assault Rifles": "Karabiny szturmowe",
+          "Tactical Rifles": "Karabiny taktyczne",
+          "Machine Guns": "Karabiny maszynowe",
+          "Sniper Rifles": "Karabiny snajperskie",
+          "Launchers": "Wyrzutnie",
+          "Explosives": "Materiały wybuchowe",
+          "Melee": "Broń biała"
+        },
         "categories": {
           "all": "Wszystkie",
           "Pistols": "Pistolety",
@@ -115,9 +141,9 @@
         "slots": {
           "barrel": "Lufa",
           "grip": "Chwyt",
-          "tactical": "Taktyczny",
+          "tactical": "Latarka / Laser",
           "magazine": "Magazynek",
-          "muzzle": "Tłumik / Wylot",
+          "muzzle": "Wylot lufy",
           "optics": "Celownik",
           "stock": "Kolba"
         },
@@ -125,7 +151,7 @@
           "name": "Nazwa",
           "damage": "Obrażenia",
           "accuracy": "Celność",
-          "handling": "Prowadzenie",
+          "handling": "Obsługa",
           "range": "Zasięg",
           "mag_size": "Magazynek",
           "base_price_usd": "Cena ($)"
