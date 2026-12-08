@@ -13,6 +13,11 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface Props {
   title: string;
   description: string;
@@ -21,6 +26,8 @@ interface Props {
   noindex?: boolean;
   ogImage?: string;
   faqItems?: readonly FaqItem[];
+  breadcrumbs?: readonly BreadcrumbItem[];
+  structuredData?: readonly Record<string, unknown>[];
 }
 
 const {
@@ -31,6 +38,8 @@ const {
   noindex = false,
   ogImage = "/og-default.png",
   faqItems,
+  breadcrumbs,
+  structuredData,
 } = Astro.props;
 const t = getTranslations(locale);
 const normalizedPath = stripLocalePrefix(currentPath);
@@ -44,21 +53,41 @@ const canonicalUrl = `${siteBase}${canonicalPath}`;
 const enUrl = `${siteBase}${enPath}`;
 const plUrl = `${siteBase}${plPath}`;
 const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${siteBase}${ogImage}`;
-const faqSchemaJson =
-  faqItems && faqItems.length > 0
-    ? JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      })
-    : null;
+
+const jsonLdPayloads: Record<string, unknown>[] = [];
+if (structuredData && structuredData.length > 0) {
+  jsonLdPayloads.push(...structuredData);
+}
+if (breadcrumbs && breadcrumbs.length > 0) {
+  jsonLdPayloads.push({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: crumb.name,
+      item: `${siteBase}${localizePath(crumb.path, locale)}`,
+    })),
+  });
+}
+if (faqItems && faqItems.length > 0) {
+  jsonLdPayloads.push({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  });
+}
+const jsonLdScripts = jsonLdPayloads.map((payload) =>
+  JSON.stringify(payload).replace(/</g, "\\u003c"),
+);
 const adsEnabled = import.meta.env.PUBLIC_ENABLE_ADS === "true";
 
 const navItems = [
@@ -101,7 +130,9 @@ const navItems = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    {faqSchemaJson && <script is:inline type="application/ld+json" set:html={faqSchemaJson} />}
+    {jsonLdScripts.map((schemaJson) => (
+      <script is:inline type="application/ld+json" set:html={schemaJson} />
+    ))}
   </head>
   <body class="min-h-screen flex flex-col bg-[#F5F3EE] text-[#18181B]">
     <header class="border-b-[1.5px] border-[#18181B] bg-[#FFFFFF]">

@@ -53,12 +53,54 @@ const countMap: Record<ModuleKey, number> = {
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
 const isPlaceholderModule = moduleKey === "vehicles" || moduleKey === "roi";
+const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://gtagrinder.com";
+const canonicalUrl = `${siteBase}${localizePath(currentPath, locale)}`;
 const faqItems =
   moduleKey === "weapons"
     ? t.modules.weapons.faq
     : moduleKey === "cheats"
       ? t.modules.cheats.faq
       : undefined;
+const structuredData =
+  moduleKey === "weapons" || moduleKey === "cheats"
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          name: mod.title,
+          description: mod.metaDescription,
+          url: canonicalUrl,
+          inLanguage: locale,
+          applicationCategory: "GameApplication",
+          operatingSystem: "Web Browser",
+          isAccessibleForFree: true,
+          offers: {
+            "@type": "Offer",
+            price: "0",
+            priceCurrency: "USD",
+          },
+          publisher: {
+            "@type": "Organization",
+            name: "GTAGRINDER.COM",
+            url: siteBase,
+          },
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Dataset",
+          name: mod.title,
+          description: mod.description,
+          url: canonicalUrl,
+          inLanguage: locale,
+          isAccessibleForFree: true,
+          creator: {
+            "@type": "Organization",
+            name: "GTAGRINDER.COM",
+            url: siteBase,
+          },
+        },
+      ]
+    : undefined;
 const badgeLabel =
   totalCount > 0
     ? `${totalCount} ${t.hub.recordsUnit}`
@@ -74,6 +116,7 @@ const badgeLabel =
   currentPath={currentPath}
   noindex={isPlaceholderModule}
   faqItems={faqItems}
+  structuredData={structuredData}
 >
   <div class="mb-4 flex items-center justify-between gap-4">
     <a

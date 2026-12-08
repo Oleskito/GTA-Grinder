@@ -698,6 +698,7 @@
   },
   "common": {
     "backToHub": "Wróć do Startu",
+    "homeLabel": "Strona główna",
     "yes": "Tak",
     "no": "Nie",
     "streetOnly": "Tylko z ulicy",

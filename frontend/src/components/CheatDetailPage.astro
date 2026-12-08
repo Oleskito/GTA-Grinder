@@ -67,6 +67,12 @@ const statusBadgeClass =
       : "bg-[#EBE8E0] text-[#52525B]";
 
 const disablesProgression = cheat.disables_trophies || cheat.disables_saving;
+
+const breadcrumbs = [
+  { name: t.common.homeLabel, path: "/" },
+  { name: t.modules.cheats.shortTitle, path: "/cheats" },
+  { name: cheatName, path: `/cheats/${slug}` },
+] as const;
 ---
 
 <BaseLayout
@@ -74,6 +80,7 @@ const disablesProgression = cheat.disables_trophies || cheat.disables_saving;
   description={pageDescription}
   locale={locale}
   currentPath={`/cheats/${slug}`}
+  breadcrumbs={breadcrumbs}
 >
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <a

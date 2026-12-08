@@ -698,6 +698,7 @@
   },
   "common": {
     "backToHub": "Back to Hub",
+    "homeLabel": "Home",
     "yes": "Yes",
     "no": "No",
     "streetOnly": "Street Only",

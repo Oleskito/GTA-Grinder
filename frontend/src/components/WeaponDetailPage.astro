@@ -84,6 +84,12 @@ const statRows = [
 
 const isEquipmentWithoutSlots =
   weapon.category_en === "Melee" || weapon.category_en === "Explosives";
+
+const breadcrumbs = [
+  { name: t.common.homeLabel, path: "/" },
+  { name: t.modules.weapons.shortTitle, path: "/weapons" },
+  { name: weapon.name, path: `/weapons/${slug}` },
+] as const;
 ---
 
 <BaseLayout
@@ -91,6 +97,7 @@ const isEquipmentWithoutSlots =
   description={pageDescription}
   locale={locale}
   currentPath={`/weapons/${slug}`}
+  breadcrumbs={breadcrumbs}
 >
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <a
