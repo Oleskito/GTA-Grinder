@@ -95,13 +95,13 @@ export function filterAndSortWeapons(
     });
 }
 
-/** Toggle a weapon ID inside the comparison list while enforcing MAX_COMPARE_WEAPONS. */
+/** Toggle a weapon ID inside the comparison list while enforcing a hard MAX_COMPARE_WEAPONS cap. */
 export function toggleCompareWeaponId(currentIds: readonly string[], weaponId: string): string[] {
   if (currentIds.includes(weaponId)) {
     return currentIds.filter((id) => id !== weaponId);
   }
   if (currentIds.length >= MAX_COMPARE_WEAPONS) {
-    return [...currentIds.slice(1), weaponId];
+    return [...currentIds];
   }
   return [...currentIds, weaponId];
 }

@@ -75,6 +75,7 @@
         "comparingBadge": "Dodano",
         "compareTitle": "Porównanie obok siebie ({count}/4)",
         "compareBarButton": "Porównaj ({count}/4)",
+        "compareLimitTooltip": "Możesz porównać maksymalnie 4 bronie naraz.",
         "compareHint": "Zaznacz 1–4 bronie na liście poniżej, aby porównać statystyki i sloty.",
         "compareClear": "Wyczyść",
         "compareClearShort": "Wyczyść",

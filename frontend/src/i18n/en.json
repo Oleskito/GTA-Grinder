@@ -75,6 +75,7 @@
         "comparingBadge": "Added",
         "compareTitle": "Side-by-Side Comparison ({count}/4)",
         "compareBarButton": "Compare ({count}/4)",
+        "compareLimitTooltip": "Maximum 4 weapons can be compared at once.",
         "compareHint": "Select 1–4 weapons in the list below to compare stats and mod slots.",
         "compareClear": "Clear All",
         "compareClearShort": "Clear",

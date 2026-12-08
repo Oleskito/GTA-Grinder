@@ -23,6 +23,7 @@ import { cn } from "@/lib/utils";
 import {
   filterAndSortWeapons,
   formatWeaponStat,
+  MAX_COMPARE_WEAPONS,
   toggleCompareWeaponId,
   WEAPON_CATEGORY_ORDER,
   WEAPON_MOD_SLOT_ORDER,
@@ -244,15 +245,31 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                   const val = cw[key];
                   const isBest =
                     compareHighlights[key] !== null && val === compareHighlights[key];
+                  const barPct = val !== null ? Math.max(0, Math.min(100, val * 10)) : 0;
                   return (
                     <td
                       key={cw.id}
                       className={cn(
-                        "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
+                        "border-l border-[#18181B]/25 px-3.5 py-2 font-bold align-top",
                         isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
                       )}
                     >
-                      {formatWeaponStat(val, decimals, ui.notApplicable)}
+                      <div className="space-y-1">
+                        <div>{formatWeaponStat(val, decimals, ui.notApplicable)}</div>
+                        {key !== "mag_size" && (
+                          <div className="h-[5px] w-full border border-[#18181B] bg-[#F5F3EE]">
+                            {val !== null && (
+                              <div
+                                className={cn(
+                                  "h-full border-r border-[#18181B]",
+                                  isBest ? "bg-[#18181B]" : "bg-[#14B8A6]",
+                                )}
+                                style={{ width: `${barPct}%` }}
+                              />
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </td>
                   );
                 })}
@@ -524,6 +541,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
             {filteredWeapons.map((weapon) => {
               const isExpanded = expandedIds.has(weapon.id);
               const isCompared = compareIds.includes(weapon.id);
+              const isCompareDisabled = !isCompared && compareIds.length >= MAX_COMPARE_WEAPONS;
               const categoryLabel = pickLocalized(locale, weapon.category_en, weapon.category_pl);
               const modSummary = pickLocalized(
                 locale,
@@ -617,12 +635,16 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                       <button
                         type="button"
                         aria-pressed={isCompared}
+                        disabled={isCompareDisabled}
+                        title={isCompareDisabled ? ui.compareLimitTooltip : undefined}
                         onClick={() => handleToggleCompare(weapon.id)}
                         className={cn(
-                          "inline-flex items-center gap-1 border border-[#18181B] px-2 py-1 font-mono-num text-[10px] font-bold uppercase transition-colors",
+                          "inline-flex items-center gap-1 border px-2 py-1 font-mono-num text-[10px] font-bold uppercase transition-colors",
                           isCompared
-                            ? "bg-[#14B8A6] text-[#18181B]"
-                            : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE]",
+                            ? "border-[#18181B] bg-[#14B8A6] text-[#18181B]"
+                            : isCompareDisabled
+                              ? "cursor-not-allowed border-[#18181B]/40 bg-[#EBE8E0] text-[#52525B]"
+                              : "border-[#18181B] bg-[#F5F3EE] text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE]",
                         )}
                       >
                         {isCompared && <Check className="h-3 w-3 stroke-[3]" />}
@@ -689,7 +711,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                                 <div className="h-2 w-full border border-[#18181B] bg-[#F5F3EE]">
                                   {value !== null && (
                                     <div
-                                      className="h-full bg-[#14B8A6]"
+                                      className="h-full border-r-2 border-[#18181B] bg-[#14B8A6]"
                                       style={{ width: `${pct}%` }}
                                     />
                                   )}
