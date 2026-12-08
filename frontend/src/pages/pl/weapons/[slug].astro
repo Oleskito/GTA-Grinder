@@ -1,0 +1,18 @@
+---
+import WeaponDetailPage from "@/components/WeaponDetailPage.astro";
+import weaponsRaw from "@/data/weapons.json";
+import { buildWeaponRouteIndex } from "@/lib/weaponRoutes";
+import type { Weapon } from "@/types/data";
+
+export function getStaticPaths() {
+  const routeIndex = buildWeaponRouteIndex(weaponsRaw as Weapon[]);
+  return routeIndex.entries.map(({ weapon, slug }) => ({
+    params: { slug },
+    props: { weapon, slug, routeIndex },
+  }));
+}
+
+const { weapon, slug, routeIndex } = Astro.props;
+---
+
+<WeaponDetailPage locale="pl" weapon={weapon} slug={slug} routeIndex={routeIndex} />

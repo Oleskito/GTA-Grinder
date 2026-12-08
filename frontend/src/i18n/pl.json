@@ -155,8 +155,39 @@
           "range": "Zasięg",
           "mag_size": "Magazynek",
           "base_price_usd": "Cena ($)"
+        },
+        "detailsLink": "Szczegóły ↗"
+      },
+      "detail": {
+        "backToArsenal": "Powrót do Arsenału Broni i Porównywarki",
+        "titleTemplate": "{name} — GTA VI: {category}, Statystyki i Modyfikacje | GTAGRINDER.COM",
+        "descriptionWithStats": "{name} ({category}) w GTA VI: Obrażenia {damage}, Celność {accuracy}, Obsługa {handling}, Zasięg {range}, Magazynek {magSize}, Cena {price}. {howToGet}.",
+        "descriptionPending": "{name} ({category}) w GTA VI — pełne statystyki w trakcie weryfikacji w grze. {howToGet}.",
+        "pendingStatsNote": "Statystyki bojowe tej broni oczekują obecnie na weryfikację w grze.",
+        "variantsSectionTitle": "Unikalne warianty broni {name}",
+        "baseWeaponSectionTitle": "Model bazowy",
+        "viewBaseWeapon": "Zobacz statystyki broni bazowej",
+        "relatedTitle": "Powiązane: {category}",
+        "ammunationClassLabel": "Kategoria Ammu-Nation"
+      },
+      "faq": [
+        {
+          "question": "Ile broni znajduje się w bazie GTA VI?",
+          "answer": "GTAGRINDER zawiera łącznie 141 broni z GTA VI: 66 modeli standardowych i 75 unikalnych wariantów w 11 klasach podzielonych na Broń krótką, Broń długą i Wyposażenie."
+        },
+        {
+          "question": "Jak działają modyfikacje broni w Ammu-Nation?",
+          "answer": "Aż 53 standardowe modele broni palnej oferują do 7 slotów modyfikacji: Lufa, Chwyt, Latarka / Laser, Magazynek, Wylot lufy, Celownik i Kolba. Unikalne warianty posiadają fabryczne presety, a broń biała i materiały wybuchowe nie podlegają modyfikacjom."
+        },
+        {
+          "question": "Gdzie zdobyć unikalne warianty broni w GTA VI?",
+          "answer": "Unikalne warianty broni odblokowuje się w misjach fabularnych, nielegalnych operacjach, podczas eksploracji świata gry, w kryjówkach gangów, zleceniach łowieckich lub jako bonusy edycji."
+        },
+        {
+          "question": "Czy można porównać statystyki broni obok siebie?",
+          "answer": "Tak. Kliknij Porównaj przy maksymalnie 4 broniach, aby porównać Obrażenia, Celność, Obsługę, Zasięg, Magazynek, Cenę oraz dostępne sloty modyfikacji."
         }
-      }
+      ]
     },
     "vehicles": {
       "title": "Katalog Pojazdów",
@@ -566,7 +597,25 @@
         "copy": "Kopiuj",
         "copied": "Skopiowano!",
         "tbaSequence": "Sekwencja przycisków w trakcie weryfikacji w grze"
-      }
+      },
+      "faq": [
+        {
+          "question": "Jak wpisywać kody w GTA VI na PS5 i Xbox Series X|S?",
+          "answer": "Użyj 4-krokowej sekwencji aktywacji: wciśnij strzałkę w górę (otwórz telefon), przytrzymaj L1 (PS5) / LB (Xbox), naciśnij R1 (PS5) / RB (Xbox), a następnie wprowadź sekwencję na krzyżaku."
+        },
+        {
+          "question": "Czy kody w GTA VI blokują trofea, osiągnięcia i zapis gry?",
+          "answer": "Tak. Aktywacja dowolnego kodu natychmiast wyłącza zarówno trofea/osiągnięcia, jak i zapisywanie gry w bieżącej sesji. Przed wpisaniem kodu wykonaj ręczny zapis."
+        },
+        {
+          "question": "Czy kody w GTA VI trzeba najpierw odblokować?",
+          "answer": "Tak. Kody w GTA VI wymagają wcześniejszego odblokowania w menu Postęp / Kody w grze, zanim będzie można wywołać ich kombinację."
+        },
+        {
+          "question": "Ile kodów konsolowych do GTA VI zawiera katalog?",
+          "answer": "Katalog zawiera 61 kodów na konsole PS5 i Xbox Series X|S w 5 kategoriach: Postać i Pieniądze, Bronie i Walka, Czas i Pogoda, Pojazdy oraz Filtry Ekranu."
+        }
+      ]
     },
     "roi": {
       "title": "Kalkulator ROI / Biznesów",

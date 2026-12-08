@@ -20,6 +20,7 @@ import {
   type Locale,
 } from "@/i18n/utils";
 import { cn } from "@/lib/utils";
+import { buildWeaponRouteIndex } from "@/lib/weaponRoutes";
 import {
   filterAndSortWeapons,
   formatWeaponStat,
@@ -162,6 +163,8 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
       }),
     [weapons, search, mainCategory, subcategory, variant, sortBy, sortDir, locale],
   );
+
+  const weaponRouteIndex = useMemo(() => buildWeaponRouteIndex(weapons), [weapons]);
 
   const weaponsById = useMemo(
     () => new Map(weapons.map((weapon) => [weapon.id, weapon])),
@@ -538,14 +541,14 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
           <span>
             {mainCategory === "all"
               ? formatMessage(ui.showingCount, {
-                  shown: filteredWeapons.length,
-                  total: mainCategoryCounts.all,
-                })
+                shown: filteredWeapons.length,
+                total: mainCategoryCounts.all,
+              })
               : formatMessage(ui.showingCountInCategory, {
-                  shown: filteredWeapons.length,
-                  total: mainCategoryCounts[mainCategory],
-                  category: ui.mainCategories[mainCategory],
-                })}
+                shown: filteredWeapons.length,
+                total: mainCategoryCounts[mainCategory],
+                category: ui.mainCategories[mainCategory],
+              })}
           </span>
           <div className="flex items-center gap-3">
             {compareWeapons.length === 0 && (
@@ -854,13 +857,22 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                               </span>
                             </div>
                           )}
-                          <div>
-                            <div className="font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
-                              {ui.howToGetLabel}
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0">
+                              <div className="font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                                {ui.howToGetLabel}
+                              </div>
+                              <div className="mt-0.5 text-xs font-medium text-[#18181B]">
+                                {localizeWeaponHowToGet(weapon.how_to_get, locale)}
+                              </div>
                             </div>
-                            <div className="mt-0.5 text-xs font-medium text-[#18181B]">
-                              {localizeWeaponHowToGet(weapon.how_to_get, locale)}
-                            </div>
+                            <a
+                              href={weaponRouteIndex.getDetailHref(weapon.id, locale)}
+                              onClick={(e) => e.stopPropagation()}
+                              className="shrink-0 inline-flex items-center border border-[#18181B] bg-[#F5F3EE] px-2.5 py-1 font-mono-num text-[10px] font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                            >
+                              {ui.detailsLink}
+                            </a>
                           </div>
                         </div>
 
@@ -898,7 +910,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                           </div>
 
                           {weapon.category_en === "Melee" ||
-                          weapon.category_en === "Explosives" ? (
+                            weapon.category_en === "Explosives" ? (
                             <div className="border border-[#18181B]/30 bg-[#F5F3EE] px-3 py-2 text-xs font-medium text-[#52525B]">
                               {ui.notCustomizableEquipment}
                             </div>

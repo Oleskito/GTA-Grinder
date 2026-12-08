@@ -1,0 +1,451 @@
+---
+import { ArrowLeft, ArrowUpRight, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
+
+import {
+  formatCurrency,
+  formatMessage,
+  getTranslations,
+  localizePath,
+  pickLocalized,
+  type Locale,
+} from "@/i18n/utils";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { type WeaponRouteIndex } from "@/lib/weaponRoutes";
+import {
+  formatWeaponStat,
+  getMainCategoryForWeapon,
+  localizeWeaponHowToGet,
+  WEAPON_MOD_SLOT_ORDER,
+} from "@/lib/weaponsFilter";
+import type { Weapon } from "@/types/data";
+
+interface Props {
+  locale: Locale;
+  weapon: Weapon;
+  slug: string;
+  routeIndex: WeaponRouteIndex;
+}
+
+const { locale, weapon, slug, routeIndex } = Astro.props;
+const t = getTranslations(locale);
+const cols = t.modules.weapons.columns;
+const ui = t.modules.weapons.ui;
+const detail = t.modules.weapons.detail;
+
+const mainCategory = getMainCategoryForWeapon(weapon.category_en);
+const categoryLabel = ui.categories[weapon.category_en];
+const mainCategoryLabel = ui.mainCategories[mainCategory];
+const localizedHowToGet = localizeWeaponHowToGet(weapon.how_to_get, locale);
+const modSummary = pickLocalized(
+  locale,
+  weapon.modifications.summary_en,
+  weapon.modifications.summary_pl,
+);
+
+const baseWeapon = routeIndex.getBaseWeapon(weapon);
+const uniqueVariants = routeIndex.getUniqueVariants(weapon);
+const relatedWeapons = routeIndex.getRelatedWeapons(weapon, 4);
+
+const hasAnyCoreStat =
+  weapon.damage !== null ||
+  weapon.accuracy !== null ||
+  weapon.handling !== null ||
+  weapon.range !== null;
+
+const pageTitle = formatMessage(detail.titleTemplate, {
+  name: weapon.name,
+  category: categoryLabel,
+});
+
+const pageDescription = hasAnyCoreStat
+  ? formatMessage(detail.descriptionWithStats, {
+      name: weapon.name,
+      category: categoryLabel,
+      damage: formatWeaponStat(weapon.damage, 1, ui.notApplicable),
+      accuracy: formatWeaponStat(weapon.accuracy, 1, ui.notApplicable),
+      handling: formatWeaponStat(weapon.handling, 1, ui.notApplicable),
+      range: formatWeaponStat(weapon.range, 1, ui.notApplicable),
+      magSize: formatWeaponStat(weapon.mag_size, 0, ui.notApplicable),
+      price: formatCurrency(weapon.base_price_usd, ui.notApplicable),
+      howToGet: localizedHowToGet,
+    })
+  : formatMessage(detail.descriptionPending, {
+      name: weapon.name,
+      category: categoryLabel,
+      howToGet: localizedHowToGet,
+    });
+
+const statRows = [
+  { key: "damage", label: ui.statLabels.damage, value: weapon.damage },
+  { key: "accuracy", label: ui.statLabels.accuracy, value: weapon.accuracy },
+  { key: "handling", label: ui.statLabels.handling, value: weapon.handling },
+  { key: "range", label: ui.statLabels.range, value: weapon.range },
+] as const;
+
+const isEquipmentWithoutSlots =
+  weapon.category_en === "Melee" || weapon.category_en === "Explosives";
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  locale={locale}
+  currentPath={`/weapons/${slug}`}
+>
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <a
+      href={localizePath("/weapons", locale)}
+      class="inline-flex items-center gap-2 border-[1.5px] border-[#18181B] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+    >
+      <ArrowLeft className="h-3.5 w-3.5" />
+      <span>{detail.backToArsenal}</span>
+    </a>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {
+        weapon.is_unique && (
+          <span class="border border-[#18181B] bg-[#F59E0B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
+            {ui.uniqueBadge}
+          </span>
+        )
+      }
+      <span
+        class:list={[
+          "inline-flex items-center gap-1.5 border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase",
+          weapon.stats_verified
+            ? "bg-[#14B8A6] text-[#18181B]"
+            : "bg-[#EBE8E0] text-[#52525B]",
+        ]}
+      >
+        {
+          weapon.stats_verified ? (
+            <ShieldCheck className="h-3.5 w-3.5" />
+          ) : (
+            <ShieldAlert className="h-3.5 w-3.5" />
+          )
+        }
+        <span>{weapon.stats_verified ? ui.verifiedStatsBadge : ui.pendingStatsBadge}</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Weapon Header Panel -->
+  <section class="editorial-panel p-6">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2 font-mono-num text-[11px] font-bold uppercase">
+          <span class="border border-[#18181B] bg-[#18181B] px-2 py-0.5 text-[#F5F3EE]">
+            {mainCategoryLabel}
+          </span>
+          <span class="border border-[#18181B] bg-[#F5F3EE] px-2 py-0.5 text-[#18181B]">
+            {categoryLabel}
+          </span>
+        </div>
+
+        <h1 class="text-3xl font-black uppercase tracking-tight text-[#18181B]">
+          {weapon.name}
+        </h1>
+
+        {
+          weapon.is_unique && weapon.base_weapon && (
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-mono-num font-bold uppercase text-[#52525B]">
+                {ui.baseWeaponLabel}:
+              </span>
+              {baseWeapon ? (
+                <a
+                  href={routeIndex.getDetailHref(baseWeapon.id, locale)}
+                  class="inline-flex items-center gap-1 border border-[#18181B] bg-[#F5F3EE] px-2 py-0.5 font-bold text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
+                >
+                  <span>{baseWeapon.name}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <span class="font-bold text-[#18181B]">{weapon.base_weapon}</span>
+              )}
+            </div>
+          )
+        }
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 sm:min-w-[340px] font-mono-num">
+        <div class="border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase text-[#52525B]">
+            {ui.statLabels.mag_size}
+          </div>
+          <div class="mt-0.5 text-lg font-black text-[#18181B]">
+            {formatWeaponStat(weapon.mag_size, 0, ui.notApplicable)}
+          </div>
+        </div>
+
+        <div class="border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase text-[#52525B]">
+            {ui.statLabels.base_price_usd}
+          </div>
+          <div class="mt-0.5 text-lg font-black text-[#18181B]">
+            {formatCurrency(weapon.base_price_usd, ui.notApplicable)}
+          </div>
+        </div>
+
+        <div class="border-[1.5px] border-[#18181B] bg-[#EBE8E0] px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase text-[#52525B]">
+            {detail.ammunationClassLabel}
+          </div>
+          <div class="mt-0.5 text-xs font-black uppercase text-[#18181B]">
+            {mainCategoryLabel}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Detail Grid: Combat Stats + How to Get / Modifications -->
+  <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+    <!-- Combat Statistics -->
+    <section class="editorial-panel p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b-[1.5px] border-[#18181B] pb-2.5">
+        <h2 class="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+          {ui.statBarsTitle}
+        </h2>
+        <span
+          class:list={[
+            "border border-[#18181B] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+            weapon.stats_verified
+              ? "bg-[#14B8A6] text-[#18181B]"
+              : "bg-[#EBE8E0] text-[#52525B]",
+          ]}
+        >
+          {weapon.stats_verified ? ui.verifiedStatsBadge : ui.pendingStatsBadge}
+        </span>
+      </div>
+
+      {
+        !hasAnyCoreStat && (
+          <p class="border-l-[3px] border-[#F59E0B] bg-[#F5F3EE] px-3 py-2 text-xs text-[#52525B]">
+            {detail.pendingStatsNote}
+          </p>
+        )
+      }
+
+      <div class="space-y-3.5">
+        {
+          statRows.map(({ label, value }) => {
+            const pct = value !== null ? Math.max(0, Math.min(100, value * 10)) : 0;
+            return (
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between font-mono-num text-xs">
+                  <span class="font-bold uppercase text-[#52525B]">{label}</span>
+                  <span class="text-sm font-black text-[#18181B]">
+                    {formatWeaponStat(value, 1, ui.notApplicable)}
+                  </span>
+                </div>
+                <div class="h-2.5 w-full border border-[#18181B] bg-[#F5F3EE]">
+                  {value !== null && (
+                    <div
+                      class="h-full border-r-2 border-[#18181B] bg-[#14B8A6]"
+                      style={`width: ${pct}%`}
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <!-- Acquisition & Modification Grid -->
+    <section class="editorial-panel p-5 space-y-4">
+      <div class="space-y-2 border-b-[1.5px] border-[#18181B] pb-3.5">
+        <div class="font-mono-num text-[11px] font-black uppercase tracking-wider text-[#52525B]">
+          {ui.howToGetLabel}
+        </div>
+        <p class="text-sm font-semibold text-[#18181B]">{localizedHowToGet}</p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="flex items-center gap-1.5 font-mono-num text-xs font-black uppercase text-[#18181B]">
+            <Wrench className="h-3.5 w-3.5 text-[#FF3B7F]" />
+            <span>{ui.modificationsTitle}</span>
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span
+              class:list={[
+                "border border-[#18181B] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]",
+                weapon.modifications.slot_status === "modifiable"
+                  ? "bg-[#14B8A6]"
+                  : weapon.modifications.slot_status === "unique_preset"
+                    ? "bg-[#F59E0B]"
+                    : "bg-[#EBE8E0] text-[#52525B]",
+              ]}
+            >
+              {ui.slotStatuses[weapon.modifications.slot_status]}
+            </span>
+
+            {
+              weapon.modifications.total_slots !== null && !isEquipmentWithoutSlots && (
+                <span class="border border-[#18181B] bg-[#F5F3EE] px-2 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                  {formatMessage(ui.slotsCountLabel, {
+                    count: weapon.modifications.total_slots,
+                  })}
+                </span>
+              )
+            }
+          </div>
+        </div>
+
+        {
+          isEquipmentWithoutSlots ? (
+            <div class="border border-[#18181B]/30 bg-[#F5F3EE] px-3.5 py-2.5 text-xs font-medium text-[#52525B]">
+              {ui.notCustomizableEquipment}
+            </div>
+          ) : (
+            <>
+              <p class="text-xs text-[#52525B]">{modSummary}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {WEAPON_MOD_SLOT_ORDER.map((slotKey) => {
+                  const slotCfg = weapon.modifications.slots[slotKey];
+                  const state = slotCfg.available;
+                  const isPreset =
+                    state === true && weapon.modifications.slot_status === "unique_preset";
+                  const stateLabel =
+                    state === null
+                      ? ui.slotStates.pending
+                      : state
+                        ? isPreset
+                          ? ui.slotStates.preset
+                          : ui.slotStates.available
+                        : ui.slotStates.unavailable;
+
+                  return (
+                    <div
+                      class:list={[
+                        "border px-2.5 py-2 font-mono-num",
+                        state === true
+                          ? isPreset
+                            ? "border-[#18181B] bg-[#F59E0B]/20 text-[#18181B]"
+                            : "border-[#18181B] bg-[#14B8A6]/20 text-[#18181B]"
+                          : state === null
+                            ? "border-dashed border-[#18181B]/50 bg-[#F5F3EE] text-[#52525B]"
+                            : "border-[#18181B]/25 bg-[#F5F3EE]/60 text-[#52525B]",
+                      ]}
+                    >
+                      <div class="text-[10px] font-bold uppercase">{ui.slots[slotKey]}</div>
+                      <div class="text-[11px] font-semibold">{stateLabel}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )
+        }
+      </div>
+    </section>
+  </div>
+
+  <!-- Internal Links: Base Model / Unique Variants -->
+  {
+    (baseWeapon || uniqueVariants.length > 0) && (
+      <section class="editorial-panel mt-6 p-5 space-y-3">
+        <h2 class="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+          {baseWeapon
+            ? detail.baseWeaponSectionTitle
+            : formatMessage(detail.variantsSectionTitle, { name: weapon.name })}
+        </h2>
+
+        {baseWeapon ? (
+          <a
+            href={routeIndex.getDetailHref(baseWeapon.id, locale)}
+            class="flex flex-wrap items-center justify-between gap-3 border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-4 py-3 hover:bg-[#EBE8E0] transition-colors"
+          >
+            <div class="space-y-0.5">
+              <div class="text-sm font-black text-[#18181B]">{baseWeapon.name}</div>
+              <div class="font-mono-num text-[11px] text-[#52525B]">
+                {ui.statLabels.damage}: {formatWeaponStat(baseWeapon.damage, 1, ui.notApplicable)} •{" "}
+                {ui.statLabels.base_price_usd}:{" "}
+                {formatCurrency(baseWeapon.base_price_usd, ui.notApplicable)}
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 border border-[#18181B] bg-[#FFFFFF] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
+              <span>{detail.viewBaseWeapon}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </span>
+          </a>
+        ) : (
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {uniqueVariants.map((variant) => (
+              <a
+                href={routeIndex.getDetailHref(variant.id, locale)}
+                class="flex flex-col justify-between gap-2 border border-[#18181B] bg-[#F5F3EE] p-3 hover:bg-[#EBE8E0] transition-colors"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <span class="text-sm font-bold text-[#18181B]">{variant.name}</span>
+                  <span class="shrink-0 border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                    {ui.uniqueBadge}
+                  </span>
+                </div>
+                <div class="text-xs text-[#52525B]">
+                  {localizeWeaponHowToGet(variant.how_to_get, locale)}
+                </div>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <!-- Related Weapons in Same Subcategory -->
+  {
+    relatedWeapons.length > 0 && (
+      <section class="editorial-panel mt-6 p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-mono-num text-xs font-black uppercase tracking-wider text-[#18181B]">
+            {formatMessage(detail.relatedTitle, { category: categoryLabel })}
+          </h2>
+          <a
+            href={localizePath("/weapons", locale)}
+            class="font-mono-num text-[11px] font-bold uppercase text-[#FF3B7F] hover:underline"
+          >
+            {detail.backToArsenal}
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {relatedWeapons.map((rel) => (
+            <a
+              href={routeIndex.getDetailHref(rel.id, locale)}
+              class="flex flex-col justify-between gap-2 border border-[#18181B] bg-[#FFFFFF] p-3 hover:bg-[#EBE8E0] transition-colors"
+            >
+              <div class="space-y-1">
+                <div class="flex items-start justify-between gap-1.5">
+                  <span class="text-sm font-bold text-[#18181B] leading-snug">{rel.name}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#52525B]" />
+                </div>
+                {rel.is_unique && (
+                  <span class="inline-block border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[9px] font-bold uppercase text-[#18181B]">
+                    {ui.uniqueBadge}
+                  </span>
+                )}
+              </div>
+
+              <div class="flex items-center justify-between border-t border-[#18181B]/20 pt-2 font-mono-num text-[11px] text-[#52525B]">
+                <span>
+                  {cols.damage}:{" "}
+                  <strong class="text-[#18181B]">
+                    {formatWeaponStat(rel.damage, 1, ui.notApplicable)}
+                  </strong>
+                </span>
+                <strong class="text-[#18181B]">
+                  {formatCurrency(rel.base_price_usd, ui.notApplicable)}
+                </strong>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

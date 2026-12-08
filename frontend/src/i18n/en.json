@@ -155,8 +155,39 @@
           "range": "Range",
           "mag_size": "Mag Size",
           "base_price_usd": "Price ($)"
+        },
+        "detailsLink": "Details ↗"
+      },
+      "detail": {
+        "backToArsenal": "Back to Weapons Arsenal & Compare",
+        "titleTemplate": "{name} — GTA VI {category} Stats & Mods | GTAGRINDER.COM",
+        "descriptionWithStats": "{name} ({category}) in GTA VI: Damage {damage}, Accuracy {accuracy}, Handling {handling}, Range {range}, Mag {magSize}, Price {price}. {howToGet}.",
+        "descriptionPending": "{name} ({category}) in GTA VI — full stats pending in-game verification. {howToGet}.",
+        "pendingStatsNote": "Combat stats for this weapon are currently awaiting in-game verification.",
+        "variantsSectionTitle": "Unique Variants of {name}",
+        "baseWeaponSectionTitle": "Base Model",
+        "viewBaseWeapon": "View Base Weapon Stats",
+        "relatedTitle": "Related {category}",
+        "ammunationClassLabel": "Ammu-Nation Class"
+      },
+      "faq": [
+        {
+          "question": "How many weapons are in GTA VI?",
+          "answer": "GTAGRINDER tracks 141 GTA VI weapons in total: 66 standard models and 75 unique variants across 11 weapon classes grouped into Sidearms, Longarms, and Equipment."
+        },
+        {
+          "question": "How does weapon customization work in Ammu-Nation?",
+          "answer": "Up to 53 standard firearms in GTA VI can be customized across 7 modification slots: Barrel, Grip, Tactical, Magazine, Muzzle, Optics, and Stock. Unique variants carry preset modifications, while Melee weapons and Explosives are not customizable."
+        },
+        {
+          "question": "Where do you find unique weapon variants in GTA VI?",
+          "answer": "Unique weapon variants are unlocked through story missions, Illegal Operations, world exploration pickups, gang hideouts, hunting quests, or edition bonuses, rather than standard Ammu-Nation shelves."
+        },
+        {
+          "question": "Can I compare GTA VI weapon stats side by side?",
+          "answer": "Yes. Use the Compare button on up to 4 weapons to view side-by-side Damage, Accuracy, Handling, Range, Magazine Size, Price, and modification slot support."
         }
-      }
+      ]
     },
     "vehicles": {
       "title": "Vehicle Directory",
@@ -566,7 +597,25 @@
         "copy": "Copy",
         "copied": "Copied!",
         "tbaSequence": "TBA — D-Pad sequence pending in-game verification"
-      }
+      },
+      "faq": [
+        {
+          "question": "How do you enter cheat codes in GTA VI on PS5 and Xbox Series X|S?",
+          "answer": "Follow the 4-step phone trigger: press Up on the D-Pad to open the phone, hold L1 (PS5) or LB (Xbox), press R1 (PS5) or RB (Xbox), and then enter the cheat's D-Pad sequence."
+        },
+        {
+          "question": "Do GTA VI cheats disable trophies, achievements, and saving?",
+          "answer": "Yes. Activating any cheat immediately disables both trophies/achievements and game saving for your current session. Always create a manual save before activating cheats."
+        },
+        {
+          "question": "Do GTA VI cheats need to be unlocked first?",
+          "answer": "Yes. Cheats in GTA VI must first be unlocked in the in-game Progress / Cheats menu before their button sequences can be triggered."
+        },
+        {
+          "question": "How many GTA VI cheat codes are in the directory?",
+          "answer": "The directory tracks all 61 GTA VI console cheats across 5 categories: Character & Money, Weapons & Combat, Time & Weather, Vehicles, and Screen Filters."
+        }
+      ]
     },
     "roi": {
       "title": "ROI / Business Calculator",
