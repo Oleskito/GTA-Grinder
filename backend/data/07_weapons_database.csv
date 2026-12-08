@@ -1,0 +1,142 @@
+id,name,category_en,category_pl,is_unique,base_weapon,moddable,base_price_usd,damage,accuracy,handling,range,mag_size,how_to_get,stats_verified
+WPN_001,Scorpio Nipper .38,Pistols,Pistolety,False,Scorpio Nipper .38,True,550,2.8,3.0,9.0,3.0,8,Ammu-Nation,True
+WPN_002,Girardi ES9,Pistols,Pistolety,False,Girardi ES9,True,700,4.2,5.2,8.4,4.4,15,Ammu-Nation,True
+WPN_003,Klose K17,Pistols,Pistolety,False,Klose K17,True,975,4.0,4.2,8.5,3.8,17,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_004,Duke 1922,Pistols,Pistolety,False,Duke 1922,True,1050,5.5,4.8,8.0,4.6,8,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_005,Girardi ES18,Pistols,Pistolety,False,Girardi ES18,True,1550,4.2,4.4,8.2,4.8,30,Ammu-Nation,True
+WPN_006,Klose K17 MCD,Pistols,Pistolety,False,Klose K17 MCD,True,1700,4.0,3.2,7.7,4.2,24,Ammu-Nation,True
+WPN_007,Schlamm DRX,Pistols,Pistolety,False,Schlamm DRX,True,2100,4.0,4.2,8.2,4.2,17,Ammu-Nation (Prestige Firearms),True
+WPN_008,Fairview Kalinga .50,Pistols,Pistolety,False,Fairview Kalinga .50,True,3100,7.0,4.0,7.8,5.0,7,Ammu-Nation,True
+WPN_009,Hawk & Little .38,Revolvers,Rewolwery,False,Hawk & Little .38,True,1075,2.5,5.0,8.6,4.5,6,Ammu-Nation (Martez Empeños),True
+WPN_010,Duke Mustang .357,Revolvers,Rewolwery,False,Duke Mustang .357,True,1800,5.7,4.5,8.0,5.5,6,Ammu-Nation,True
+WPN_011,Hawk & Little Morgan,Revolvers,Rewolwery,False,Hawk & Little Morgan,True,,5.7,5.4,7.8,6.0,,Ultimate Edition reward (unlocked in Chapter 2 after Breakfast Run; customizable),True
+WPN_012,Scorpio Akulus,Revolvers,Rewolwery,False,Scorpio Akulus,True,3000,7.0,4.2,7.6,6.0,6,Ammu-Nation (Iron & Oak),True
+WPN_013,Wortham WCR1,Revolvers,Rewolwery,False,Wortham WCR1,True,600,2.2,3.8,9.0,4.5,5,Ammu-Nation,True
+WPN_014,Wortham W-10,Submachine Guns,Pistolety maszynowe,False,Wortham W-10,True,825,4.2,3.2,7.5,3.5,20,Ammu-Nation (Big Shots),True
+WPN_015,BZI Vatra,Submachine Guns,Pistolety maszynowe,False,BZI Vatra,True,1200,4.2,3.8,6.5,4.0,20,Ammu-Nation (Iron & Oak),True
+WPN_016,Vom Feuer VF5,Submachine Guns,Pistolety maszynowe,False,Vom Feuer VF5,True,2325,4.2,5.0,6.7,4.5,30,Ammu-Nation,True
+WPN_017,ADB PD-90,Submachine Guns,Pistolety maszynowe,False,ADB PD-90,True,3350,4.2,4.8,6.6,4.2,30,Ammu-Nation,True
+WPN_018,Deever Tech DSG,Submachine Guns,Pistolety maszynowe,False,Deever Tech DSG,True,1350,4.2,4.2,6.9,4.0,30,Ammu-Nation,True
+WPN_019,Schlamm DW-9,Submachine Guns,Pistolety maszynowe,False,Schlamm DW-9,True,1750,4.2,4.5,6.8,4.0,30,Ammu-Nation,True
+WPN_020,Vom Feuer VF5C,Submachine Guns,Pistolety maszynowe,False,Vom Feuer VF5C,True,2600,4.2,4.0,7.9,4.0,30,Ammu-Nation,True
+WPN_021,Zhang Wu Type 9,Submachine Guns,Pistolety maszynowe,False,Zhang Wu Type 9,True,1100,4.2,3.8,7.8,3.5,10,Ammu-Nation,True
+WPN_022,Fortune & Son Gorse 425,Shotguns,Strzelby,False,Fortune & Son Gorse 425,True,850,7.5,3.8,6.2,2.0,5,Ammu-Nation (Big Shots),True
+WPN_023,Shrewsbury Drifter,Shotguns,Strzelby,False,Shrewsbury Drifter,True,1150,8.0,4.1,5.0,2.5,2,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_024,Shrewsbury Hobo,Shotguns,Strzelby,False,Shrewsbury Hobo,True,1325,8.0,3.6,6.4,2.0,2,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_025,Mason & Keen Longshot,Shotguns,Strzelby,False,Mason & Keen Longshot,True,1425,8.0,4.1,5.0,2.5,2,Ammu-Nation,True
+WPN_026,Girardi Verro,Shotguns,Strzelby,False,Girardi Verro,True,2700,7.4,3.9,6.5,2.0,5,Ammu-Nation (Iron & Oak),True
+WPN_027,Girardi Super400,Shotguns,Strzelby,False,Girardi Super400,True,2825,7.4,4.2,5.3,2.5,7,Ammu-Nation,True
+WPN_028,Goodwin Comshot 12,Shotguns,Strzelby,False,Goodwin Comshot 12,True,3825,7.7,4.2,4.0,2.5,7,Ammu-Nation,True
+WPN_029,Fortune & Son Moreland 850,Shotguns,Strzelby,False,Fortune & Son Moreland 850,True,700,7.5,4.2,5.6,2.5,5,Ammu-Nation,True
+WPN_030,Girardi AZ1200,Shotguns,Strzelby,False,Girardi AZ1200,True,2300,7.4,4.5,5.8,2.5,5,Ammu-Nation,True
+WPN_031,Kozlov KVGA-12,Shotguns,Strzelby,False,Kozlov KVGA-12,True,3650,7.2,4.5,5.1,2.5,8,Ammu-Nation,True
+WPN_032,Mason & Keen Shortstraw,Shotguns,Strzelby,False,Mason & Keen Shortstraw,True,,8.0,3.6,6.4,2.0,2,Ammu-Nation,True
+WPN_033,Kozlov KZ-59,Assault Rifles,Karabiny szturmowe,False,Kozlov KZ-59,True,1250,5.4,5.2,5.2,6.5,30,Ammu-Nation (Big Shots),True
+WPN_034,Duke 556,Assault Rifles,Karabiny szturmowe,False,Duke 556,True,1450,5.0,6.0,5.8,6.2,30,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_035,Kozlov Hind,Assault Rifles,Karabiny szturmowe,False,Kozlov Hind,True,1700,5.4,3.5,7.1,4.5,30,Ammu-Nation,True
+WPN_036,ADB FRA,Assault Rifles,Karabiny szturmowe,False,ADB FRA,True,2900,5.8,5.0,5.3,6.9,20,Ammu-Nation,True
+WPN_037,Vom Feuer VF-G1,Assault Rifles,Karabiny szturmowe,False,Vom Feuer VF-G1,True,3700,5.0,6.2,5.8,6.5,30,Ammu-Nation (Expanded stores),True
+WPN_038,Hillinger Heathen,Assault Rifles,Karabiny szturmowe,False,Hillinger Heathen,True,2450,5.0,6.2,5.8,6.2,30,Ammu-Nation,True
+WPN_039,Hawk & Little Mediator,Tactical Rifles,Karabiny taktyczne,False,Hawk & Little Mediator,True,900,4.8,7.8,5.6,7.0,17,Ammu-Nation (Martez Empeños),True
+WPN_040,Wortham W-14,Tactical Rifles,Karabiny taktyczne,False,Wortham W-14,True,1400,5.8,7.5,5.2,7.2,20,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_041,Hillinger M306,Tactical Rifles,Karabiny taktyczne,False,Hillinger M306,True,2375,6.2,7.5,4.8,7.5,20,Ammu-Nation,True
+WPN_042,Hillinger M306 TMR,Tactical Rifles,Karabiny taktyczne,False,Hillinger M306 TMR,True,2550,6.2,7.8,5.5,7.5,20,Ammu-Nation,True
+WPN_043,Wortham W-22,Tactical Rifles,Karabiny taktyczne,False,Wortham W-22,True,,,,,,,Ammu-Nation (Hunting inventory only — e.g. Guns Aplenty! / Rusty Willis Jr. Hunting Supplies),False
+WPN_044,Fortune & Son Laird 350,Sniper Rifles,Karabiny snajperskie,False,Fortune & Son Laird 350,True,950,6.5,8.8,3.6,8.4,5,Ammu-Nation (Chuck's Tackle & Shot),True
+WPN_045,Shrewsbury SM-69,Sniper Rifles,Karabiny snajperskie,False,Shrewsbury SM-69,True,1850,6.8,8.4,3.1,8.4,5,Ammu-Nation (Expanded stores),True
+WPN_046,Shrewsbury SMS-01,Sniper Rifles,Karabiny snajperskie,False,Shrewsbury SMS-01,True,2150,6.8,8.6,3.3,8.4,5,Ammu-Nation (After Bret Vogel hunting quest #9),True
+WPN_047,Fairview FF-SR,Sniper Rifles,Karabiny snajperskie,False,Fairview FF-SR,True,2950,8.0,8.3,2.9,8.4,10,Ammu-Nation (Expanded stores),True
+WPN_048,Fairview FF-50,Sniper Rifles,Karabiny snajperskie,False,Fairview FF-50,True,3975,8.5,7.8,2.5,8.5,5,Ammu-Nation,True
+WPN_049,ADB M350,Machine Guns,Karabiny maszynowe,False,ADB M350,True,10000,6.5,3.0,3.2,6.2,100,Ammu-Nation (Iron & Oak),True
+WPN_050,Goodwin LMG 6,Machine Guns,Karabiny maszynowe,False,Goodwin LMG 6,True,,6.8,2.8,,,,Ammu-Nation (Expanded stores — story progression unlock),True
+WPN_051,Hillinger Boomer,Launchers,Wyrzutnie,False,Hillinger Boomer,True,12000,9.2,5.0,6.0,4.0,1,Ammu-Nation (Iron & Oak),True
+WPN_052,Deever Tech GLR40,Launchers,Wyrzutnie,False,Deever Tech GLR40,True,15500,9.2,6.0,5.0,4.0,,Ammu-Nation (Expanded stores — story progression unlock),True
+WPN_053,Hauners H-AT,Launchers,Wyrzutnie,False,Hauners H-AT,True,16000,9.6,,,,,Ammu-Nation (Expanded stores — story progression unlock),True
+WPN_054,Baseball Bat,Melee,Broń biała,False,Baseball Bat,False,160,,,,,,Ammu-Nation / World pickup,True
+WPN_055,Baton,Melee,Broń biała,False,Baton,False,,,,,,,Ammu-Nation / Police,False
+WPN_056,Brass Knuckles,Melee,Broń biała,False,Brass Knuckles,False,95,,,,,,Ammu-Nation,True
+WPN_057,Bushcraft Knife,Melee,Broń biała,False,Bushcraft Knife,False,230,,,,,,Ammu-Nation,True
+WPN_058,Combat Knife,Melee,Broń biała,False,Combat Knife,False,285,,,,,,Ammu-Nation,True
+WPN_059,Crowbar,Melee,Broń biała,False,Crowbar,False,,,,,,,Ammu-Nation / World pickup,False
+WPN_060,Diving Knife,Melee,Broń biała,False,Diving Knife,False,,,,,,,Ammu-Nation,False
+WPN_061,EDC Knife,Melee,Broń biała,False,EDC Knife,False,275,,,,,,Ammu-Nation,True
+WPN_062,Explorer's Knife,Melee,Broń biała,False,Explorer's Knife,False,125,,,,,,Ammu-Nation,True
+WPN_063,Frag Grenade,Explosives,Materiały wybuchowe,False,Frag Grenade,False,140,,,,,,Ammu-Nation,True
+WPN_064,Flash Grenade,Explosives,Materiały wybuchowe,False,Flash Grenade,False,,,,,,,World pickup / Tactical & police loot (not sold in Ammu-Nation),False
+WPN_065,Molotov,Explosives,Materiały wybuchowe,False,Molotov,False,,,,,,,World pickup / Gang bases & hideouts (not sold in Ammu-Nation),False
+WPN_066,Sticky Bomb,Explosives,Materiały wybuchowe,False,Sticky Bomb,False,185,,,,,,Ammu-Nation,True
+UNQ_001,Assassin Nipper .38,Pistols,Pistolety,True,Scorpio Nipper .38,False,,2.8,8.7,3.5,2.7,,Shipwreck floor hatch in southeast Permit Keys near Mile Zero Air Station,True
+UNQ_002,Low Point Nipper .38,Pistols,Pistolety,True,Scorpio Nipper .38,False,,2.8,8.7,3.5,2.7,,Rooftop AC units of payday loan store in Little Cuba,True
+UNQ_003,Mahi Nipper .38,Pistols,Pistolety,True,Scorpio Nipper .38,False,1160,2.8,8.7,3.5,2.7,,Sold at Chuck's Tackle & Shot in Key Lento after Gear Up,True
+UNQ_004,Duval Signature ES9,Pistols,Pistolety,True,Girardi ES9,False,,4.2,8.2,5.5,4.7,,Ultimate Edition exclusive (Jason locker in Chapter 1),True
+UNQ_005,Caminos Signature K17,Pistols,Pistolety,True,Klose K17,False,,4.0,8.5,4.2,3.8,,Ultimate Edition exclusive (Lucia locker in Chapter 2),True
+UNQ_006,DWNPLY's K17,Pistols,Pistolety,True,Klose K17,False,,4.0,8.2,4.5,4.1,,Taken from DWNPLY,True
+UNQ_007,EJ's K17,Pistols,Pistolety,True,Klose K17,False,,4.0,8.5,4.5,3.8,,Next to EJ's body by railroad tracks in Manifest Canyon,True
+UNQ_008,Nite Raptor K17,Pistols,Pistolety,True,Klose K17,False,2050,4.0,4.9,8.0,4.1,17,Sold at Black Eagle in Balsero,True
+UNQ_009,Dumpster K17 MCD,Pistols,Pistolety,True,Klose K17 MCD,False,,4.0,7.1,3.7,4.5,,Gift from dumpster man,True
+UNQ_010,Stoner K17 MCD,Pistols,Pistolety,True,Klose K17 MCD,False,,,,,,,Room 115 nightstand at Big Day Motel north of Ambrosia,False
+UNQ_011,Brainwasher 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Brainwashing puzzle in President Russo's bunker (Tola Bay),True
+UNQ_012,Brian's 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Brian's garage in Hamlet (post-story),True
+UNQ_013,Deadringer 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Mobile home floor on south bank of Moreau River,True
+UNQ_014,Martha's 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Fireplace of Outlaw's Cabin in Moreau,True
+UNQ_015,Money Bag 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Mobile home couch on south bank of Moreau River,True
+UNQ_016,Monty's 1922,Pistols,Pistolety,True,Duke 1922,False,,5.5,8.0,4.8,4.6,,Photo room floor during Chapter 3 mission The Missing Link (Missable),True
+UNQ_017,Russo's 1922,Pistols,Pistolety,True,Duke 1922,False,,,,,,,President Russo's hidden bunker on Sharktooth Island,False
+UNQ_018,The Silver 1922,Pistols,Pistolety,True,Duke 1922,False,2210,5.5,5.1,8.1,4.6,8,Sold at Big Shots in Hamlet (Srebrny 1922),True
+UNQ_019,Black Eagle Import Kalinga,Pistols,Pistolety,True,Fairview Kalinga .50,False,,7.0,7.6,4.2,5.0,,Office safe at Black Eagle warehouse in Balsero,True
+UNQ_020,Convict Kalinga .50,Pistols,Pistolety,True,Fairview Kalinga .50,False,,7.0,7.4,4.2,5.0,,Collapsed tunnel beneath Escaped Prisoners barn near Leonida State Prison,True
+UNQ_021,Gil's Kalinga .50,Pistols,Pistolety,True,Fairview Kalinga .50,False,,7.0,7.9,4.3,5.0,,Gil's practice safe during Cartel Heist mission Safe Word (Missable),True
+UNQ_022,Cargo H&L .38,Revolvers,Rewolwery,True,Hawk & Little .38,False,,,,,,,Unique variant,False
+UNQ_023,Donnie's H&L .38,Revolvers,Rewolwery,True,Hawk & Little .38,False,,,,,,,Unique variant,False
+UNQ_024,Couch Potato Mustang .357,Revolvers,Rewolwery,True,Duke Mustang .357,False,,,,,,,Unique variant,False
+UNQ_025,Bae-Lux's W-10,Submachine Guns,Pistolety maszynowe,True,Wortham W-10,False,,4.2,,,,,Unique variant,True
+UNQ_026,Chromium W-10,Submachine Guns,Pistolety maszynowe,True,Wortham W-10,False,,4.2,,,,,Unique variant,True
+UNQ_027,Chronic Vatra,Submachine Guns,Pistolety maszynowe,True,BZI Vatra,False,,,,,,,Unique variant,False
+UNQ_028,Double Cross Vatra,Submachine Guns,Pistolety maszynowe,True,BZI Vatra,False,,,,,,,Unique variant,False
+UNQ_029,Conspiracist Type 9,Submachine Guns,Pistolety maszynowe,True,Zhang Wu Type 9,False,,4.2,,,,,Unique variant,True
+UNQ_030,Crabshack VF5,Submachine Guns,Pistolety maszynowe,True,Vom Feuer VF5,False,,,,,,,Unique variant,False
+UNQ_031,Dazzler DW-9,Submachine Guns,Pistolety maszynowe,True,Schlamm DW-9,False,,,,,,,Unique variant,False
+UNQ_032,Eris Fresh DSG,Submachine Guns,Pistolety maszynowe,True,Deever Tech DSG,False,,,,,,,Unique variant,False
+UNQ_033,Backdoor Hobo,Shotguns,Strzelby,True,Shrewsbury Hobo,False,2502,,,,,2,Unique variant,True
+UNQ_034,Basher Gorse 425,Shotguns,Strzelby,True,Fortune & Son Gorse 425,False,1790,7.5,4.1,5.9,2.0,5,Unique variant,True
+UNQ_035,San4San Gorse 425,Shotguns,Strzelby,True,Fortune & Son Gorse 425,False,,,,,,,Unique variant,False
+UNQ_036,Smuggler Gorse 425,Shotguns,Strzelby,True,Fortune & Son Gorse 425,False,,,,,,,Unique variant,False
+UNQ_037,Bruiser Super400,Shotguns,Strzelby,True,Girardi Super400,False,5930,,,,,7,Unique variant,True
+UNQ_038,CPD Moreland 850,Shotguns,Strzelby,True,Fortune & Son Moreland 850,False,,,,,,,Unique variant,False
+UNQ_039,Darknite Drifter,Shotguns,Strzelby,True,Shrewsbury Drifter,False,,,,,,,Unique variant,False
+UNQ_040,Dirty Drifter,Shotguns,Strzelby,True,Shrewsbury Drifter,False,,,,,,,Unique variant,False
+UNQ_041,Final Chapter KVGA-12,Shotguns,Strzelby,True,Kozlov KVGA-12,False,,,,,,,Unique variant,False
+UNQ_042,Final Chapter Shortstraw,Shotguns,Strzelby,True,Mason & Keen Shortstraw,False,,,,,,,Unique variant,False
+UNQ_043,Cockroach Xtreme 556,Assault Rifles,Karabiny szturmowe,True,Duke 556,False,,5.0,,,,40,"Sunrise Motel garage, Tequesta (Illegal Operation)",True
+UNQ_044,Cold War 556,Assault Rifles,Karabiny szturmowe,True,Duke 556,False,,5.0,,,,,"Bunker, Big Pine (Illegal Operation)",True
+UNQ_045,GRX 556,Assault Rifles,Karabiny szturmowe,True,Duke 556,False,,,,,,,Leonida Carrier Warehouse (Illegal Operation),False
+UNQ_046,Kolt & Associates 556,Assault Rifles,Karabiny szturmowe,True,Duke 556,False,,,,,,20,Stash House (Illegal Operation),False
+UNQ_047,Star Spangled 556,Assault Rifles,Karabiny szturmowe,True,Duke 556,False,3050,5.0,6.6,5.3,6.2,40,"Sold at Phil's Ammu-Nation, Southside (Amerykański 556)",True
+UNQ_048,Drug Mule KZ-59,Assault Rifles,Karabiny szturmowe,True,Kozlov KZ-59,False,,5.4,4.5,5.9,6.5,,Underwater beneath sunken ship off north coast of Riquezas Keys,True
+UNQ_049,La Polilla Negra KZ-59,Assault Rifles,Karabiny szturmowe,True,Kozlov KZ-59,False,,,,,,,Palmer Fishing Warehouse (Illegal Operation),False
+UNQ_050,Marabunta Grande KZ-59,Assault Rifles,Karabiny szturmowe,True,Kozlov KZ-59,False,,,,,,,Nova Auto Junkyard (Illegal Operation),False
+UNQ_051,Nightmare KZ-59,Assault Rifles,Karabiny szturmowe,True,Kozlov KZ-59,False,,,,,,,Janjak's Garage (Illegal Operation),False
+UNQ_052,Guardia Brothers FRA,Assault Rifles,Karabiny szturmowe,True,ADB FRA,False,,,,,,,Casa Guardia (Illegal Operation),False
+UNQ_053,Kingpin Heathen,Assault Rifles,Karabiny szturmowe,True,Hillinger Heathen,False,,,,,,20,Vespucci Mansion (Illegal Operation),False
+UNQ_054,Vice City Heathen,Assault Rifles,Karabiny szturmowe,True,Hillinger Heathen,False,5150,,,,,20,"Sold at Prestige Firearms (Ammu-Nation), Ocean Beach",True
+UNQ_055,La Polilla Negra VF-G1,Assault Rifles,Karabiny szturmowe,True,Vom Feuer VF-G1,False,,,,,,,Watson Bay Safehouse (Illegal Operation),False
+UNQ_056,Little Cuba Hind,Assault Rifles,Karabiny szturmowe,True,Kozlov Hind,False,3570,,,,,40,"Sold at Martez Empeños, Little Cuba",True
+UNQ_057,Black Eagle Import M306 TMR,Tactical Rifles,Karabiny taktyczne,True,Hillinger M306 TMR,False,,,,,,,"Black Eagle warehouse, Balsero (Lucia only)",False
+UNQ_058,Copperheads W-14,Tactical Rifles,Karabiny taktyczne,True,Wortham W-14,False,,,,,,,Unique variant,False
+UNQ_059,Cruel Huntsman's SM-69,Sniper Rifles,Karabiny snajperskie,True,Shrewsbury SM-69,False,,6.8,,,,,Unique variant,True
+UNQ_060,FIB SM-69,Sniper Rifles,Karabiny snajperskie,True,Shrewsbury SM-69,False,,6.8,,,,,Unique variant,True
+UNQ_061,Firebreak SM-69,Sniper Rifles,Karabiny snajperskie,True,Shrewsbury SM-69,False,,,,,,,Unique variant,False
+UNQ_062,Fincredible Laird 350,Sniper Rifles,Karabiny snajperskie,True,Fortune & Son Laird 350,False,,,,,,,Unique variant,False
+UNQ_063,Francisco's LMG 6,Machine Guns,Karabiny maszynowe,True,Goodwin LMG 6,False,,6.8,,,,,Unique variant,True
+UNQ_064,Bae-Luxe's Bat,Melee,Broń biała,True,Baseball Bat,False,,,,,,,Unique melee variant,False
+UNQ_065,Buntosaurus Bat,Melee,Broń biała,True,Baseball Bat,False,,,,,,,Unique melee variant,False
+UNQ_066,Candy Suxxx Bat,Melee,Broń biała,True,Baseball Bat,False,,,,,,,Unique melee variant,False
+UNQ_067,Cursed Knife,Melee,Broń biała,True,Knife,False,,,,,,,Unique melee variant,False
+UNQ_068,Donnie's Knife,Melee,Broń biała,True,Knife,False,,,,,,,Unique melee variant,False
+UNQ_069,Moreland 850 Watcher Pro,Shotguns,Strzelby,True,Fortune & Son Moreland 850,False,1470,7.5,4.4,5.0,2.5,8,Sold at Tactical Outlet Guns (Moreland 850 Obserwator Pro),True
+UNQ_070,AZ1200 Night Strike,Shotguns,Strzelby,True,Girardi AZ1200,False,4830,7.4,5.1,5.8,2.1,5,Sold at Black Eagle (AZ1200 Nocne Uderzenie),True
+UNQ_071,Iron & Oak WCR1,Revolvers,Rewolwery,True,Wortham WCR1,False,1260,2.2,4.1,8.8,4.7,5,Sold at Iron & Oak (WCR1 Iron & Oak),True
+UNQ_072,DW-9 Stunner,Submachine Guns,Pistolety maszynowe,True,Schlamm DW-9,False,3680,4.2,6.3,4.6,4.2,30,Sold at Iron & Oak (DW-9 Oszałamiający),True
+UNQ_073,ES9 Sandstorm,Pistols,Pistolety,True,Girardi ES9,False,1470,4.2,5.2,8.4,4.4,15,Sold at Big Shots (ES9 Burza Piaskowa),True
+UNQ_074,Mustang .357 Honky Tonk,Revolvers,Rewolwery,True,Duke Mustang .357,False,3780,5.7,5.0,7.2,5.9,6,Sold at Phil's Ammu-Nation (Mustang .357 Honky Tonk),True
+UNQ_075,Slow Ride H&L .38,Revolvers,Rewolwery,True,Hawk & Little .38,False,,2.5,5.3,8.2,4.9,6,Unique variant (H&L .38 Wolna Jazda),True

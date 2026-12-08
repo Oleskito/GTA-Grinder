@@ -1,1 +1,7757 @@
-[]
+[
+  {
+    "id": "WPN_001",
+    "slug": "wpn-001-scorpio-nipper-38",
+    "name": "Scorpio Nipper .38",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Scorpio Nipper .38",
+    "moddable": true,
+    "base_price_usd": 550,
+    "damage": 2.8,
+    "accuracy": 3.0,
+    "handling": 9.0,
+    "range": 3.0,
+    "mag_size": 8,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_002",
+    "slug": "wpn-002-girardi-es9",
+    "name": "Girardi ES9",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Girardi ES9",
+    "moddable": true,
+    "base_price_usd": 700,
+    "damage": 4.2,
+    "accuracy": 5.2,
+    "handling": 8.4,
+    "range": 4.4,
+    "mag_size": 15,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_003",
+    "slug": "wpn-003-klose-k17",
+    "name": "Klose K17",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Klose K17",
+    "moddable": true,
+    "base_price_usd": 975,
+    "damage": 4.0,
+    "accuracy": 4.2,
+    "handling": 8.5,
+    "range": 3.8,
+    "mag_size": 17,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_004",
+    "slug": "wpn-004-duke-1922",
+    "name": "Duke 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Duke 1922",
+    "moddable": true,
+    "base_price_usd": 1050,
+    "damage": 5.5,
+    "accuracy": 4.8,
+    "handling": 8.0,
+    "range": 4.6,
+    "mag_size": 8,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_005",
+    "slug": "wpn-005-girardi-es18",
+    "name": "Girardi ES18",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Girardi ES18",
+    "moddable": true,
+    "base_price_usd": 1550,
+    "damage": 4.2,
+    "accuracy": 4.4,
+    "handling": 8.2,
+    "range": 4.8,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_006",
+    "slug": "wpn-006-klose-k17-mcd",
+    "name": "Klose K17 MCD",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Klose K17 MCD",
+    "moddable": true,
+    "base_price_usd": 1700,
+    "damage": 4.0,
+    "accuracy": 3.2,
+    "handling": 7.7,
+    "range": 4.2,
+    "mag_size": 24,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_007",
+    "slug": "wpn-007-schlamm-drx",
+    "name": "Schlamm DRX",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Schlamm DRX",
+    "moddable": true,
+    "base_price_usd": 2100,
+    "damage": 4.0,
+    "accuracy": 4.2,
+    "handling": 8.2,
+    "range": 4.2,
+    "mag_size": 17,
+    "how_to_get": "Ammu-Nation (Prestige Firearms)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_008",
+    "slug": "wpn-008-fairview-kalinga-50",
+    "name": "Fairview Kalinga .50",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": false,
+    "base_weapon": "Fairview Kalinga .50",
+    "moddable": true,
+    "base_price_usd": 3100,
+    "damage": 7.0,
+    "accuracy": 4.0,
+    "handling": 7.8,
+    "range": 5.0,
+    "mag_size": 7,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_009",
+    "slug": "wpn-009-hawk-little-38",
+    "name": "Hawk & Little .38",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": false,
+    "base_weapon": "Hawk & Little .38",
+    "moddable": true,
+    "base_price_usd": 1075,
+    "damage": 2.5,
+    "accuracy": 5.0,
+    "handling": 8.6,
+    "range": 4.5,
+    "mag_size": 6,
+    "how_to_get": "Ammu-Nation (Martez Empeños)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Barrel, Optics",
+      "summary_pl": "Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_010",
+    "slug": "wpn-010-duke-mustang-357",
+    "name": "Duke Mustang .357",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": false,
+    "base_weapon": "Duke Mustang .357",
+    "moddable": true,
+    "base_price_usd": 1800,
+    "damage": 5.7,
+    "accuracy": 4.5,
+    "handling": 8.0,
+    "range": 5.5,
+    "mag_size": 6,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Barrel, Optics",
+      "summary_pl": "Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_011",
+    "slug": "wpn-011-hawk-little-morgan",
+    "name": "Hawk & Little Morgan",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": false,
+    "base_weapon": "Hawk & Little Morgan",
+    "moddable": true,
+    "base_price_usd": null,
+    "damage": 5.7,
+    "accuracy": 5.4,
+    "handling": 7.8,
+    "range": 6.0,
+    "mag_size": null,
+    "how_to_get": "Ultimate Edition reward (unlocked in Chapter 2 after Breakfast Run; customizable)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Available attachment slots pending verification",
+      "summary_pl": "Dostępne modyfikacje w trakcie weryfikacji",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_012",
+    "slug": "wpn-012-scorpio-akulus",
+    "name": "Scorpio Akulus",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": false,
+    "base_weapon": "Scorpio Akulus",
+    "moddable": true,
+    "base_price_usd": 3000,
+    "damage": 7.0,
+    "accuracy": 4.2,
+    "handling": 7.6,
+    "range": 6.0,
+    "mag_size": 6,
+    "how_to_get": "Ammu-Nation (Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Barrel, Optics",
+      "summary_pl": "Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_013",
+    "slug": "wpn-013-wortham-wcr1",
+    "name": "Wortham WCR1",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": false,
+    "base_weapon": "Wortham WCR1",
+    "moddable": true,
+    "base_price_usd": 600,
+    "damage": 2.2,
+    "accuracy": 3.8,
+    "handling": 9.0,
+    "range": 4.5,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Barrel",
+      "summary_pl": "Lufa",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_014",
+    "slug": "wpn-014-wortham-w-10",
+    "name": "Wortham W-10",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Wortham W-10",
+    "moddable": true,
+    "base_price_usd": 825,
+    "damage": 4.2,
+    "accuracy": 3.2,
+    "handling": 7.5,
+    "range": 3.5,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation (Big Shots)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_015",
+    "slug": "wpn-015-bzi-vatra",
+    "name": "BZI Vatra",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "BZI Vatra",
+    "moddable": true,
+    "base_price_usd": 1200,
+    "damage": 4.2,
+    "accuracy": 3.8,
+    "handling": 6.5,
+    "range": 4.0,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation (Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_016",
+    "slug": "wpn-016-vom-feuer-vf5",
+    "name": "Vom Feuer VF5",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Vom Feuer VF5",
+    "moddable": true,
+    "base_price_usd": 2325,
+    "damage": 4.2,
+    "accuracy": 5.0,
+    "handling": 6.7,
+    "range": 4.5,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_017",
+    "slug": "wpn-017-adb-pd-90",
+    "name": "ADB PD-90",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "ADB PD-90",
+    "moddable": true,
+    "base_price_usd": 3350,
+    "damage": 4.2,
+    "accuracy": 4.8,
+    "handling": 6.6,
+    "range": 4.2,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_018",
+    "slug": "wpn-018-deever-tech-dsg",
+    "name": "Deever Tech DSG",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Deever Tech DSG",
+    "moddable": true,
+    "base_price_usd": 1350,
+    "damage": 4.2,
+    "accuracy": 4.2,
+    "handling": 6.9,
+    "range": 4.0,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_019",
+    "slug": "wpn-019-schlamm-dw-9",
+    "name": "Schlamm DW-9",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Schlamm DW-9",
+    "moddable": true,
+    "base_price_usd": 1750,
+    "damage": 4.2,
+    "accuracy": 4.5,
+    "handling": 6.8,
+    "range": 4.0,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_020",
+    "slug": "wpn-020-vom-feuer-vf5c",
+    "name": "Vom Feuer VF5C",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Vom Feuer VF5C",
+    "moddable": true,
+    "base_price_usd": 2600,
+    "damage": 4.2,
+    "accuracy": 4.0,
+    "handling": 7.9,
+    "range": 4.0,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_021",
+    "slug": "wpn-021-zhang-wu-type-9",
+    "name": "Zhang Wu Type 9",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": false,
+    "base_weapon": "Zhang Wu Type 9",
+    "moddable": true,
+    "base_price_usd": 1100,
+    "damage": 4.2,
+    "accuracy": 3.8,
+    "handling": 7.8,
+    "range": 3.5,
+    "mag_size": 10,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_022",
+    "slug": "wpn-022-fortune-son-gorse-425",
+    "name": "Fortune & Son Gorse 425",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Fortune & Son Gorse 425",
+    "moddable": true,
+    "base_price_usd": 850,
+    "damage": 7.5,
+    "accuracy": 3.8,
+    "handling": 6.2,
+    "range": 2.0,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation (Big Shots)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Grip, Tactical, Muzzle, Optics, Stock",
+      "summary_pl": "Chwyt, Latarka / Laser, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_023",
+    "slug": "wpn-023-shrewsbury-drifter",
+    "name": "Shrewsbury Drifter",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Shrewsbury Drifter",
+    "moddable": true,
+    "base_price_usd": 1150,
+    "damage": 8.0,
+    "accuracy": 4.1,
+    "handling": 5.0,
+    "range": 2.5,
+    "mag_size": 2,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Optics",
+      "summary_pl": "Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_024",
+    "slug": "wpn-024-shrewsbury-hobo",
+    "name": "Shrewsbury Hobo",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Shrewsbury Hobo",
+    "moddable": true,
+    "base_price_usd": 1325,
+    "damage": 8.0,
+    "accuracy": 3.6,
+    "handling": 6.4,
+    "range": 2.0,
+    "mag_size": 2,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Optics",
+      "summary_pl": "Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_025",
+    "slug": "wpn-025-mason-keen-longshot",
+    "name": "Mason & Keen Longshot",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Mason & Keen Longshot",
+    "moddable": true,
+    "base_price_usd": 1425,
+    "damage": 8.0,
+    "accuracy": 4.1,
+    "handling": 5.0,
+    "range": 2.5,
+    "mag_size": 2,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 3,
+      "slots_verified": true,
+      "summary_en": "Muzzle, Optics, Stock",
+      "summary_pl": "Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_026",
+    "slug": "wpn-026-girardi-verro",
+    "name": "Girardi Verro",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Girardi Verro",
+    "moddable": true,
+    "base_price_usd": 2700,
+    "damage": 7.4,
+    "accuracy": 3.9,
+    "handling": 6.5,
+    "range": 2.0,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation (Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Tactical, Muzzle, Optics, Stock",
+      "summary_pl": "Latarka / Laser, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_027",
+    "slug": "wpn-027-girardi-super400",
+    "name": "Girardi Super400",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Girardi Super400",
+    "moddable": true,
+    "base_price_usd": 2825,
+    "damage": 7.4,
+    "accuracy": 4.2,
+    "handling": 5.3,
+    "range": 2.5,
+    "mag_size": 7,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Grip, Tactical, Muzzle, Optics, Stock",
+      "summary_pl": "Chwyt, Latarka / Laser, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_028",
+    "slug": "wpn-028-goodwin-comshot-12",
+    "name": "Goodwin Comshot 12",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Goodwin Comshot 12",
+    "moddable": true,
+    "base_price_usd": 3825,
+    "damage": 7.7,
+    "accuracy": 4.2,
+    "handling": 4.0,
+    "range": 2.5,
+    "mag_size": 7,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 3,
+      "slots_verified": true,
+      "summary_en": "Tactical, Muzzle, Optics",
+      "summary_pl": "Latarka / Laser, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_029",
+    "slug": "wpn-029-fortune-son-moreland-850",
+    "name": "Fortune & Son Moreland 850",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Fortune & Son Moreland 850",
+    "moddable": true,
+    "base_price_usd": 700,
+    "damage": 7.5,
+    "accuracy": 4.2,
+    "handling": 5.6,
+    "range": 2.5,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_030",
+    "slug": "wpn-030-girardi-az1200",
+    "name": "Girardi AZ1200",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Girardi AZ1200",
+    "moddable": true,
+    "base_price_usd": 2300,
+    "damage": 7.4,
+    "accuracy": 4.5,
+    "handling": 5.8,
+    "range": 2.5,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Tactical, Muzzle, Optics, Stock",
+      "summary_pl": "Latarka / Laser, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_031",
+    "slug": "wpn-031-kozlov-kvga-12",
+    "name": "Kozlov KVGA-12",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Kozlov KVGA-12",
+    "moddable": true,
+    "base_price_usd": 3650,
+    "damage": 7.2,
+    "accuracy": 4.5,
+    "handling": 5.1,
+    "range": 2.5,
+    "mag_size": 8,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_032",
+    "slug": "wpn-032-mason-keen-shortstraw",
+    "name": "Mason & Keen Shortstraw",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": false,
+    "base_weapon": "Mason & Keen Shortstraw",
+    "moddable": true,
+    "base_price_usd": null,
+    "damage": 8.0,
+    "accuracy": 3.6,
+    "handling": 6.4,
+    "range": 2.0,
+    "mag_size": 2,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Optics",
+      "summary_pl": "Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_033",
+    "slug": "wpn-033-kozlov-kz-59",
+    "name": "Kozlov KZ-59",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "Kozlov KZ-59",
+    "moddable": true,
+    "base_price_usd": 1250,
+    "damage": 5.4,
+    "accuracy": 5.2,
+    "handling": 5.2,
+    "range": 6.5,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation (Big Shots)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_034",
+    "slug": "wpn-034-duke-556",
+    "name": "Duke 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "Duke 556",
+    "moddable": true,
+    "base_price_usd": 1450,
+    "damage": 5.0,
+    "accuracy": 6.0,
+    "handling": 5.8,
+    "range": 6.2,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_035",
+    "slug": "wpn-035-kozlov-hind",
+    "name": "Kozlov Hind",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "Kozlov Hind",
+    "moddable": true,
+    "base_price_usd": 1700,
+    "damage": 5.4,
+    "accuracy": 3.5,
+    "handling": 7.1,
+    "range": 4.5,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 3,
+      "slots_verified": true,
+      "summary_en": "Magazine, Muzzle, Optics",
+      "summary_pl": "Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_036",
+    "slug": "wpn-036-adb-fra",
+    "name": "ADB FRA",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "ADB FRA",
+    "moddable": true,
+    "base_price_usd": 2900,
+    "damage": 5.8,
+    "accuracy": 5.0,
+    "handling": 5.3,
+    "range": 6.9,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_037",
+    "slug": "wpn-037-vom-feuer-vf-g1",
+    "name": "Vom Feuer VF-G1",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "Vom Feuer VF-G1",
+    "moddable": true,
+    "base_price_usd": 3700,
+    "damage": 5.0,
+    "accuracy": 6.2,
+    "handling": 5.8,
+    "range": 6.5,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation (Expanded stores)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_038",
+    "slug": "wpn-038-hillinger-heathen",
+    "name": "Hillinger Heathen",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": false,
+    "base_weapon": "Hillinger Heathen",
+    "moddable": true,
+    "base_price_usd": 2450,
+    "damage": 5.0,
+    "accuracy": 6.2,
+    "handling": 5.8,
+    "range": 6.2,
+    "mag_size": 30,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_039",
+    "slug": "wpn-039-hawk-little-mediator",
+    "name": "Hawk & Little Mediator",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": false,
+    "base_weapon": "Hawk & Little Mediator",
+    "moddable": true,
+    "base_price_usd": 900,
+    "damage": 4.8,
+    "accuracy": 7.8,
+    "handling": 5.6,
+    "range": 7.0,
+    "mag_size": 17,
+    "how_to_get": "Ammu-Nation (Martez Empeños)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_040",
+    "slug": "wpn-040-wortham-w-14",
+    "name": "Wortham W-14",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": false,
+    "base_weapon": "Wortham W-14",
+    "moddable": true,
+    "base_price_usd": 1400,
+    "damage": 5.8,
+    "accuracy": 7.5,
+    "handling": 5.2,
+    "range": 7.2,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_041",
+    "slug": "wpn-041-hillinger-m306",
+    "name": "Hillinger M306",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": false,
+    "base_weapon": "Hillinger M306",
+    "moddable": true,
+    "base_price_usd": 2375,
+    "damage": 6.2,
+    "accuracy": 7.5,
+    "handling": 4.8,
+    "range": 7.5,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_042",
+    "slug": "wpn-042-hillinger-m306-tmr",
+    "name": "Hillinger M306 TMR",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": false,
+    "base_weapon": "Hillinger M306 TMR",
+    "moddable": true,
+    "base_price_usd": 2550,
+    "damage": 6.2,
+    "accuracy": 7.8,
+    "handling": 5.5,
+    "range": 7.5,
+    "mag_size": 20,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 6,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_043",
+    "slug": "wpn-043-wortham-w-22",
+    "name": "Wortham W-22",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": false,
+    "base_weapon": "Wortham W-22",
+    "moddable": true,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation (Hunting inventory only — e.g. Guns Aplenty! / Rusty Willis Jr. Hunting Supplies)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Available attachment slots pending verification",
+      "summary_pl": "Dostępne modyfikacje w trakcie weryfikacji",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_044",
+    "slug": "wpn-044-fortune-son-laird-350",
+    "name": "Fortune & Son Laird 350",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": false,
+    "base_weapon": "Fortune & Son Laird 350",
+    "moddable": true,
+    "base_price_usd": 950,
+    "damage": 6.5,
+    "accuracy": 8.8,
+    "handling": 3.6,
+    "range": 8.4,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation (Chuck's Tackle & Shot)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_045",
+    "slug": "wpn-045-shrewsbury-sm-69",
+    "name": "Shrewsbury SM-69",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": false,
+    "base_weapon": "Shrewsbury SM-69",
+    "moddable": true,
+    "base_price_usd": 1850,
+    "damage": 6.8,
+    "accuracy": 8.4,
+    "handling": 3.1,
+    "range": 8.4,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation (Expanded stores)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 5,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_046",
+    "slug": "wpn-046-shrewsbury-sms-01",
+    "name": "Shrewsbury SMS-01",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": false,
+    "base_weapon": "Shrewsbury SMS-01",
+    "moddable": true,
+    "base_price_usd": 2150,
+    "damage": 6.8,
+    "accuracy": 8.6,
+    "handling": 3.3,
+    "range": 8.4,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation (After Bret Vogel hunting quest #9)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_047",
+    "slug": "wpn-047-fairview-ff-sr",
+    "name": "Fairview FF-SR",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": false,
+    "base_weapon": "Fairview FF-SR",
+    "moddable": true,
+    "base_price_usd": 2950,
+    "damage": 8.0,
+    "accuracy": 8.3,
+    "handling": 2.9,
+    "range": 8.4,
+    "mag_size": 10,
+    "how_to_get": "Ammu-Nation (Expanded stores)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Barrel, Magazine, Muzzle, Optics",
+      "summary_pl": "Lufa, Magazynek, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_048",
+    "slug": "wpn-048-fairview-ff-50",
+    "name": "Fairview FF-50",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": false,
+    "base_weapon": "Fairview FF-50",
+    "moddable": true,
+    "base_price_usd": 3975,
+    "damage": 8.5,
+    "accuracy": 7.8,
+    "handling": 2.5,
+    "range": 8.5,
+    "mag_size": 5,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 3,
+      "slots_verified": true,
+      "summary_en": "Grip, Muzzle, Optics",
+      "summary_pl": "Chwyt, Tłumik / Wylot, Celownik",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_049",
+    "slug": "wpn-049-adb-m350",
+    "name": "ADB M350",
+    "category_en": "Machine Guns",
+    "category_pl": "Karabiny maszynowe",
+    "is_unique": false,
+    "base_weapon": "ADB M350",
+    "moddable": true,
+    "base_price_usd": 10000,
+    "damage": 6.5,
+    "accuracy": 3.0,
+    "handling": 3.2,
+    "range": 6.2,
+    "mag_size": 100,
+    "how_to_get": "Ammu-Nation (Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 7,
+      "slots_verified": true,
+      "summary_en": "Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",
+      "summary_pl": "Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": true,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_050",
+    "slug": "wpn-050-goodwin-lmg-6",
+    "name": "Goodwin LMG 6",
+    "category_en": "Machine Guns",
+    "category_pl": "Karabiny maszynowe",
+    "is_unique": false,
+    "base_weapon": "Goodwin LMG 6",
+    "moddable": true,
+    "base_price_usd": null,
+    "damage": 6.8,
+    "accuracy": 2.8,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation (Expanded stores — story progression unlock)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Available attachment slots pending verification",
+      "summary_pl": "Dostępne modyfikacje w trakcie weryfikacji",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_051",
+    "slug": "wpn-051-hillinger-boomer",
+    "name": "Hillinger Boomer",
+    "category_en": "Launchers",
+    "category_pl": "Wyrzutnie",
+    "is_unique": false,
+    "base_weapon": "Hillinger Boomer",
+    "moddable": true,
+    "base_price_usd": 12000,
+    "damage": 9.2,
+    "accuracy": 5.0,
+    "handling": 6.0,
+    "range": 4.0,
+    "mag_size": 1,
+    "how_to_get": "Ammu-Nation (Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Stock",
+      "summary_pl": "Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_052",
+    "slug": "wpn-052-deever-tech-glr40",
+    "name": "Deever Tech GLR40",
+    "category_en": "Launchers",
+    "category_pl": "Wyrzutnie",
+    "is_unique": false,
+    "base_weapon": "Deever Tech GLR40",
+    "moddable": true,
+    "base_price_usd": 15500,
+    "damage": 9.2,
+    "accuracy": 6.0,
+    "handling": 5.0,
+    "range": 4.0,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation (Expanded stores — story progression unlock)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Available attachment slots pending verification",
+      "summary_pl": "Dostępne modyfikacje w trakcie weryfikacji",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_053",
+    "slug": "wpn-053-hauners-h-at",
+    "name": "Hauners H-AT",
+    "category_en": "Launchers",
+    "category_pl": "Wyrzutnie",
+    "is_unique": false,
+    "base_weapon": "Hauners H-AT",
+    "moddable": true,
+    "base_price_usd": 16000,
+    "damage": 9.6,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation (Expanded stores — story progression unlock)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "modifiable",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Available attachment slots pending verification",
+      "summary_pl": "Dostępne modyfikacje w trakcie weryfikacji",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_054",
+    "slug": "wpn-054-baseball-bat",
+    "name": "Baseball Bat",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Baseball Bat",
+    "moddable": false,
+    "base_price_usd": 160,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation / World pickup",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_055",
+    "slug": "wpn-055-baton",
+    "name": "Baton",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Baton",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation / Police",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_056",
+    "slug": "wpn-056-brass-knuckles",
+    "name": "Brass Knuckles",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Brass Knuckles",
+    "moddable": false,
+    "base_price_usd": 95,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_057",
+    "slug": "wpn-057-bushcraft-knife",
+    "name": "Bushcraft Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Bushcraft Knife",
+    "moddable": false,
+    "base_price_usd": 230,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_058",
+    "slug": "wpn-058-combat-knife",
+    "name": "Combat Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Combat Knife",
+    "moddable": false,
+    "base_price_usd": 285,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_059",
+    "slug": "wpn-059-crowbar",
+    "name": "Crowbar",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Crowbar",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation / World pickup",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_060",
+    "slug": "wpn-060-diving-knife",
+    "name": "Diving Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Diving Knife",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_061",
+    "slug": "wpn-061-edc-knife",
+    "name": "EDC Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "EDC Knife",
+    "moddable": false,
+    "base_price_usd": 275,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_062",
+    "slug": "wpn-062-explorer-s-knife",
+    "name": "Explorer's Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": false,
+    "base_weapon": "Explorer's Knife",
+    "moddable": false,
+    "base_price_usd": 125,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_063",
+    "slug": "wpn-063-frag-grenade",
+    "name": "Frag Grenade",
+    "category_en": "Explosives",
+    "category_pl": "Materiały wybuchowe",
+    "is_unique": false,
+    "base_weapon": "Frag Grenade",
+    "moddable": false,
+    "base_price_usd": 140,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_064",
+    "slug": "wpn-064-flash-grenade",
+    "name": "Flash Grenade",
+    "category_en": "Explosives",
+    "category_pl": "Materiały wybuchowe",
+    "is_unique": false,
+    "base_weapon": "Flash Grenade",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "World pickup / Tactical & police loot (not sold in Ammu-Nation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_065",
+    "slug": "wpn-065-molotov",
+    "name": "Molotov",
+    "category_en": "Explosives",
+    "category_pl": "Materiały wybuchowe",
+    "is_unique": false,
+    "base_weapon": "Molotov",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "World pickup / Gang bases & hideouts (not sold in Ammu-Nation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "WPN_066",
+    "slug": "wpn-066-sticky-bomb",
+    "name": "Sticky Bomb",
+    "category_en": "Explosives",
+    "category_pl": "Materiały wybuchowe",
+    "is_unique": false,
+    "base_weapon": "Sticky Bomb",
+    "moddable": false,
+    "base_price_usd": 185,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Ammu-Nation",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "not_moddable",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Not customizable (melee / explosive)",
+      "summary_pl": "Brak modyfikacji (broń biała / wybuchowa)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_001",
+    "slug": "unq-001-assassin-nipper-38",
+    "name": "Assassin Nipper .38",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Scorpio Nipper .38",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 2.8,
+    "accuracy": 8.7,
+    "handling": 3.5,
+    "range": 2.7,
+    "mag_size": null,
+    "how_to_get": "Shipwreck floor hatch in southeast Permit Keys near Mile Zero Air Station",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_002",
+    "slug": "unq-002-low-point-nipper-38",
+    "name": "Low Point Nipper .38",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Scorpio Nipper .38",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 2.8,
+    "accuracy": 8.7,
+    "handling": 3.5,
+    "range": 2.7,
+    "mag_size": null,
+    "how_to_get": "Rooftop AC units of payday loan store in Little Cuba",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_003",
+    "slug": "unq-003-mahi-nipper-38",
+    "name": "Mahi Nipper .38",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Scorpio Nipper .38",
+    "moddable": false,
+    "base_price_usd": 1160,
+    "damage": 2.8,
+    "accuracy": 8.7,
+    "handling": 3.5,
+    "range": 2.7,
+    "mag_size": null,
+    "how_to_get": "Sold at Chuck's Tackle & Shot in Key Lento after Gear Up",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_004",
+    "slug": "unq-004-duval-signature-es9",
+    "name": "Duval Signature ES9",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Girardi ES9",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.2,
+    "accuracy": 8.2,
+    "handling": 5.5,
+    "range": 4.7,
+    "mag_size": null,
+    "how_to_get": "Ultimate Edition exclusive (Jason locker in Chapter 1)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_005",
+    "slug": "unq-005-caminos-signature-k17",
+    "name": "Caminos Signature K17",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.0,
+    "accuracy": 8.5,
+    "handling": 4.2,
+    "range": 3.8,
+    "mag_size": null,
+    "how_to_get": "Ultimate Edition exclusive (Lucia locker in Chapter 2)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_006",
+    "slug": "unq-006-dwnply-s-k17",
+    "name": "DWNPLY's K17",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.0,
+    "accuracy": 8.2,
+    "handling": 4.5,
+    "range": 4.1,
+    "mag_size": null,
+    "how_to_get": "Taken from DWNPLY",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_007",
+    "slug": "unq-007-ej-s-k17",
+    "name": "EJ's K17",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.0,
+    "accuracy": 8.5,
+    "handling": 4.5,
+    "range": 3.8,
+    "mag_size": null,
+    "how_to_get": "Next to EJ's body by railroad tracks in Manifest Canyon",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_008",
+    "slug": "unq-008-nite-raptor-k17",
+    "name": "Nite Raptor K17",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17",
+    "moddable": false,
+    "base_price_usd": 2050,
+    "damage": 4.0,
+    "accuracy": 4.9,
+    "handling": 8.0,
+    "range": 4.1,
+    "mag_size": 17,
+    "how_to_get": "Sold at Black Eagle in Balsero",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel, Optics",
+      "summary_pl": "Fabryczny preset: Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_009",
+    "slug": "unq-009-dumpster-k17-mcd",
+    "name": "Dumpster K17 MCD",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17 MCD",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.0,
+    "accuracy": 7.1,
+    "handling": 3.7,
+    "range": 4.5,
+    "mag_size": null,
+    "how_to_get": "Gift from dumpster man",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_010",
+    "slug": "unq-010-stoner-k17-mcd",
+    "name": "Stoner K17 MCD",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Klose K17 MCD",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Room 115 nightstand at Big Day Motel north of Ambrosia",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_011",
+    "slug": "unq-011-brainwasher-1922",
+    "name": "Brainwasher 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Brainwashing puzzle in President Russo's bunker (Tola Bay)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_012",
+    "slug": "unq-012-brian-s-1922",
+    "name": "Brian's 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Brian's garage in Hamlet (post-story)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_013",
+    "slug": "unq-013-deadringer-1922",
+    "name": "Deadringer 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Mobile home floor on south bank of Moreau River",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_014",
+    "slug": "unq-014-martha-s-1922",
+    "name": "Martha's 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Fireplace of Outlaw's Cabin in Moreau",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_015",
+    "slug": "unq-015-money-bag-1922",
+    "name": "Money Bag 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Mobile home couch on south bank of Moreau River",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_016",
+    "slug": "unq-016-monty-s-1922",
+    "name": "Monty's 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.5,
+    "accuracy": 8.0,
+    "handling": 4.8,
+    "range": 4.6,
+    "mag_size": null,
+    "how_to_get": "Photo room floor during Chapter 3 mission The Missing Link (Missable)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_017",
+    "slug": "unq-017-russo-s-1922",
+    "name": "Russo's 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "President Russo's hidden bunker on Sharktooth Island",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_018",
+    "slug": "unq-018-the-silver-1922",
+    "name": "The Silver 1922",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Duke 1922",
+    "moddable": false,
+    "base_price_usd": 2210,
+    "damage": 5.5,
+    "accuracy": 5.1,
+    "handling": 8.1,
+    "range": 4.6,
+    "mag_size": 8,
+    "how_to_get": "Sold at Big Shots in Hamlet (Srebrny 1922)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset (cosmetic/internal only)",
+      "summary_pl": "Fabryczny preset (bez dodatkowych slotów)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_019",
+    "slug": "unq-019-black-eagle-import-kalinga",
+    "name": "Black Eagle Import Kalinga",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Fairview Kalinga .50",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 7.0,
+    "accuracy": 7.6,
+    "handling": 4.2,
+    "range": 5.0,
+    "mag_size": null,
+    "how_to_get": "Office safe at Black Eagle warehouse in Balsero",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_020",
+    "slug": "unq-020-convict-kalinga-50",
+    "name": "Convict Kalinga .50",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Fairview Kalinga .50",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 7.0,
+    "accuracy": 7.4,
+    "handling": 4.2,
+    "range": 5.0,
+    "mag_size": null,
+    "how_to_get": "Collapsed tunnel beneath Escaped Prisoners barn near Leonida State Prison",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_021",
+    "slug": "unq-021-gil-s-kalinga-50",
+    "name": "Gil's Kalinga .50",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Fairview Kalinga .50",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 7.0,
+    "accuracy": 7.9,
+    "handling": 4.3,
+    "range": 5.0,
+    "mag_size": null,
+    "how_to_get": "Gil's practice safe during Cartel Heist mission Safe Word (Missable)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_022",
+    "slug": "unq-022-cargo-h-l-38",
+    "name": "Cargo H&L .38",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Hawk & Little .38",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_023",
+    "slug": "unq-023-donnie-s-h-l-38",
+    "name": "Donnie's H&L .38",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Hawk & Little .38",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_024",
+    "slug": "unq-024-couch-potato-mustang-357",
+    "name": "Couch Potato Mustang .357",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Duke Mustang .357",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_025",
+    "slug": "unq-025-bae-lux-s-w-10",
+    "name": "Bae-Lux's W-10",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Wortham W-10",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.2,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_026",
+    "slug": "unq-026-chromium-w-10",
+    "name": "Chromium W-10",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Wortham W-10",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.2,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_027",
+    "slug": "unq-027-chronic-vatra",
+    "name": "Chronic Vatra",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "BZI Vatra",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_028",
+    "slug": "unq-028-double-cross-vatra",
+    "name": "Double Cross Vatra",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "BZI Vatra",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_029",
+    "slug": "unq-029-conspiracist-type-9",
+    "name": "Conspiracist Type 9",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Zhang Wu Type 9",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 4.2,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_030",
+    "slug": "unq-030-crabshack-vf5",
+    "name": "Crabshack VF5",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Vom Feuer VF5",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_031",
+    "slug": "unq-031-dazzler-dw-9",
+    "name": "Dazzler DW-9",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Schlamm DW-9",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_032",
+    "slug": "unq-032-eris-fresh-dsg",
+    "name": "Eris Fresh DSG",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Deever Tech DSG",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_033",
+    "slug": "unq-033-backdoor-hobo",
+    "name": "Backdoor Hobo",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury Hobo",
+    "moddable": false,
+    "base_price_usd": 2502,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 2,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_034",
+    "slug": "unq-034-basher-gorse-425",
+    "name": "Basher Gorse 425",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Gorse 425",
+    "moddable": false,
+    "base_price_usd": 1790,
+    "damage": 7.5,
+    "accuracy": 4.1,
+    "handling": 5.9,
+    "range": 2.0,
+    "mag_size": 5,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_035",
+    "slug": "unq-035-san4san-gorse-425",
+    "name": "San4San Gorse 425",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Gorse 425",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_036",
+    "slug": "unq-036-smuggler-gorse-425",
+    "name": "Smuggler Gorse 425",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Gorse 425",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_037",
+    "slug": "unq-037-bruiser-super400",
+    "name": "Bruiser Super400",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Girardi Super400",
+    "moddable": false,
+    "base_price_usd": 5930,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 7,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_038",
+    "slug": "unq-038-cpd-moreland-850",
+    "name": "CPD Moreland 850",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Moreland 850",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_039",
+    "slug": "unq-039-darknite-drifter",
+    "name": "Darknite Drifter",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury Drifter",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_040",
+    "slug": "unq-040-dirty-drifter",
+    "name": "Dirty Drifter",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury Drifter",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_041",
+    "slug": "unq-041-final-chapter-kvga-12",
+    "name": "Final Chapter KVGA-12",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Kozlov KVGA-12",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_042",
+    "slug": "unq-042-final-chapter-shortstraw",
+    "name": "Final Chapter Shortstraw",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Mason & Keen Shortstraw",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_043",
+    "slug": "unq-043-cockroach-xtreme-556",
+    "name": "Cockroach Xtreme 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Duke 556",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.0,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 40,
+    "how_to_get": "Sunrise Motel garage, Tequesta (Illegal Operation)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_044",
+    "slug": "unq-044-cold-war-556",
+    "name": "Cold War 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Duke 556",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.0,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Bunker, Big Pine (Illegal Operation)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_045",
+    "slug": "unq-045-grx-556",
+    "name": "GRX 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Duke 556",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Leonida Carrier Warehouse (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_046",
+    "slug": "unq-046-kolt-associates-556",
+    "name": "Kolt & Associates 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Duke 556",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 20,
+    "how_to_get": "Stash House (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_047",
+    "slug": "unq-047-star-spangled-556",
+    "name": "Star Spangled 556",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Duke 556",
+    "moddable": false,
+    "base_price_usd": 3050,
+    "damage": 5.0,
+    "accuracy": 6.6,
+    "handling": 5.3,
+    "range": 6.2,
+    "mag_size": 40,
+    "how_to_get": "Sold at Phil's Ammu-Nation, Southside (Amerykański 556)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Magazine",
+      "summary_pl": "Fabryczny preset: Magazynek",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_048",
+    "slug": "unq-048-drug-mule-kz-59",
+    "name": "Drug Mule KZ-59",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Kozlov KZ-59",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 5.4,
+    "accuracy": 4.5,
+    "handling": 5.9,
+    "range": 6.5,
+    "mag_size": null,
+    "how_to_get": "Underwater beneath sunken ship off north coast of Riquezas Keys",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_049",
+    "slug": "unq-049-la-polilla-negra-kz-59",
+    "name": "La Polilla Negra KZ-59",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Kozlov KZ-59",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Palmer Fishing Warehouse (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_050",
+    "slug": "unq-050-marabunta-grande-kz-59",
+    "name": "Marabunta Grande KZ-59",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Kozlov KZ-59",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Nova Auto Junkyard (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_051",
+    "slug": "unq-051-nightmare-kz-59",
+    "name": "Nightmare KZ-59",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Kozlov KZ-59",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Janjak's Garage (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_052",
+    "slug": "unq-052-guardia-brothers-fra",
+    "name": "Guardia Brothers FRA",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "ADB FRA",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Casa Guardia (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_053",
+    "slug": "unq-053-kingpin-heathen",
+    "name": "Kingpin Heathen",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Hillinger Heathen",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 20,
+    "how_to_get": "Vespucci Mansion (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_054",
+    "slug": "unq-054-vice-city-heathen",
+    "name": "Vice City Heathen",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Hillinger Heathen",
+    "moddable": false,
+    "base_price_usd": 5150,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 20,
+    "how_to_get": "Sold at Prestige Firearms (Ammu-Nation), Ocean Beach",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_055",
+    "slug": "unq-055-la-polilla-negra-vf-g1",
+    "name": "La Polilla Negra VF-G1",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Vom Feuer VF-G1",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Watson Bay Safehouse (Illegal Operation)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_056",
+    "slug": "unq-056-little-cuba-hind",
+    "name": "Little Cuba Hind",
+    "category_en": "Assault Rifles",
+    "category_pl": "Karabiny szturmowe",
+    "is_unique": true,
+    "base_weapon": "Kozlov Hind",
+    "moddable": false,
+    "base_price_usd": 3570,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": 40,
+    "how_to_get": "Sold at Martez Empeños, Little Cuba",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_057",
+    "slug": "unq-057-black-eagle-import-m306-tmr",
+    "name": "Black Eagle Import M306 TMR",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": true,
+    "base_weapon": "Hillinger M306 TMR",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Black Eagle warehouse, Balsero (Lucia only)",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_058",
+    "slug": "unq-058-copperheads-w-14",
+    "name": "Copperheads W-14",
+    "category_en": "Tactical Rifles",
+    "category_pl": "Karabiny taktyczne",
+    "is_unique": true,
+    "base_weapon": "Wortham W-14",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_059",
+    "slug": "unq-059-cruel-huntsman-s-sm-69",
+    "name": "Cruel Huntsman's SM-69",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury SM-69",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 6.8,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_060",
+    "slug": "unq-060-fib-sm-69",
+    "name": "FIB SM-69",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury SM-69",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 6.8,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_061",
+    "slug": "unq-061-firebreak-sm-69",
+    "name": "Firebreak SM-69",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": true,
+    "base_weapon": "Shrewsbury SM-69",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_062",
+    "slug": "unq-062-fincredible-laird-350",
+    "name": "Fincredible Laird 350",
+    "category_en": "Sniper Rifles",
+    "category_pl": "Karabiny snajperskie",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Laird 350",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_063",
+    "slug": "unq-063-francisco-s-lmg-6",
+    "name": "Francisco's LMG 6",
+    "category_en": "Machine Guns",
+    "category_pl": "Karabiny maszynowe",
+    "is_unique": true,
+    "base_weapon": "Goodwin LMG 6",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 6.8,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique variant",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_064",
+    "slug": "unq-064-bae-luxe-s-bat",
+    "name": "Bae-Luxe's Bat",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": true,
+    "base_weapon": "Baseball Bat",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique melee variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_065",
+    "slug": "unq-065-buntosaurus-bat",
+    "name": "Buntosaurus Bat",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": true,
+    "base_weapon": "Baseball Bat",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique melee variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_066",
+    "slug": "unq-066-candy-suxxx-bat",
+    "name": "Candy Suxxx Bat",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": true,
+    "base_weapon": "Baseball Bat",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique melee variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_067",
+    "slug": "unq-067-cursed-knife",
+    "name": "Cursed Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": true,
+    "base_weapon": "Knife",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique melee variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_068",
+    "slug": "unq-068-donnie-s-knife",
+    "name": "Donnie's Knife",
+    "category_en": "Melee",
+    "category_pl": "Broń biała",
+    "is_unique": true,
+    "base_weapon": "Knife",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": null,
+    "accuracy": null,
+    "handling": null,
+    "range": null,
+    "mag_size": null,
+    "how_to_get": "Unique melee variant",
+    "stats_verified": false,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": null,
+      "slots_verified": false,
+      "summary_en": "Unique variant (cannot be modified in Ammu-Nation)",
+      "summary_pl": "Wariant unikatowy (nie można modyfikować w Ammu-Nation)",
+      "slots": {
+        "barrel": {
+          "available": null,
+          "options": []
+        },
+        "grip": {
+          "available": null,
+          "options": []
+        },
+        "tactical": {
+          "available": null,
+          "options": []
+        },
+        "magazine": {
+          "available": null,
+          "options": []
+        },
+        "muzzle": {
+          "available": null,
+          "options": []
+        },
+        "optics": {
+          "available": null,
+          "options": []
+        },
+        "stock": {
+          "available": null,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_069",
+    "slug": "unq-069-moreland-850-watcher-pro",
+    "name": "Moreland 850 Watcher Pro",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Fortune & Son Moreland 850",
+    "moddable": false,
+    "base_price_usd": 1470,
+    "damage": 7.5,
+    "accuracy": 4.4,
+    "handling": 5.0,
+    "range": 2.5,
+    "mag_size": 8,
+    "how_to_get": "Sold at Tactical Outlet Guns (Moreland 850 Obserwator Pro)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Tactical, Magazine, Optics, Stock",
+      "summary_pl": "Fabryczny preset: Latarka / Laser, Magazynek, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": true,
+          "options": []
+        },
+        "magazine": {
+          "available": true,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_070",
+    "slug": "unq-070-az1200-night-strike",
+    "name": "AZ1200 Night Strike",
+    "category_en": "Shotguns",
+    "category_pl": "Strzelby",
+    "is_unique": true,
+    "base_weapon": "Girardi AZ1200",
+    "moddable": false,
+    "base_price_usd": 4830,
+    "damage": 7.4,
+    "accuracy": 5.1,
+    "handling": 5.8,
+    "range": 2.1,
+    "mag_size": 5,
+    "how_to_get": "Sold at Black Eagle (AZ1200 Nocne Uderzenie)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel, Optics",
+      "summary_pl": "Fabryczny preset: Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_071",
+    "slug": "unq-071-iron-oak-wcr1",
+    "name": "Iron & Oak WCR1",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Wortham WCR1",
+    "moddable": false,
+    "base_price_usd": 1260,
+    "damage": 2.2,
+    "accuracy": 4.1,
+    "handling": 8.8,
+    "range": 4.7,
+    "mag_size": 5,
+    "how_to_get": "Sold at Iron & Oak (WCR1 Iron & Oak)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel",
+      "summary_pl": "Fabryczny preset: Lufa",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_072",
+    "slug": "unq-072-dw-9-stunner",
+    "name": "DW-9 Stunner",
+    "category_en": "Submachine Guns",
+    "category_pl": "Pistolety maszynowe",
+    "is_unique": true,
+    "base_weapon": "Schlamm DW-9",
+    "moddable": false,
+    "base_price_usd": 3680,
+    "damage": 4.2,
+    "accuracy": 6.3,
+    "handling": 4.6,
+    "range": 4.2,
+    "mag_size": 30,
+    "how_to_get": "Sold at Iron & Oak (DW-9 Oszałamiający)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 4,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel, Grip, Optics, Stock",
+      "summary_pl": "Fabryczny preset: Lufa, Chwyt, Celownik, Kolba",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": true,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": true,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_073",
+    "slug": "unq-073-es9-sandstorm",
+    "name": "ES9 Sandstorm",
+    "category_en": "Pistols",
+    "category_pl": "Pistolety",
+    "is_unique": true,
+    "base_weapon": "Girardi ES9",
+    "moddable": false,
+    "base_price_usd": 1470,
+    "damage": 4.2,
+    "accuracy": 5.2,
+    "handling": 8.4,
+    "range": 4.4,
+    "mag_size": 15,
+    "how_to_get": "Sold at Big Shots (ES9 Burza Piaskowa)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 0,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset (cosmetic/internal only)",
+      "summary_pl": "Fabryczny preset (bez dodatkowych slotów)",
+      "slots": {
+        "barrel": {
+          "available": false,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_074",
+    "slug": "unq-074-mustang-357-honky-tonk",
+    "name": "Mustang .357 Honky Tonk",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Duke Mustang .357",
+    "moddable": false,
+    "base_price_usd": 3780,
+    "damage": 5.7,
+    "accuracy": 5.0,
+    "handling": 7.2,
+    "range": 5.9,
+    "mag_size": 6,
+    "how_to_get": "Sold at Phil's Ammu-Nation (Mustang .357 Honky Tonk)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 2,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel, Optics",
+      "summary_pl": "Fabryczny preset: Lufa, Celownik",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": true,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  },
+  {
+    "id": "UNQ_075",
+    "slug": "unq-075-slow-ride-h-l-38",
+    "name": "Slow Ride H&L .38",
+    "category_en": "Revolvers",
+    "category_pl": "Rewolwery",
+    "is_unique": true,
+    "base_weapon": "Hawk & Little .38",
+    "moddable": false,
+    "base_price_usd": null,
+    "damage": 2.5,
+    "accuracy": 5.3,
+    "handling": 8.2,
+    "range": 4.9,
+    "mag_size": 6,
+    "how_to_get": "Unique variant (H&L .38 Wolna Jazda)",
+    "stats_verified": true,
+    "modifications": {
+      "slot_status": "unique_preset",
+      "total_slots": 1,
+      "slots_verified": true,
+      "summary_en": "Pre-installed preset: Barrel",
+      "summary_pl": "Fabryczny preset: Lufa",
+      "slots": {
+        "barrel": {
+          "available": true,
+          "options": []
+        },
+        "grip": {
+          "available": false,
+          "options": []
+        },
+        "tactical": {
+          "available": false,
+          "options": []
+        },
+        "magazine": {
+          "available": false,
+          "options": []
+        },
+        "muzzle": {
+          "available": false,
+          "options": []
+        },
+        "optics": {
+          "available": false,
+          "options": []
+        },
+        "stock": {
+          "available": false,
+          "options": []
+        }
+      }
+    }
+  }
+]

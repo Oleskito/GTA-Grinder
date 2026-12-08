@@ -40,3 +40,8 @@ Thumbs.db
 !.vscode/extensions.json
 *.swp
 *.swo
+
+
+helpful_files/
+gta6_weapons_database.csv
+gta6_weapons_modifications.csv

@@ -1,0 +1,142 @@
+weapon_id,weapon_name,category_pl,is_unique,moddable,slot_status,total_slots,barrel,grip,tactical,magazine,muzzle,optics,stock,summary_pl,summary_en,slots_verified
+WPN_001,Scorpio Nipper .38,Pistolety,False,True,modifiable,4,True,False,False,True,True,True,False,"Lufa, Magazynek, Tłumik / Wylot, Celownik","Barrel, Magazine, Muzzle, Optics",True
+WPN_002,Girardi ES9,Pistolety,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_003,Klose K17,Pistolety,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_004,Duke 1922,Pistolety,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_005,Girardi ES18,Pistolety,False,True,modifiable,4,True,False,False,True,True,True,False,"Lufa, Magazynek, Tłumik / Wylot, Celownik","Barrel, Magazine, Muzzle, Optics",True
+WPN_006,Klose K17 MCD,Pistolety,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_007,Schlamm DRX,Pistolety,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_008,Fairview Kalinga .50,Pistolety,False,True,modifiable,4,True,False,True,True,False,True,False,"Lufa, Latarka / Laser, Magazynek, Celownik","Barrel, Tactical, Magazine, Optics",True
+WPN_009,Hawk & Little .38,Rewolwery,False,True,modifiable,2,True,False,False,False,False,True,False,"Lufa, Celownik","Barrel, Optics",True
+WPN_010,Duke Mustang .357,Rewolwery,False,True,modifiable,2,True,False,False,False,False,True,False,"Lufa, Celownik","Barrel, Optics",True
+WPN_011,Hawk & Little Morgan,Rewolwery,False,True,modifiable,,,,,,,,,Dostępne modyfikacje w trakcie weryfikacji,Available attachment slots pending verification,False
+WPN_012,Scorpio Akulus,Rewolwery,False,True,modifiable,2,True,False,False,False,False,True,False,"Lufa, Celownik","Barrel, Optics",True
+WPN_013,Wortham WCR1,Rewolwery,False,True,modifiable,1,True,False,False,False,False,False,False,Lufa,Barrel,True
+WPN_014,Wortham W-10,Pistolety maszynowe,False,True,modifiable,6,True,False,True,True,True,True,True,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_015,BZI Vatra,Pistolety maszynowe,False,True,modifiable,6,True,True,True,True,False,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Optics, Stock",True
+WPN_016,Vom Feuer VF5,Pistolety maszynowe,False,True,modifiable,6,False,True,True,True,True,True,True,"Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_017,ADB PD-90,Pistolety maszynowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_018,Deever Tech DSG,Pistolety maszynowe,False,True,modifiable,6,False,True,True,True,True,True,True,"Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_019,Schlamm DW-9,Pistolety maszynowe,False,True,modifiable,6,True,True,True,True,False,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Optics, Stock",True
+WPN_020,Vom Feuer VF5C,Pistolety maszynowe,False,True,modifiable,6,False,True,True,True,True,True,True,"Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_021,Zhang Wu Type 9,Pistolety maszynowe,False,True,modifiable,6,True,True,False,True,True,True,True,"Lufa, Chwyt, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Magazine, Muzzle, Optics, Stock",True
+WPN_022,Fortune & Son Gorse 425,Strzelby,False,True,modifiable,5,False,True,True,False,True,True,True,"Chwyt, Latarka / Laser, Tłumik / Wylot, Celownik, Kolba","Grip, Tactical, Muzzle, Optics, Stock",True
+WPN_023,Shrewsbury Drifter,Strzelby,False,True,modifiable,1,False,False,False,False,False,True,False,Celownik,Optics,True
+WPN_024,Shrewsbury Hobo,Strzelby,False,True,modifiable,1,False,False,False,False,False,True,False,Celownik,Optics,True
+WPN_025,Mason & Keen Longshot,Strzelby,False,True,modifiable,3,False,False,False,False,True,True,True,"Tłumik / Wylot, Celownik, Kolba","Muzzle, Optics, Stock",True
+WPN_026,Girardi Verro,Strzelby,False,True,modifiable,4,False,False,True,False,True,True,True,"Latarka / Laser, Tłumik / Wylot, Celownik, Kolba","Tactical, Muzzle, Optics, Stock",True
+WPN_027,Girardi Super400,Strzelby,False,True,modifiable,5,False,True,True,False,True,True,True,"Chwyt, Latarka / Laser, Tłumik / Wylot, Celownik, Kolba","Grip, Tactical, Muzzle, Optics, Stock",True
+WPN_028,Goodwin Comshot 12,Strzelby,False,True,modifiable,3,False,False,True,False,True,True,False,"Latarka / Laser, Tłumik / Wylot, Celownik","Tactical, Muzzle, Optics",True
+WPN_029,Fortune & Son Moreland 850,Strzelby,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_030,Girardi AZ1200,Strzelby,False,True,modifiable,4,False,False,True,False,True,True,True,"Latarka / Laser, Tłumik / Wylot, Celownik, Kolba","Tactical, Muzzle, Optics, Stock",True
+WPN_031,Kozlov KVGA-12,Strzelby,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_032,Mason & Keen Shortstraw,Strzelby,False,True,modifiable,1,False,False,False,False,False,True,False,Celownik,Optics,True
+WPN_033,Kozlov KZ-59,Karabiny szturmowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_034,Duke 556,Karabiny szturmowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_035,Kozlov Hind,Karabiny szturmowe,False,True,modifiable,3,False,False,False,True,True,True,False,"Magazynek, Tłumik / Wylot, Celownik","Magazine, Muzzle, Optics",True
+WPN_036,ADB FRA,Karabiny szturmowe,False,True,modifiable,6,True,True,False,True,True,True,True,"Lufa, Chwyt, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Magazine, Muzzle, Optics, Stock",True
+WPN_037,Vom Feuer VF-G1,Karabiny szturmowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_038,Hillinger Heathen,Karabiny szturmowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_039,Hawk & Little Mediator,Karabiny taktyczne,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_040,Wortham W-14,Karabiny taktyczne,False,True,modifiable,5,True,False,True,True,True,True,False,"Lufa, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Tactical, Magazine, Muzzle, Optics",True
+WPN_041,Hillinger M306,Karabiny taktyczne,False,True,modifiable,4,True,False,False,True,True,True,False,"Lufa, Magazynek, Tłumik / Wylot, Celownik","Barrel, Magazine, Muzzle, Optics",True
+WPN_042,Hillinger M306 TMR,Karabiny taktyczne,False,True,modifiable,6,True,True,True,True,True,True,False,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik","Barrel, Grip, Tactical, Magazine, Muzzle, Optics",True
+WPN_043,Wortham W-22,Karabiny taktyczne,False,True,modifiable,,,,,,,,,Dostępne modyfikacje w trakcie weryfikacji,Available attachment slots pending verification,False
+WPN_044,Fortune & Son Laird 350,Karabiny snajperskie,False,True,modifiable,4,True,False,False,False,True,True,True,"Lufa, Tłumik / Wylot, Celownik, Kolba","Barrel, Muzzle, Optics, Stock",True
+WPN_045,Shrewsbury SM-69,Karabiny snajperskie,False,True,modifiable,5,True,False,False,True,True,True,True,"Lufa, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Magazine, Muzzle, Optics, Stock",True
+WPN_046,Shrewsbury SMS-01,Karabiny snajperskie,False,True,modifiable,4,True,False,False,True,True,True,False,"Lufa, Magazynek, Tłumik / Wylot, Celownik","Barrel, Magazine, Muzzle, Optics",True
+WPN_047,Fairview FF-SR,Karabiny snajperskie,False,True,modifiable,4,True,False,False,True,True,True,False,"Lufa, Magazynek, Tłumik / Wylot, Celownik","Barrel, Magazine, Muzzle, Optics",True
+WPN_048,Fairview FF-50,Karabiny snajperskie,False,True,modifiable,3,False,True,False,False,True,True,False,"Chwyt, Tłumik / Wylot, Celownik","Grip, Muzzle, Optics",True
+WPN_049,ADB M350,Karabiny maszynowe,False,True,modifiable,7,True,True,True,True,True,True,True,"Lufa, Chwyt, Latarka / Laser, Magazynek, Tłumik / Wylot, Celownik, Kolba","Barrel, Grip, Tactical, Magazine, Muzzle, Optics, Stock",True
+WPN_050,Goodwin LMG 6,Karabiny maszynowe,False,True,modifiable,,,,,,,,,Dostępne modyfikacje w trakcie weryfikacji,Available attachment slots pending verification,False
+WPN_051,Hillinger Boomer,Wyrzutnie,False,True,modifiable,1,False,False,False,False,False,False,True,Kolba,Stock,True
+WPN_052,Deever Tech GLR40,Wyrzutnie,False,True,modifiable,,,,,,,,,Dostępne modyfikacje w trakcie weryfikacji,Available attachment slots pending verification,False
+WPN_053,Hauners H-AT,Wyrzutnie,False,True,modifiable,,,,,,,,,Dostępne modyfikacje w trakcie weryfikacji,Available attachment slots pending verification,False
+WPN_054,Baseball Bat,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_055,Baton,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_056,Brass Knuckles,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_057,Bushcraft Knife,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_058,Combat Knife,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_059,Crowbar,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_060,Diving Knife,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_061,EDC Knife,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_062,Explorer's Knife,Broń biała,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_063,Frag Grenade,Materiały wybuchowe,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_064,Flash Grenade,Materiały wybuchowe,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_065,Molotov,Materiały wybuchowe,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+WPN_066,Sticky Bomb,Materiały wybuchowe,False,False,not_moddable,0,False,False,False,False,False,False,False,Brak modyfikacji (broń biała / wybuchowa),Not customizable (melee / explosive),True
+UNQ_001,Assassin Nipper .38,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_002,Low Point Nipper .38,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_003,Mahi Nipper .38,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_004,Duval Signature ES9,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_005,Caminos Signature K17,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_006,DWNPLY's K17,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_007,EJ's K17,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_008,Nite Raptor K17,Pistolety,True,False,unique_preset,2,True,False,False,False,False,True,False,"Fabryczny preset: Lufa, Celownik","Pre-installed preset: Barrel, Optics",True
+UNQ_009,Dumpster K17 MCD,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_010,Stoner K17 MCD,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_011,Brainwasher 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_012,Brian's 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_013,Deadringer 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_014,Martha's 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_015,Money Bag 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_016,Monty's 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_017,Russo's 1922,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_018,The Silver 1922,Pistolety,True,False,unique_preset,0,False,False,False,False,False,False,False,Fabryczny preset (bez dodatkowych slotów),Pre-installed preset (cosmetic/internal only),True
+UNQ_019,Black Eagle Import Kalinga,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_020,Convict Kalinga .50,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_021,Gil's Kalinga .50,Pistolety,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_022,Cargo H&L .38,Rewolwery,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_023,Donnie's H&L .38,Rewolwery,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_024,Couch Potato Mustang .357,Rewolwery,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_025,Bae-Lux's W-10,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_026,Chromium W-10,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_027,Chronic Vatra,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_028,Double Cross Vatra,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_029,Conspiracist Type 9,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_030,Crabshack VF5,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_031,Dazzler DW-9,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_032,Eris Fresh DSG,Pistolety maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_033,Backdoor Hobo,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_034,Basher Gorse 425,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_035,San4San Gorse 425,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_036,Smuggler Gorse 425,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_037,Bruiser Super400,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_038,CPD Moreland 850,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_039,Darknite Drifter,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_040,Dirty Drifter,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_041,Final Chapter KVGA-12,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_042,Final Chapter Shortstraw,Strzelby,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_043,Cockroach Xtreme 556,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_044,Cold War 556,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_045,GRX 556,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_046,Kolt & Associates 556,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_047,Star Spangled 556,Karabiny szturmowe,True,False,unique_preset,1,False,False,False,True,False,False,False,Fabryczny preset: Magazynek,Pre-installed preset: Magazine,True
+UNQ_048,Drug Mule KZ-59,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_049,La Polilla Negra KZ-59,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_050,Marabunta Grande KZ-59,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_051,Nightmare KZ-59,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_052,Guardia Brothers FRA,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_053,Kingpin Heathen,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_054,Vice City Heathen,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_055,La Polilla Negra VF-G1,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_056,Little Cuba Hind,Karabiny szturmowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_057,Black Eagle Import M306 TMR,Karabiny taktyczne,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_058,Copperheads W-14,Karabiny taktyczne,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_059,Cruel Huntsman's SM-69,Karabiny snajperskie,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_060,FIB SM-69,Karabiny snajperskie,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_061,Firebreak SM-69,Karabiny snajperskie,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_062,Fincredible Laird 350,Karabiny snajperskie,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_063,Francisco's LMG 6,Karabiny maszynowe,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_064,Bae-Luxe's Bat,Broń biała,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_065,Buntosaurus Bat,Broń biała,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_066,Candy Suxxx Bat,Broń biała,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_067,Cursed Knife,Broń biała,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_068,Donnie's Knife,Broń biała,True,False,unique_preset,,,,,,,,,Wariant unikatowy (nie można modyfikować w Ammu-Nation),Unique variant (cannot be modified in Ammu-Nation),False
+UNQ_069,Moreland 850 Watcher Pro,Strzelby,True,False,unique_preset,4,False,False,True,True,False,True,True,"Fabryczny preset: Latarka / Laser, Magazynek, Celownik, Kolba","Pre-installed preset: Tactical, Magazine, Optics, Stock",True
+UNQ_070,AZ1200 Night Strike,Strzelby,True,False,unique_preset,2,True,False,False,False,False,True,False,"Fabryczny preset: Lufa, Celownik","Pre-installed preset: Barrel, Optics",True
+UNQ_071,Iron & Oak WCR1,Rewolwery,True,False,unique_preset,1,True,False,False,False,False,False,False,Fabryczny preset: Lufa,Pre-installed preset: Barrel,True
+UNQ_072,DW-9 Stunner,Pistolety maszynowe,True,False,unique_preset,4,True,True,False,False,False,True,True,"Fabryczny preset: Lufa, Chwyt, Celownik, Kolba","Pre-installed preset: Barrel, Grip, Optics, Stock",True
+UNQ_073,ES9 Sandstorm,Pistolety,True,False,unique_preset,0,False,False,False,False,False,False,False,Fabryczny preset (bez dodatkowych slotów),Pre-installed preset (cosmetic/internal only),True
+UNQ_074,Mustang .357 Honky Tonk,Rewolwery,True,False,unique_preset,2,True,False,False,False,False,True,False,"Fabryczny preset: Lufa, Celownik","Pre-installed preset: Barrel, Optics",True
+UNQ_075,Slow Ride H&L .38,Rewolwery,True,False,unique_preset,1,True,False,False,False,False,False,False,Fabryczny preset: Lufa,Pre-installed preset: Barrel,True

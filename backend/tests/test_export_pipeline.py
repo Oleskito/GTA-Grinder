@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.db import Base
 from app.models import Business, Cheat, ProgressItem, Vehicle, Weapon
-from app.schemas import CheatExportSchema, ProgressItemExportSchema
+from app.schemas import CheatExportSchema, ProgressItemExportSchema, WeaponExportSchema
 from scripts.export_static import export_all
 from scripts.seed import seed_database
 
@@ -35,13 +35,13 @@ def db_session() -> Generator[Session, None, None]:
 
 
 def test_seed_is_idempotent_with_real_csv_datasets(db_session: Session) -> None:
-    """Running seed_database twice populates 61 cheats and 291 tracker items with no mocks."""
+    """Running seed_database twice populates 141 weapons, 61 cheats, and 291 tracker items."""
     first_counts = seed_database(db_session)
     second_counts = seed_database(db_session)
 
     assert first_counts == second_counts
     assert first_counts == {
-        "weapons": 0,
+        "weapons": 141,
         "attachments": 0,
         "weapon_attachments": 0,
         "vehicles": 0,
@@ -50,7 +50,7 @@ def test_seed_is_idempotent_with_real_csv_datasets(db_session: Session) -> None:
         "businesses": 0,
     }
 
-    assert db_session.scalar(select(func.count()).select_from(Weapon)) == 0
+    assert db_session.scalar(select(func.count()).select_from(Weapon)) == 141
     assert db_session.scalar(select(func.count()).select_from(Vehicle)) == 0
     assert db_session.scalar(select(func.count()).select_from(Business)) == 0
     assert db_session.scalar(select(func.count()).select_from(ProgressItem)) == 291
@@ -77,8 +77,18 @@ def test_export_static_writes_real_utf8_json_datasets(
     }
     assert set(written_paths.keys()) == set(expected_files.keys())
 
-    for empty_name in ("weapons.json", "vehicles.json", "roi.json"):
+    for empty_name in ("vehicles.json", "roi.json"):
         assert json.loads((tmp_path / empty_name).read_text(encoding="utf-8")) == []
+
+    weapons_raw = (tmp_path / "weapons.json").read_text(encoding="utf-8")
+    weapons_data = json.loads(weapons_raw)
+    validated_weapons = [WeaponExportSchema.model_validate(item) for item in weapons_data]
+    assert len(validated_weapons) == 141
+    assert validated_weapons[0].id == "WPN_001"
+    assert validated_weapons[0].modifications.slot_status == "modifiable"
+    assert validated_weapons[-1].id == "UNQ_075"
+    assert validated_weapons[-1].is_unique is True
+    assert validated_weapons[-1].base_price_usd is None
 
     tracker_raw = (tmp_path / "tracker.json").read_text(encoding="utf-8")
     tracker_data = json.loads(tracker_raw)

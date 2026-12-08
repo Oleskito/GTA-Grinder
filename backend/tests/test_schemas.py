@@ -85,85 +85,66 @@ def test_attachment_schema_rejects_mismatched_effective_price() -> None:
         )
 
 
-def test_weapon_export_schema_orders_attachments_and_validates_bounds() -> None:
-    """WeaponExportSchema resolves nested attachments and enforces 0-100 stat bounds."""
-    attachment_optic = Attachment(
-        id=2,
-        slug="micro-reflex-optic",
-        name_en="Micro Reflex Sight",
-        name_pl="Celownik kolimatorowy Micro",
-        slot="optic",
-        default_price=1400,
-        damage_delta=0,
-        accuracy_delta=7,
-        range_delta=5,
-        mag_size_delta=0,
-    )
-    attachment_muzzle = Attachment(
-        id=1,
-        slug="compact-suppressor",
-        name_en="Compact Suppressor",
-        name_pl="Kompaktowy tłumik",
-        slot="muzzle",
-        default_price=1800,
-        damage_delta=-2,
-        accuracy_delta=4,
-        range_delta=-3,
-        mag_size_delta=0,
-    )
+def test_weapon_export_schema_validates_slots_and_bounds() -> None:
+    """WeaponExportSchema validates merged weapon fields, nullable stats, and 7 mod slots."""
+    slots = {
+        slot: {"available": slot in ("barrel", "optics"), "options": []}
+        for slot in ("barrel", "grip", "tactical", "magazine", "muzzle", "optics", "stock")
+    }
     weapon = Weapon(
         id=1,
-        slug="vice-9mm-pistol",
-        name_en="Vice 9mm Service Pistol",
-        name_pl="Pistolet służbowy Vice 9mm",
-        category="pistol",
-        ammo_type="9mm",
-        mag_size=15,
-        base_price=450,
-        dps=148.5,
-        damage=38,
-        fire_rate=52,
-        accuracy=72,
-        range_stat=40,
-        reload_time_sec=1.4,
-        unlock_requirement_en=None,
-        unlock_requirement_pl=None,
-        weapon_attachments=[
-            WeaponAttachment(
-                weapon_id=1,
-                attachment_id=2,
-                price_override=None,
-                attachment=attachment_optic,
-            ),
-            WeaponAttachment(
-                weapon_id=1,
-                attachment_id=1,
-                price_override=1200,
-                attachment=attachment_muzzle,
-            ),
-        ],
+        weapon_code="WPN_001",
+        slug="wpn-001-scorpio-nipper-38",
+        name="Scorpio Nipper .38",
+        category_en="Pistols",
+        category_pl="Pistolety",
+        is_unique=False,
+        base_weapon="Scorpio Nipper .38",
+        moddable=True,
+        base_price_usd=550,
+        damage=2.8,
+        accuracy=3.0,
+        handling=9.0,
+        weapon_range=3.0,
+        mag_size=8,
+        how_to_get="Ammu-Nation",
+        stats_verified=True,
+        slot_status="modifiable",
+        total_slots=2,
+        slots_verified=True,
+        summary_en="Barrel, Optics",
+        summary_pl="Lufa, Celownik",
+        modifications_slots=slots,
     )
 
     exported = WeaponExportSchema.from_orm_weapon(weapon)
-    assert [att.slug for att in exported.attachments] == [
-        "compact-suppressor",
-        "micro-reflex-optic",
-    ]
-    assert exported.attachments[0].effective_price == 1200
-    assert exported.attachments[1].effective_price == 1400
+    assert exported.id == "WPN_001"
+    assert exported.damage == 2.8
+    assert exported.range == 3.0
+    assert exported.modifications.slots["barrel"].available is True
+    assert exported.modifications.slots["stock"].available is False
 
     with pytest.raises(ValidationError):
         WeaponExportSchema(
-            id=99,
+            id="BAD_1",
             slug="bad-weapon",
-            name_en="Bad",
-            name_pl="Zła",
-            category="pistol",
-            base_price=100,
-            damage=101,
-            fire_rate=50,
-            accuracy=50,
-            range_stat=50,
+            name="Bad",
+            category_en="Pistols",
+            category_pl="Pistolety",
+            is_unique=False,
+            base_weapon="Bad",
+            moddable=False,
+            damage=10.5,
+            how_to_get="Ammu-Nation",
+            stats_verified=False,
+            modifications={  # type: ignore[arg-type]
+                "slot_status": "not_moddable",
+                "total_slots": 0,
+                "slots_verified": True,
+                "summary_en": "None",
+                "summary_pl": "Brak",
+                "slots": slots,
+            },
         )
 
 

@@ -9,14 +9,17 @@ if TYPE_CHECKING:
     from app.models.weapon import Weapon
 
 WeaponCategory = Literal[
-    "pistol",
-    "smg",
-    "rifle",
-    "shotgun",
-    "sniper",
-    "heavy",
-    "melee",
-    "throwable",
+    "Pistols",
+    "Revolvers",
+    "Submachine Guns",
+    "Shotguns",
+    "Assault Rifles",
+    "Tactical Rifles",
+    "Machine Guns",
+    "Sniper Rifles",
+    "Launchers",
+    "Explosives",
+    "Melee",
 ]
 
 AttachmentSlot = Literal[
@@ -27,6 +30,18 @@ AttachmentSlot = Literal[
     "flashlight",
     "finish",
 ]
+
+WeaponModSlotKey = Literal[
+    "barrel",
+    "grip",
+    "tactical",
+    "magazine",
+    "muzzle",
+    "optics",
+    "stock",
+]
+
+SlotStatus = Literal["modifiable", "unique_preset", "not_moddable"]
 
 
 class AttachmentSchema(BaseModel):
@@ -94,55 +109,116 @@ class WeaponAttachmentExportSchema(BaseModel):
         )
 
 
+class WeaponAttachmentOptionSchema(BaseModel):
+    """Future per-slot attachment option with dollar price and stat deltas."""
+
+    id: str
+    name_en: str
+    name_pl: str
+    price_usd: int = Field(ge=0)
+    damage_delta: float = 0.0
+    accuracy_delta: float = 0.0
+    handling_delta: float = 0.0
+    range_delta: float = 0.0
+    mag_size_delta: int = 0
+
+
+class WeaponSlotConfigSchema(BaseModel):
+    """Availability and extensible attachment options for a single weapon mod slot."""
+
+    available: bool | None = None
+    options: list[WeaponAttachmentOptionSchema] = Field(default_factory=list)
+
+
+class WeaponModificationsSchema(BaseModel):
+    """Structured modification metadata and per-slot capability matrix."""
+
+    slot_status: SlotStatus
+    total_slots: int | None = Field(default=None, ge=0, le=7)
+    slots_verified: bool
+    summary_en: str
+    summary_pl: str
+    slots: dict[WeaponModSlotKey, WeaponSlotConfigSchema]
+
+    @model_validator(mode="after")
+    def verify_all_seven_slots_present(self) -> Self:
+        """Ensure all seven canonical modification slot keys are always present."""
+        expected: set[WeaponModSlotKey] = {
+            "barrel",
+            "grip",
+            "tactical",
+            "magazine",
+            "muzzle",
+            "optics",
+            "stock",
+        }
+        if set(self.slots.keys()) != expected:
+            raise ValueError(f"slots must contain exact keys {sorted(expected)}")
+        return self
+
+
 class WeaponExportSchema(BaseModel):
-    """Exported weapon record including nested compatible attachments."""
+    """Exported merged weapon record covering stats, verification, and mod slots."""
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: int
+    id: str
     slug: str
-    name_en: str
-    name_pl: str
-    category: WeaponCategory
-    ammo_type: str | None = None
+    name: str
+    category_en: WeaponCategory
+    category_pl: str
+    is_unique: bool
+    base_weapon: str
+    moddable: bool
+    base_price_usd: int | None = Field(default=None, ge=0)
+    damage: float | None = Field(default=None, ge=0, le=10)
+    accuracy: float | None = Field(default=None, ge=0, le=10)
+    handling: float | None = Field(default=None, ge=0, le=10)
+    range: float | None = Field(default=None, ge=0, le=10)
     mag_size: int | None = Field(default=None, ge=0)
-    base_price: int = Field(ge=0)
-    dps: float | None = Field(default=None, ge=0)
-    damage: int = Field(ge=0, le=100)
-    fire_rate: int = Field(ge=0, le=100)
-    accuracy: int = Field(ge=0, le=100)
-    range_stat: int = Field(ge=0, le=100)
-    reload_time_sec: float | None = Field(default=None, ge=0)
-    unlock_requirement_en: str | None = None
-    unlock_requirement_pl: str | None = None
-    attachments: list[WeaponAttachmentExportSchema] = Field(default_factory=list)
+    how_to_get: str
+    stats_verified: bool
+    modifications: WeaponModificationsSchema
 
     @classmethod
     def from_orm_weapon(cls, weapon: Weapon) -> Self:
-        """Validate a Weapon ORM instance and resolve nested compatible attachments."""
-        sorted_associations = sorted(
-            weapon.weapon_attachments,
-            key=lambda assoc: (assoc.attachment.slot, assoc.attachment.slug),
-        )
+        """Validate a Weapon ORM instance and shape its nested modifications object."""
+        raw_slots = weapon.modifications_slots or {}
+        validated_slots = {
+            slot_key: WeaponSlotConfigSchema.model_validate(raw_slots.get(slot_key, {}))
+            for slot_key in (
+                "barrel",
+                "grip",
+                "tactical",
+                "magazine",
+                "muzzle",
+                "optics",
+                "stock",
+            )
+        }
         return cls(
-            id=weapon.id,
+            id=weapon.weapon_code,
             slug=weapon.slug,
-            name_en=weapon.name_en,
-            name_pl=weapon.name_pl,
-            category=weapon.category,  # type: ignore[arg-type]
-            ammo_type=weapon.ammo_type,
-            mag_size=weapon.mag_size,
-            base_price=weapon.base_price,
-            dps=weapon.dps,
+            name=weapon.name,
+            category_en=weapon.category_en,  # type: ignore[arg-type]
+            category_pl=weapon.category_pl,
+            is_unique=weapon.is_unique,
+            base_weapon=weapon.base_weapon,
+            moddable=weapon.moddable,
+            base_price_usd=weapon.base_price_usd,
             damage=weapon.damage,
-            fire_rate=weapon.fire_rate,
             accuracy=weapon.accuracy,
-            range_stat=weapon.range_stat,
-            reload_time_sec=weapon.reload_time_sec,
-            unlock_requirement_en=weapon.unlock_requirement_en,
-            unlock_requirement_pl=weapon.unlock_requirement_pl,
-            attachments=[
-                WeaponAttachmentExportSchema.from_association(assoc)
-                for assoc in sorted_associations
-            ],
+            handling=weapon.handling,
+            range=weapon.weapon_range,
+            mag_size=weapon.mag_size,
+            how_to_get=weapon.how_to_get,
+            stats_verified=weapon.stats_verified,
+            modifications=WeaponModificationsSchema(
+                slot_status=weapon.slot_status,  # type: ignore[arg-type]
+                total_slots=weapon.total_slots,
+                slots_verified=weapon.slots_verified,
+                summary_en=weapon.summary_en,
+                summary_pl=weapon.summary_pl,
+                slots=validated_slots,
+            ),
         )

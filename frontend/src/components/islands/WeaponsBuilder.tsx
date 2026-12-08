@@ -1,15 +1,18 @@
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import {
+  ArrowDown,
+  ArrowUp,
   ArrowUpDown,
   Check,
-  RotateCcw,
+  ChevronDown,
+  ChevronUp,
+  GitCompareArrows,
   Search,
-  SlidersHorizontal,
+  Wrench,
   X,
 } from "lucide-react";
 
 import {
-  compareNullableNumbers,
   formatCurrency,
   formatMessage,
   getTranslations,
@@ -17,58 +20,40 @@ import {
   type Locale,
 } from "@/i18n/utils";
 import { cn } from "@/lib/utils";
-import type {
-  AttachmentSlot,
-  Weapon,
-  WeaponAttachment,
-  WeaponCategory,
-} from "@/types/data";
+import {
+  filterAndSortWeapons,
+  formatWeaponStat,
+  toggleCompareWeaponId,
+  WEAPON_CATEGORY_ORDER,
+  WEAPON_MOD_SLOT_ORDER,
+  WEAPON_SORT_FIELDS,
+  type WeaponCategoryFilter,
+  type WeaponSortField,
+  type WeaponVariantFilter,
+} from "@/lib/weaponsFilter";
+import type { Weapon } from "@/types/data";
 
 interface WeaponsBuilderProps {
   weapons: Weapon[];
   locale: Locale;
 }
 
-type WeaponSortField =
-  | "base_price"
-  | "dps"
-  | "damage"
-  | "accuracy"
-  | "range_stat";
+const VARIANT_OPTIONS: readonly WeaponVariantFilter[] = ["all", "standard", "unique"];
 
-const CATEGORY_ORDER: readonly ("all" | WeaponCategory)[] = [
-  "all",
-  "pistol",
-  "smg",
-  "rifle",
-  "shotgun",
-  "sniper",
-  "heavy",
-  "melee",
-  "throwable",
-];
-
-const SLOT_ORDER: readonly AttachmentSlot[] = [
-  "muzzle",
-  "optic",
-  "magazine",
-  "grip",
-  "flashlight",
-  "finish",
-];
-
-const SORT_FIELDS: readonly WeaponSortField[] = [
-  "base_price",
-  "dps",
-  "damage",
-  "accuracy",
-  "range_stat",
-];
-
-type EquippedByWeapon = Record<string, Partial<Record<AttachmentSlot, WeaponAttachment>>>;
-
-function formatDeltaBadge(delta: number): string {
-  return delta > 0 ? `+${delta}` : `${delta}`;
+function getBestMetricValue(
+  items: readonly Weapon[],
+  getter: (w: Weapon) => number | null,
+  mode: "max" | "min",
+): number | null {
+  const values = items.map(getter).filter((v): v is number => v !== null);
+  if (values.length < 2) {
+    return null;
+  }
+  const unique = new Set(values);
+  if (unique.size < 2) {
+    return null;
+  }
+  return mode === "max" ? Math.max(...values) : Math.min(...values);
 }
 
 export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps) {
@@ -77,199 +62,120 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
   const cols = t.modules.weapons.columns;
 
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<"all" | WeaponCategory>("all");
-  const [sortBy, setSortBy] = useState<WeaponSortField>("base_price");
+  const [category, setCategory] = useState<WeaponCategoryFilter>("all");
+  const [variant, setVariant] = useState<WeaponVariantFilter>("all");
+  const [sortBy, setSortBy] = useState<WeaponSortField>("name");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
-  const [selectedSlug, setSelectedSlug] = useState<string>(weapons[0]?.slug ?? "");
-  const [equippedByWeapon, setEquippedByWeapon] = useState<EquippedByWeapon>({});
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+  const [compareIds, setCompareIds] = useState<string[]>([]);
 
-  const configuratorRef = useRef<HTMLElement | null>(null);
+  const categoryCounts = useMemo(() => {
+    const counts: Record<WeaponCategoryFilter, number> = {
+      all: weapons.length,
+      Pistols: 0,
+      Revolvers: 0,
+      "Submachine Guns": 0,
+      Shotguns: 0,
+      "Assault Rifles": 0,
+      "Tactical Rifles": 0,
+      "Machine Guns": 0,
+      "Sniper Rifles": 0,
+      Launchers: 0,
+      Explosives: 0,
+      Melee: 0,
+    };
+    for (const weapon of weapons) {
+      counts[weapon.category_en] += 1;
+    }
+    return counts;
+  }, [weapons]);
 
-  const filteredWeapons = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return weapons
-      .filter((weapon) => {
-        if (category !== "all" && weapon.category !== category) {
-          return false;
-        }
-        if (!query) {
-          return true;
-        }
-        const name = pickLocalized(locale, weapon.name_en, weapon.name_pl).toLowerCase();
-        const ammo = (weapon.ammo_type ?? "").toLowerCase();
-        return (
-          name.includes(query) ||
-          weapon.name_en.toLowerCase().includes(query) ||
-          weapon.name_pl.toLowerCase().includes(query) ||
-          ammo.includes(query)
-        );
-      })
-      .sort((a, b) => compareNullableNumbers(a[sortBy], b[sortBy], sortDir));
-  }, [weapons, search, category, sortBy, sortDir, locale]);
-
-  const selectedWeapon = useMemo(
-    () => weapons.find((w) => w.slug === selectedSlug) ?? filteredWeapons[0] ?? null,
-    [weapons, selectedSlug, filteredWeapons],
+  const filteredWeapons = useMemo(
+    () =>
+      filterAndSortWeapons(weapons, {
+        search,
+        category,
+        variant,
+        sortBy,
+        sortDir,
+      }),
+    [weapons, search, category, variant, sortBy, sortDir],
   );
 
-  const activeEquippedMap = useMemo(() => {
-    if (!selectedWeapon) {
-      return {};
-    }
-    return equippedByWeapon[selectedWeapon.slug] ?? {};
-  }, [selectedWeapon, equippedByWeapon]);
+  const weaponsById = useMemo(
+    () => new Map(weapons.map((weapon) => [weapon.id, weapon])),
+    [weapons],
+  );
 
-  const attachmentsBySlot = useMemo(() => {
-    const grouped: Partial<Record<AttachmentSlot, WeaponAttachment[]>> = {};
-    if (!selectedWeapon) {
-      return grouped;
-    }
-    for (const attachment of selectedWeapon.attachments) {
-      const list = grouped[attachment.slot] ?? [];
-      list.push(attachment);
-      grouped[attachment.slot] = list;
-    }
-    return grouped;
-  }, [selectedWeapon]);
+  const compareWeapons = useMemo(
+    () =>
+      compareIds
+        .map((id) => weaponsById.get(id))
+        .filter((w): w is Weapon => w !== undefined),
+    [compareIds, weaponsById],
+  );
 
-  const loadoutSummary = useMemo(() => {
-    const equippedList = Object.values(activeEquippedMap).filter(
-      (item): item is WeaponAttachment => Boolean(item),
-    );
-    const attachmentsCost = equippedList.reduce(
-      (sum, item) => sum + item.effective_price,
-      0,
-    );
-    const damageDelta = equippedList.reduce((sum, item) => sum + item.damage_delta, 0);
-    const accuracyDelta = equippedList.reduce((sum, item) => sum + item.accuracy_delta, 0);
-    const rangeDelta = equippedList.reduce((sum, item) => sum + item.range_delta, 0);
-    const magSizeDelta = equippedList.reduce((sum, item) => sum + item.mag_size_delta, 0);
+  const compareHighlights = useMemo(
+    () => ({
+      damage: getBestMetricValue(compareWeapons, (w) => w.damage, "max"),
+      accuracy: getBestMetricValue(compareWeapons, (w) => w.accuracy, "max"),
+      handling: getBestMetricValue(compareWeapons, (w) => w.handling, "max"),
+      range: getBestMetricValue(compareWeapons, (w) => w.range, "max"),
+      mag_size: getBestMetricValue(compareWeapons, (w) => w.mag_size, "max"),
+      base_price_usd: getBestMetricValue(compareWeapons, (w) => w.base_price_usd, "min"),
+    }),
+    [compareWeapons],
+  );
 
-    const basePrice = selectedWeapon?.base_price ?? 0;
-    const clampStat = (val: number) => Math.max(0, Math.min(100, val));
+  const hasActiveFilters = search !== "" || category !== "all" || variant !== "all";
 
-    return {
-      equippedCount: equippedList.length,
-      basePrice,
-      attachmentsCost,
-      totalCost: basePrice + attachmentsCost,
-      damageDelta,
-      accuracyDelta,
-      rangeDelta,
-      magSizeDelta,
-      modifiedDamage: selectedWeapon ? clampStat(selectedWeapon.damage + damageDelta) : 0,
-      modifiedAccuracy: selectedWeapon
-        ? clampStat(selectedWeapon.accuracy + accuracyDelta)
-        : 0,
-      modifiedRange: selectedWeapon
-        ? clampStat(selectedWeapon.range_stat + rangeDelta)
-        : 0,
-      modifiedMagSize:
-        selectedWeapon && selectedWeapon.mag_size !== null
-          ? Math.max(0, selectedWeapon.mag_size + magSizeDelta)
-          : null,
-    };
-  }, [activeEquippedMap, selectedWeapon]);
-
-  function handleSelectWeapon(slug: string, scrollOnMobile = false) {
-    setSelectedSlug(slug);
-    if (scrollOnMobile && typeof window !== "undefined" && window.innerWidth < 1024) {
-      configuratorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  }
-
-  function handleToggleAttachment(weaponSlug: string, attachment: WeaponAttachment) {
-    setEquippedByWeapon((prev) => {
-      const currentForWeapon = prev[weaponSlug] ?? {};
-      const existingInSlot = currentForWeapon[attachment.slot];
-      const nextForWeapon = { ...currentForWeapon };
-
-      if (existingInSlot?.slug === attachment.slug) {
-        delete nextForWeapon[attachment.slot];
-      } else {
-        nextForWeapon[attachment.slot] = attachment;
-      }
-
-      return {
-        ...prev,
-        [weaponSlug]: nextForWeapon,
-      };
-    });
-  }
-
-  function handleResetLoadout(weaponSlug: string) {
-    setEquippedByWeapon((prev) => {
-      const next = { ...prev };
-      delete next[weaponSlug];
-      return next;
-    });
-  }
-
-  function handleSortChange(field: WeaponSortField) {
+  function handleSortColumn(field: WeaponSortField) {
     if (sortBy === field) {
       setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
     } else {
       setSortBy(field);
-      setSortDir(field === "base_price" ? "asc" : "desc");
+      setSortDir(field === "name" || field === "base_price_usd" ? "asc" : "desc");
     }
+  }
+
+  function toggleExpanded(weaponId: string) {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(weaponId)) {
+        next.delete(weaponId);
+      } else {
+        next.add(weaponId);
+      }
+      return next;
+    });
+  }
+
+  function handleToggleCompare(weaponId: string) {
+    setCompareIds((prev) => toggleCompareWeaponId(prev, weaponId));
   }
 
   function resetFilters() {
     setSearch("");
     setCategory("all");
-    setSortBy("base_price");
-    setSortDir("asc");
+    setVariant("all");
   }
 
-  const statRows = selectedWeapon
-    ? [
-        {
-          key: "damage",
-          label: ui.statLabels.damage,
-          base: selectedWeapon.damage,
-          modified: loadoutSummary.modifiedDamage,
-          delta: loadoutSummary.damageDelta,
-          max: 100,
-        },
-        {
-          key: "accuracy",
-          label: ui.statLabels.accuracy,
-          base: selectedWeapon.accuracy,
-          modified: loadoutSummary.modifiedAccuracy,
-          delta: loadoutSummary.accuracyDelta,
-          max: 100,
-        },
-        {
-          key: "range_stat",
-          label: ui.statLabels.range_stat,
-          base: selectedWeapon.range_stat,
-          modified: loadoutSummary.modifiedRange,
-          delta: loadoutSummary.rangeDelta,
-          max: 100,
-        },
-      ]
-    : [];
-
-  if (weapons.length === 0) {
-    return (
-      <div className="editorial-panel p-6 sm:p-8 space-y-2">
-        <div className="inline-block border border-[#18181B] bg-[#F59E0B] px-2.5 py-0.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
-          {t.hub.verifyingBadge}
-        </div>
-        <h2 className="text-lg font-black uppercase tracking-tight text-[#18181B]">
-          {t.modules.weapons.emptyNoticeTitle}
-        </h2>
-        <p className="text-sm text-[#52525B] max-w-2xl">
-          {t.modules.weapons.emptyNoticeBody}
-        </p>
-      </div>
+  function renderSortIcon(field: WeaponSortField) {
+    if (sortBy !== field) {
+      return <ArrowUpDown className="h-3 w-3 opacity-40" />;
+    }
+    return sortDir === "asc" ? (
+      <ArrowUp className="h-3 w-3 text-[#FF3B7F]" />
+    ) : (
+      <ArrowDown className="h-3 w-3 text-[#FF3B7F]" />
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
+      {/* Controls & Filters */}
       <div className="editorial-panel p-4 space-y-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1 min-w-0">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52525B]"
@@ -285,45 +191,72 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
             />
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <label
-              htmlFor="weapon-sort"
-              className="font-mono-num text-[11px] font-bold uppercase text-[#52525B]"
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div
+              role="group"
+              aria-label={ui.variantFilterLabel}
+              className="flex items-center border-[1.5px] border-[#18181B] bg-[#F5F3EE]"
             >
-              {ui.sortBy}:
-            </label>
-            <select
-              id="weapon-sort"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as WeaponSortField)}
-              className="border-[1.5px] border-[#18181B] bg-[#FFFFFF] px-2.5 py-2 font-mono-num text-xs font-bold uppercase text-[#18181B] focus:outline-none"
-            >
-              {SORT_FIELDS.map((field) => (
-                <option key={field} value={field}>
-                  {field === "base_price" && cols.price}
-                  {field === "dps" && cols.dps}
-                  {field === "damage" && cols.damage}
-                  {field === "accuracy" && cols.accuracy}
-                  {field === "range_stat" && cols.range}
-                </option>
+              {VARIANT_OPTIONS.map((opt) => (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => setVariant(opt)}
+                  className={cn(
+                    "font-mono-num px-2.5 py-2 text-xs font-bold uppercase border-r border-[#18181B] last:border-r-0 transition-colors",
+                    variant === opt
+                      ? "bg-[#18181B] text-[#F5F3EE]"
+                      : "text-[#18181B] hover:bg-[#EBE8E0]",
+                  )}
+                >
+                  {ui.variants[opt]}
+                </button>
               ))}
-            </select>
+            </div>
 
-            <button
-              type="button"
-              onClick={() => setSortDir((prev) => (prev === "asc" ? "desc" : "asc"))}
-              className="inline-flex items-center gap-1.5 border-[1.5px] border-[#18181B] bg-[#EBE8E0] px-2.5 py-2 font-mono-num text-xs font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
-              aria-label={sortDir === "asc" ? ui.sortAsc : ui.sortDesc}
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              <span>{sortDir === "asc" ? ui.sortAsc : ui.sortDesc}</span>
-            </button>
+            <div className="flex items-center border-[1.5px] border-[#18181B] bg-[#F5F3EE]">
+              <label
+                htmlFor="weapon-sort-select"
+                className="border-r border-[#18181B] px-2.5 py-2 font-mono-num text-[11px] font-bold uppercase text-[#52525B]"
+              >
+                {ui.sortBy}
+              </label>
+              <select
+                id="weapon-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as WeaponSortField)}
+                className="bg-transparent px-2.5 py-2 font-mono-num text-xs font-bold uppercase text-[#18181B] focus:outline-none"
+              >
+                {WEAPON_SORT_FIELDS.map((field) => (
+                  <option key={field} value={field}>
+                    {ui.statLabels[field]}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setSortDir((prev) => (prev === "asc" ? "desc" : "asc"))}
+                aria-label={sortDir === "asc" ? ui.sortAsc : ui.sortDesc}
+                className="inline-flex items-center gap-1 border-l border-[#18181B] px-2.5 py-2 font-mono-num text-xs font-bold uppercase text-[#18181B] hover:bg-[#EBE8E0] transition-colors"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                <span>{sortDir === "asc" ? ui.sortAsc : ui.sortDesc}</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={cols.category}>
-          {CATEGORY_ORDER.map((cat) => {
-            const active = category === cat;
+        {/* 11 Category Filter Tabs */}
+        <div
+          className="flex flex-wrap items-center gap-1.5"
+          role="group"
+          aria-label={cols.category}
+        >
+          {WEAPON_CATEGORY_ORDER.map((cat) => {
+            const label =
+              cat === "all"
+                ? `${ui.categories.all} (${categoryCounts.all})`
+                : `${ui.categories[cat]} (${categoryCounts[cat]})`;
             return (
               <button
                 key={cat}
@@ -331,12 +264,12 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                 onClick={() => setCategory(cat)}
                 className={cn(
                   "border border-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase transition-colors",
-                  active
+                  category === cat
                     ? "bg-[#18181B] text-[#F5F3EE]"
                     : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#EBE8E0]",
                 )}
               >
-                {ui.categories[cat]}
+                {label}
               </button>
             );
           })}
@@ -349,463 +282,529 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
               total: weapons.length,
             })}
           </span>
-          {(search || category !== "all") && (
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="inline-flex items-center gap-1 font-bold text-[#FF3B7F] hover:underline"
-            >
-              <X className="h-3 w-3" />
-              <span>{ui.clearFilters}</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-7 editorial-panel overflow-hidden">
-          {filteredWeapons.length === 0 ? (
-            <div className="p-8 text-center space-y-3">
-              <p className="text-sm font-semibold text-[#52525B]">{ui.emptyState}</p>
+          <div className="flex items-center gap-3">
+            {compareWeapons.length === 0 && (
+              <span className="hidden sm:inline text-[10px]">{ui.compareHint}</span>
+            )}
+            {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="border-[1.5px] border-[#18181B] bg-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase text-[#F5F3EE] hover:bg-[#FF3B7F] transition-colors"
+                className="inline-flex items-center gap-1 font-bold text-[#FF3B7F] hover:underline"
               >
-                {ui.clearFilters}
+                <X className="h-3 w-3" />
+                <span>{ui.clearFilters}</span>
               </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Side-by-Side Comparison Matrix */}
+      {compareWeapons.length > 0 && (
+        <section
+          aria-label={formatMessage(ui.compareTitle, { count: compareWeapons.length })}
+          className="editorial-panel overflow-hidden"
+        >
+          <div className="flex items-center justify-between border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5">
+            <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase text-[#18181B]">
+              <GitCompareArrows className="h-4 w-4 text-[#FF3B7F]" />
+              <span>{formatMessage(ui.compareTitle, { count: compareWeapons.length })}</span>
             </div>
-          ) : (
-            <>
-              {/* Desktop scannable table */}
-              <div className="hidden md:block overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] font-mono-num text-[11px] uppercase tracking-wider text-[#18181B]">
-                      <th className="px-3 py-2.5">{cols.name}</th>
-                      <th className="px-2.5 py-2.5">{cols.category}</th>
-                      <th className="px-2.5 py-2.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleSortChange("dps")}
-                          className="inline-flex items-center gap-1 hover:text-[#FF3B7F]"
-                        >
-                          {cols.dps}
-                        </button>
-                      </th>
-                      <th className="px-2.5 py-2.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleSortChange("damage")}
-                          className="inline-flex items-center gap-1 hover:text-[#FF3B7F]"
-                        >
-                          {ui.statLabels.damage}
-                        </button>
-                      </th>
-                      <th className="px-2.5 py-2.5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleSortChange("base_price")}
-                          className="inline-flex items-center gap-1 hover:text-[#FF3B7F]"
-                        >
-                          {cols.price}
-                        </button>
-                      </th>
-                      <th className="px-2.5 py-2.5 text-right">{cols.attachments}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredWeapons.map((weapon) => {
-                      const isSelected = selectedWeapon?.slug === weapon.slug;
-                      const weaponEquippedCount = Object.keys(
-                        equippedByWeapon[weapon.slug] ?? {},
-                      ).length;
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="inline-flex items-center gap-1 border border-[#18181B] bg-[#FFFFFF] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
+            >
+              <X className="h-3 w-3" />
+              <span>{ui.compareClear}</span>
+            </button>
+          </div>
 
-                      return (
-                        <tr
-                          key={weapon.slug}
-                          onClick={() => handleSelectWeapon(weapon.slug)}
-                          className={cn(
-                            "cursor-pointer border-b border-[#18181B]/20 last:border-b-0 transition-colors",
-                            isSelected ? "bg-[#EBE8E0]" : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
-                          )}
-                        >
-                          <td className="px-3 py-2.5">
-                            <div className="flex items-center gap-2">
-                              {isSelected && (
-                                <span
-                                  className="inline-block h-2.5 w-1.5 bg-[#FF3B7F] shrink-0"
-                                  aria-hidden="true"
-                                />
-                              )}
-                              <div className="min-w-0">
-                                <div className="font-bold text-[#18181B] leading-snug">
-                                  {pickLocalized(locale, weapon.name_en, weapon.name_pl)}
-                                </div>
-                                <div className="font-mono-num text-[11px] text-[#52525B]">
-                                  {weapon.ammo_type ?? t.common.none}
-                                  {weapon.reload_time_sec !== null &&
-                                    ` · ${weapon.reload_time_sec.toFixed(1)}${t.common.secUnit}`}
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-2.5 py-2.5">
-                            <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                              {ui.categories[weapon.category]}
-                            </span>
-                          </td>
-                          <td className="px-2.5 py-2.5 text-right font-mono-num">
-                            {weapon.dps !== null ? weapon.dps.toFixed(1) : t.common.none}
-                          </td>
-                          <td className="px-2.5 py-2.5 text-right font-mono-num">
-                            {weapon.damage}
-                          </td>
-                          <td className="px-2.5 py-2.5 text-right font-mono-num font-bold">
-                            {formatCurrency(weapon.base_price)}
-                          </td>
-                          <td className="px-2.5 py-2.5 text-right font-mono-num">
-                            <span
-                              className={cn(
-                                "inline-block border border-[#18181B] px-1.5 py-0.5 text-[11px] font-bold",
-                                weaponEquippedCount > 0
-                                  ? "bg-[#14B8A6] text-[#18181B]"
-                                  : "bg-[#FFFFFF] text-[#52525B]",
-                              )}
-                            >
-                              {weaponEquippedCount}/{weapon.attachments.length}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* Mobile compact stacked rows (375px safe) */}
-              <div className="md:hidden divide-y divide-[#18181B]/25">
-                {filteredWeapons.map((weapon) => {
-                  const isSelected = selectedWeapon?.slug === weapon.slug;
-                  const weaponEquippedCount = Object.keys(
-                    equippedByWeapon[weapon.slug] ?? {},
-                  ).length;
-
-                  return (
-                    <div
-                      key={weapon.slug}
-                      className={cn(
-                        "p-3.5 space-y-2.5",
-                        isSelected ? "bg-[#EBE8E0]" : "bg-[#FFFFFF]",
-                      )}
-                    >
+          <div className="overflow-x-auto bg-[#FFFFFF]">
+            <table className="w-full min-w-[600px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#18181B] bg-[#F5F3EE]">
+                  <th className="w-36 px-3.5 py-2.5 font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                    {cols.name}
+                  </th>
+                  {compareWeapons.map((cw) => (
+                    <th key={cw.id} className="border-l border-[#18181B]/25 px-3.5 py-2.5 align-top">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase">
-                              {ui.categories[weapon.category]}
-                            </span>
-                            {isSelected && (
-                              <span className="border border-[#18181B] bg-[#FF3B7F] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#FFFFFF]">
-                                {ui.selectedBadge}
-                              </span>
-                            )}
+                          <div className="text-xs font-black uppercase text-[#18181B]">
+                            {cw.name}
                           </div>
-                          <h3 className="mt-1 font-bold text-sm text-[#18181B]">
-                            {pickLocalized(locale, weapon.name_en, weapon.name_pl)}
-                          </h3>
-                        </div>
-
-                        <div className="text-right font-mono-num shrink-0">
-                          <div className="text-sm font-black text-[#18181B]">
-                            {formatCurrency(weapon.base_price)}
+                          <div className="font-mono-num text-[10px] uppercase text-[#52525B]">
+                            {pickLocalized(locale, cw.category_en, cw.category_pl)}
+                            {cw.is_unique ? ` · ${ui.uniqueBadge}` : ""}
                           </div>
-                          <div className="text-[11px] text-[#52525B]">
-                            {cols.dps}: {weapon.dps !== null ? weapon.dps.toFixed(1) : t.common.none}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between gap-2 pt-1">
-                        <div className="font-mono-num text-[11px] text-[#52525B] flex flex-wrap gap-2">
-                          <span>{ui.statLabels.damage}: {weapon.damage}</span>
-                          <span>{ui.statLabels.accuracy}: {weapon.accuracy}</span>
-                          <span>{ui.statLabels.range_stat}: {weapon.range_stat}</span>
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleSelectWeapon(weapon.slug, true)}
-                          className="border border-[#18181B] bg-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#F5F3EE] shrink-0"
+                          onClick={() => handleToggleCompare(cw.id)}
+                          aria-label={`${ui.compareRemove} ${cw.name}`}
+                          className="shrink-0 border border-[#18181B] bg-[#F5F3EE] p-0.5 text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
                         >
-                          {ui.configure} ({weaponEquippedCount}/{weapon.attachments.length})
+                          <X className="h-3 w-3" />
                         </button>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* Interactive Loadout Configurator Panel */}
-        <aside
-          ref={configuratorRef}
-          aria-label={ui.loadoutTitle}
-          className="lg:col-span-5 editorial-panel p-4 sm:p-5 lg:sticky lg:top-6 space-y-4"
-        >
-          {!selectedWeapon ? (
-            <p className="text-sm text-[#52525B]">{ui.selectPrompt}</p>
-          ) : (
-            <>
-              <div className="flex items-start justify-between gap-3 border-b-[1.5px] border-[#18181B] pb-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 font-mono-num text-[10px] font-bold uppercase tracking-widest text-[#FF3B7F]">
-                    <SlidersHorizontal className="h-3.5 w-3.5" />
-                    <span>{ui.loadoutTitle}</span>
-                  </div>
-                  <h2 className="mt-1 text-lg font-black uppercase tracking-tight text-[#18181B]">
-                    {pickLocalized(locale, selectedWeapon.name_en, selectedWeapon.name_pl)}
-                  </h2>
-                  <p className="font-mono-num text-[11px] text-[#52525B]">
-                    {ui.categories[selectedWeapon.category]}
-                    {selectedWeapon.ammo_type ? ` · ${selectedWeapon.ammo_type}` : ""}
-                  </p>
-                </div>
-
-                {loadoutSummary.equippedCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => handleResetLoadout(selectedWeapon.slug)}
-                    className="inline-flex items-center gap-1 border border-[#18181B] bg-[#F5F3EE] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase hover:bg-[#EBE8E0] shrink-0"
-                  >
-                    <RotateCcw className="h-3 w-3" />
-                    <span>{ui.resetLoadout}</span>
-                  </button>
-                )}
-              </div>
-
-              {/* Cost Breakdown */}
-              <div className="border-[1.5px] border-[#18181B] bg-[#EBE8E0] p-3 space-y-2">
-                <div className="flex items-center justify-between font-mono-num text-xs">
-                  <span className="text-[#52525B] uppercase">{ui.baseCost}</span>
-                  <span className="font-bold">{formatCurrency(loadoutSummary.basePrice)}</span>
-                </div>
-                <div className="flex items-center justify-between font-mono-num text-xs">
-                  <span className="text-[#52525B] uppercase">
-                    {ui.attachmentsCost} ({formatMessage(ui.equippedCount, { count: loadoutSummary.equippedCount })})
-                  </span>
-                  <span className="font-bold">
-                    {formatCurrency(loadoutSummary.attachmentsCost)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border-t-[1.5px] border-[#18181B] pt-2 font-mono-num">
-                  <span className="text-xs font-black uppercase">{ui.totalCost}</span>
-                  <span className="text-lg font-black text-[#FF3B7F]">
-                    {formatCurrency(loadoutSummary.totalCost)}
-                  </span>
-                </div>
-              </div>
-
-              {/* Modified Stats */}
-              <div className="space-y-2.5">
-                <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[#52525B]">
-                  {ui.modifiedStats}
-                </div>
-
-                {statRows.map((stat) => (
-                  <div key={stat.key} className="space-y-1">
-                    <div className="flex items-center justify-between font-mono-num text-xs">
-                      <span className="font-bold">{stat.label}</span>
-                      <div className="flex items-center gap-2">
-                        {stat.delta !== 0 && (
-                          <span
-                            className={cn(
-                              "border border-[#18181B] px-1.5 py-0.5 text-[10px] font-bold",
-                              stat.delta > 0
-                                ? "bg-[#14B8A6] text-[#18181B]"
-                                : "bg-[#FF3B7F] text-[#FFFFFF]",
-                            )}
-                          >
-                            {formatDeltaBadge(stat.delta)}
-                          </span>
-                        )}
-                        <span className="font-black">
-                          {stat.modified}
-                          <span className="text-[#52525B] font-normal">/{stat.max}</span>
-                        </span>
-                      </div>
-                    </div>
-                    <div className="h-2 w-full border border-[#18181B] bg-[#F5F3EE]">
-                      <div
-                        className="h-full bg-[#18181B] transition-all"
-                        style={{ width: `${stat.modified}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-
-                {loadoutSummary.modifiedMagSize !== null && (
-                  <div className="flex items-center justify-between border border-[#18181B] bg-[#F5F3EE] px-3 py-1.5 font-mono-num text-xs">
-                    <span className="font-bold uppercase">{ui.magSize}</span>
-                    <div className="flex items-center gap-2">
-                      {loadoutSummary.magSizeDelta !== 0 && (
-                        <span
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#18181B]/20 font-mono-num text-xs">
+                {(
+                  [
+                    { key: "damage", label: cols.damage, decimals: 1 },
+                    { key: "accuracy", label: cols.accuracy, decimals: 1 },
+                    { key: "handling", label: cols.handling, decimals: 1 },
+                    { key: "range", label: cols.range, decimals: 1 },
+                    { key: "mag_size", label: cols.magSize, decimals: 0 },
+                  ] as const
+                ).map(({ key, label, decimals }) => (
+                  <tr key={key}>
+                    <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                      {label}
+                    </td>
+                    {compareWeapons.map((cw) => {
+                      const val = cw[key];
+                      const isBest =
+                        compareHighlights[key] !== null && val === compareHighlights[key];
+                      return (
+                        <td
+                          key={cw.id}
                           className={cn(
-                            "border border-[#18181B] px-1.5 py-0.5 text-[10px] font-bold",
-                            loadoutSummary.magSizeDelta > 0
-                              ? "bg-[#14B8A6] text-[#18181B]"
-                              : "bg-[#FF3B7F] text-[#FFFFFF]",
+                            "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
+                            isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
                           )}
                         >
-                          {formatDeltaBadge(loadoutSummary.magSizeDelta)}
+                          {formatWeaponStat(val, decimals, ui.notApplicable)}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+
+                <tr>
+                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                    {cols.price}
+                  </td>
+                  {compareWeapons.map((cw) => {
+                    const isBest =
+                      compareHighlights.base_price_usd !== null &&
+                      cw.base_price_usd === compareHighlights.base_price_usd;
+                    return (
+                      <td
+                        key={cw.id}
+                        className={cn(
+                          "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
+                          isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
+                        )}
+                      >
+                        {formatCurrency(cw.base_price_usd, ui.notApplicable)}
+                      </td>
+                    );
+                  })}
+                </tr>
+
+                <tr>
+                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                    {ui.modificationsTitle}
+                  </td>
+                  {compareWeapons.map((cw) => (
+                    <td
+                      key={cw.id}
+                      className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#18181B]"
+                    >
+                      <span className="font-mono-num font-bold uppercase">
+                        {ui.slotStatuses[cw.modifications.slot_status]}
+                      </span>
+                      <div className="mt-0.5 text-[#52525B]">
+                        {pickLocalized(
+                          locale,
+                          cw.modifications.summary_en,
+                          cw.modifications.summary_pl,
+                        )}
+                      </div>
+                    </td>
+                  ))}
+                </tr>
+
+                <tr>
+                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                    {ui.howToGetLabel}
+                  </td>
+                  {compareWeapons.map((cw) => (
+                    <td
+                      key={cw.id}
+                      className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#52525B]"
+                    >
+                      {cw.how_to_get}
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Weapons Table / Accordion List */}
+      <div className="editorial-panel overflow-hidden">
+        {/* Desktop Clickable Sort Headers */}
+        <div className="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_56px_56px_56px_56px_56px_88px_132px] items-center gap-2 border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5 font-mono-num text-[11px] font-bold uppercase text-[#18181B]">
+          <button
+            type="button"
+            onClick={() => handleSortColumn("name")}
+            className="flex items-center gap-1.5 text-left hover:text-[#FF3B7F]"
+          >
+            <span>{cols.name}</span>
+            {renderSortIcon("name")}
+          </button>
+          {(
+            [
+              { field: "damage", label: cols.damage },
+              { field: "accuracy", label: cols.accuracy },
+              { field: "handling", label: cols.handling },
+              { field: "range", label: cols.range },
+              { field: "mag_size", label: cols.magSize },
+              { field: "base_price_usd", label: cols.price },
+            ] as const
+          ).map(({ field, label }) => (
+            <button
+              key={field}
+              type="button"
+              onClick={() => handleSortColumn(field)}
+              className="flex items-center justify-end gap-1 text-right hover:text-[#FF3B7F]"
+            >
+              <span>{label}</span>
+              {renderSortIcon(field)}
+            </button>
+          ))}
+          <span className="text-right text-[#52525B]">{ui.compareAction}</span>
+        </div>
+
+        {filteredWeapons.length === 0 ? (
+          <div className="p-8 text-center space-y-3 bg-[#FFFFFF]">
+            <p className="text-sm font-semibold text-[#52525B]">{ui.emptyState}</p>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="border-[1.5px] border-[#18181B] bg-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase text-[#F5F3EE] hover:bg-[#FF3B7F] transition-colors"
+            >
+              {ui.clearFilters}
+            </button>
+          </div>
+        ) : (
+          <div className="divide-y divide-[#18181B]/25">
+            {filteredWeapons.map((weapon) => {
+              const isExpanded = expandedIds.has(weapon.id);
+              const isCompared = compareIds.includes(weapon.id);
+              const categoryLabel = pickLocalized(locale, weapon.category_en, weapon.category_pl);
+              const modSummary = pickLocalized(
+                locale,
+                weapon.modifications.summary_en,
+                weapon.modifications.summary_pl,
+              );
+
+              return (
+                <div
+                  key={weapon.id}
+                  className={cn(
+                    "transition-colors",
+                    isExpanded ? "bg-[#EBE8E0]" : "bg-[#FFFFFF] hover:bg-[#F5F3EE]",
+                  )}
+                >
+                  {/* Collapsed Row (Minimal & Scannable — zero stat bars or mod lists) */}
+                  <div className="flex flex-col gap-2.5 px-3.5 py-3 sm:px-4 lg:grid lg:grid-cols-[minmax(0,1fr)_56px_56px_56px_56px_56px_88px_132px] lg:items-center lg:gap-2">
+                    {/* Name + Category + Discreet Badges */}
+                    <button
+                      type="button"
+                      onClick={() => toggleExpanded(weapon.id)}
+                      aria-expanded={isExpanded}
+                      className="min-w-0 text-left flex flex-wrap items-center gap-1.5 focus:outline-none"
+                    >
+                      <span className="text-sm font-bold text-[#18181B]">{weapon.name}</span>
+                      <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                        {categoryLabel}
+                      </span>
+                      {weapon.is_unique && (
+                        <span className="border border-[#18181B] bg-[#F59E0B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                          {ui.uniqueBadge}
                         </span>
                       )}
-                      <span className="font-black">{loadoutSummary.modifiedMagSize}</span>
+                      {!weapon.stats_verified && (
+                        <span className="border border-[#18181B]/40 bg-[#EBE8E0] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                          {ui.unverifiedBadge}
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Desktop Numeric Stats */}
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatWeaponStat(weapon.damage, 1, ui.notApplicable)}
+                    </span>
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatWeaponStat(weapon.accuracy, 1, ui.notApplicable)}
+                    </span>
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatWeaponStat(weapon.handling, 1, ui.notApplicable)}
+                    </span>
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatWeaponStat(weapon.range, 1, ui.notApplicable)}
+                    </span>
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatWeaponStat(weapon.mag_size, 0, ui.notApplicable)}
+                    </span>
+                    <span className="hidden lg:block font-mono-num text-xs font-bold text-right text-[#18181B]">
+                      {formatCurrency(weapon.base_price_usd, ui.notApplicable)}
+                    </span>
+
+                    {/* Mobile Compact Numeric Strip */}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-num text-[11px] text-[#18181B] lg:hidden">
+                      <span>
+                        <span className="text-[#52525B]">{cols.damage}</span>{" "}
+                        <strong>{formatWeaponStat(weapon.damage, 1, ui.notApplicable)}</strong>
+                      </span>
+                      <span>
+                        <span className="text-[#52525B]">{cols.accuracy}</span>{" "}
+                        <strong>{formatWeaponStat(weapon.accuracy, 1, ui.notApplicable)}</strong>
+                      </span>
+                      <span>
+                        <span className="text-[#52525B]">{cols.handling}</span>{" "}
+                        <strong>{formatWeaponStat(weapon.handling, 1, ui.notApplicable)}</strong>
+                      </span>
+                      <span>
+                        <span className="text-[#52525B]">{cols.range}</span>{" "}
+                        <strong>{formatWeaponStat(weapon.range, 1, ui.notApplicable)}</strong>
+                      </span>
+                      <span>
+                        <span className="text-[#52525B]">{cols.magSize}</span>{" "}
+                        <strong>{formatWeaponStat(weapon.mag_size, 0, ui.notApplicable)}</strong>
+                      </span>
+                      <span>
+                        <span className="text-[#52525B]">{cols.price}</span>{" "}
+                        <strong>{formatCurrency(weapon.base_price_usd, ui.notApplicable)}</strong>
+                      </span>
+                    </div>
+
+                    {/* Compare + Expand Controls */}
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        aria-pressed={isCompared}
+                        onClick={() => handleToggleCompare(weapon.id)}
+                        className={cn(
+                          "inline-flex items-center gap-1 border border-[#18181B] px-2 py-1 font-mono-num text-[10px] font-bold uppercase transition-colors",
+                          isCompared
+                            ? "bg-[#14B8A6] text-[#18181B]"
+                            : "bg-[#F5F3EE] text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE]",
+                        )}
+                      >
+                        {isCompared && <Check className="h-3 w-3 stroke-[3]" />}
+                        <span>{isCompared ? ui.comparingBadge : ui.compareAction}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        aria-label={weapon.name}
+                        onClick={() => toggleExpanded(weapon.id)}
+                        className="inline-flex items-center justify-center border border-[#18181B] bg-[#F5F3EE] p-1 text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                      >
+                        {isExpanded ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                      </button>
                     </div>
                   </div>
-                )}
 
-                {selectedWeapon.unlock_requirement_en && (
-                  <div className="border-l-[3px] border-[#F59E0B] bg-[#F5F3EE] px-3 py-1.5 text-xs">
-                    <span className="font-mono-num font-bold uppercase text-[#18181B]">
-                      {ui.unlockReq}:{" "}
-                    </span>
-                    <span className="text-[#52525B]">
-                      {pickLocalized(
-                        locale,
-                        selectedWeapon.unlock_requirement_en,
-                        selectedWeapon.unlock_requirement_pl,
-                      )}
-                    </span>
-                  </div>
-                )}
-              </div>
+                  {/* Expanded Drawer: Stat Bars + Acquisition + 7-Slot Matrix */}
+                  {isExpanded && (
+                    <div className="border-t-[1.5px] border-[#18181B] bg-[#F5F3EE] px-4 py-4 grid grid-cols-1 gap-5 lg:grid-cols-2">
+                      {/* Left: Stat Bars (0-10 Scale) */}
+                      <div className="space-y-3 border border-[#18181B] bg-[#FFFFFF] p-3.5">
+                        <div className="flex items-center justify-between gap-2 border-b border-[#18181B]/20 pb-2">
+                          <span className="font-mono-num text-[11px] font-black uppercase text-[#18181B]">
+                            {ui.statBarsTitle}
+                          </span>
+                          <span
+                            className={cn(
+                              "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase",
+                              weapon.stats_verified
+                                ? "bg-[#14B8A6] text-[#18181B]"
+                                : "bg-[#EBE8E0] text-[#52525B]",
+                            )}
+                          >
+                            {weapon.stats_verified ? ui.verifiedStatsBadge : ui.pendingStatsBadge}
+                          </span>
+                        </div>
 
-              {/* Attachment Slots */}
-              <div className="space-y-3 border-t-[1.5px] border-[#18181B] pt-3">
-                {selectedWeapon.attachments.length === 0 ? (
-                  <p className="text-xs text-[#52525B]">{ui.noAttachments}</p>
-                ) : (
-                  <>
-                    <p className="text-[11px] text-[#52525B]">{ui.slotLimitNote}</p>
-                    {SLOT_ORDER.map((slot) => {
-                      const options = attachmentsBySlot[slot];
-                      if (!options || options.length === 0) {
-                        return null;
-                      }
-                      const equipped = activeEquippedMap[slot];
+                        <div className="space-y-2.5">
+                          {(
+                            [
+                              { label: ui.statLabels.damage, value: weapon.damage },
+                              { label: ui.statLabels.accuracy, value: weapon.accuracy },
+                              { label: ui.statLabels.handling, value: weapon.handling },
+                              { label: ui.statLabels.range, value: weapon.range },
+                            ] as const
+                          ).map(({ label, value }) => {
+                            const pct = value !== null ? Math.max(0, Math.min(100, value * 10)) : 0;
+                            return (
+                              <div key={label} className="space-y-1">
+                                <div className="flex items-center justify-between font-mono-num text-xs">
+                                  <span className="font-bold uppercase text-[#52525B]">
+                                    {label}
+                                  </span>
+                                  <span className="font-black text-[#18181B]">
+                                    {formatWeaponStat(value, 1, ui.notApplicable)}
+                                  </span>
+                                </div>
+                                <div className="h-2 w-full border border-[#18181B] bg-[#F5F3EE]">
+                                  {value !== null && (
+                                    <div
+                                      className="h-full bg-[#14B8A6]"
+                                      style={{ width: `${pct}%` }}
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
 
-                      return (
-                        <div key={slot} className="space-y-1.5">
-                          <div className="font-mono-num text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
-                            {ui.slots[slot]}
+                        <div className="grid grid-cols-2 gap-2 border-t border-[#18181B]/20 pt-2.5 font-mono-num text-xs">
+                          <div className="border border-[#18181B]/30 bg-[#F5F3EE] px-2.5 py-1.5">
+                            <div className="text-[10px] font-bold uppercase text-[#52525B]">
+                              {ui.statLabels.mag_size}
+                            </div>
+                            <div className="font-black text-[#18181B]">
+                              {formatWeaponStat(weapon.mag_size, 0, ui.notApplicable)}
+                            </div>
                           </div>
-                          <div className="space-y-1.5">
-                            {options.map((att) => {
-                              const isEquipped = equipped?.slug === att.slug;
-                              const deltas = [
-                                att.damage_delta !== 0
-                                  ? `${ui.statLabels.damage} ${formatDeltaBadge(att.damage_delta)}`
-                                  : null,
-                                att.accuracy_delta !== 0
-                                  ? `${ui.statLabels.accuracy} ${formatDeltaBadge(att.accuracy_delta)}`
-                                  : null,
-                                att.range_delta !== 0
-                                  ? `${ui.statLabels.range_stat} ${formatDeltaBadge(att.range_delta)}`
-                                  : null,
-                                att.mag_size_delta !== 0
-                                  ? `${ui.statLabels.mag_size} ${formatDeltaBadge(att.mag_size_delta)}`
-                                  : null,
-                              ].filter((item): item is string => item !== null);
+                          <div className="border border-[#18181B]/30 bg-[#F5F3EE] px-2.5 py-1.5">
+                            <div className="text-[10px] font-bold uppercase text-[#52525B]">
+                              {ui.statLabels.base_price_usd}
+                            </div>
+                            <div className="font-black text-[#18181B]">
+                              {formatCurrency(weapon.base_price_usd, ui.notApplicable)}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right: Acquisition, Base Variant & Modification Slots */}
+                      <div className="space-y-3 border border-[#18181B] bg-[#FFFFFF] p-3.5">
+                        <div className="space-y-2 border-b border-[#18181B]/20 pb-2.5 text-xs">
+                          {weapon.is_unique && (
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                                {ui.baseWeaponLabel}
+                              </span>
+                              <span className="font-bold text-[#18181B]">
+                                {weapon.base_weapon}
+                              </span>
+                            </div>
+                          )}
+                          <div>
+                            <div className="font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                              {ui.howToGetLabel}
+                            </div>
+                            <div className="mt-0.5 text-xs font-medium text-[#18181B]">
+                              {weapon.how_to_get}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-1.5 font-mono-num text-[11px] font-black uppercase text-[#18181B]">
+                              <Wrench className="h-3.5 w-3.5 text-[#FF3B7F]" />
+                              <span>{ui.modificationsTitle}</span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={cn(
+                                  "border border-[#18181B] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]",
+                                  weapon.modifications.slot_status === "modifiable"
+                                    ? "bg-[#14B8A6]"
+                                    : weapon.modifications.slot_status === "unique_preset"
+                                      ? "bg-[#F59E0B]"
+                                      : "bg-[#EBE8E0] text-[#52525B]",
+                                )}
+                              >
+                                {ui.slotStatuses[weapon.modifications.slot_status]}
+                              </span>
+
+                              {weapon.modifications.total_slots !== null && (
+                                <span className="border border-[#18181B] bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#18181B]">
+                                  {formatMessage(ui.slotsCountLabel, {
+                                    count: weapon.modifications.total_slots,
+                                  })}
+                                </span>
+                              )}
+
+                              <span className="border border-[#18181B]/40 bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
+                                {weapon.modifications.slots_verified
+                                  ? ui.slotsVerifiedBadge
+                                  : ui.slotsPendingBadge}
+                              </span>
+                            </div>
+                          </div>
+
+                          <p className="text-xs text-[#52525B]">{modSummary}</p>
+
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                            {WEAPON_MOD_SLOT_ORDER.map((slotKey) => {
+                              const slotCfg = weapon.modifications.slots[slotKey];
+                              const state = slotCfg.available;
+                              const isPreset =
+                                state === true &&
+                                weapon.modifications.slot_status === "unique_preset";
+                              const stateLabel =
+                                state === null
+                                  ? ui.slotStates.pending
+                                  : state
+                                    ? isPreset
+                                      ? ui.slotStates.preset
+                                      : ui.slotStates.available
+                                    : ui.slotStates.unavailable;
 
                               return (
-                                <button
-                                  key={att.slug}
-                                  type="button"
-                                  aria-pressed={isEquipped}
-                                  onClick={() =>
-                                    handleToggleAttachment(selectedWeapon.slug, att)
-                                  }
+                                <div
+                                  key={slotKey}
                                   className={cn(
-                                    "w-full border-[1.5px] border-[#18181B] p-2.5 text-left transition-colors",
-                                    isEquipped
-                                      ? "bg-[#18181B] text-[#F5F3EE]"
-                                      : "bg-[#FFFFFF] text-[#18181B] hover:bg-[#F5F3EE]",
+                                    "border px-2 py-1.5 font-mono-num",
+                                    state === true
+                                      ? isPreset
+                                        ? "border-[#18181B] bg-[#F59E0B]/20 text-[#18181B]"
+                                        : "border-[#18181B] bg-[#14B8A6]/20 text-[#18181B]"
+                                      : state === null
+                                        ? "border-dashed border-[#18181B]/50 bg-[#F5F3EE] text-[#52525B]"
+                                        : "border-[#18181B]/25 bg-[#F5F3EE]/60 text-[#52525B]",
                                   )}
                                 >
-                                  <div className="flex items-start justify-between gap-2">
-                                    <div className="flex items-center gap-2 min-w-0">
-                                      <span
-                                        className={cn(
-                                          "flex h-4 w-4 shrink-0 items-center justify-center border",
-                                          isEquipped
-                                            ? "border-[#14B8A6] bg-[#14B8A6] text-[#18181B]"
-                                            : "border-[#18181B] bg-[#F5F3EE]",
-                                        )}
-                                      >
-                                        {isEquipped && <Check className="h-3 w-3 stroke-[3]" />}
-                                      </span>
-                                      <span className="text-xs font-bold leading-snug">
-                                        {pickLocalized(locale, att.name_en, att.name_pl)}
-                                      </span>
-                                    </div>
-
-                                    <div className="font-mono-num text-xs font-bold shrink-0 flex items-center gap-1.5">
-                                      {att.price_override !== null &&
-                                        att.price_override !== att.default_price && (
-                                          <span
-                                            className={cn(
-                                              "text-[10px] line-through",
-                                              isEquipped ? "text-[#A1A1AA]" : "text-[#52525B]",
-                                            )}
-                                          >
-                                            {formatCurrency(att.default_price)}
-                                          </span>
-                                        )}
-                                      <span
-                                        className={cn(
-                                          att.effective_price === 0 &&
-                                            (isEquipped ? "text-[#14B8A6]" : "text-[#14B8A6]"),
-                                        )}
-                                      >
-                                        {att.effective_price === 0
-                                          ? ui.freeLabel
-                                          : formatCurrency(att.effective_price)}
-                                      </span>
-                                    </div>
+                                  <div className="text-[10px] font-bold uppercase">
+                                    {ui.slots[slotKey]}
                                   </div>
-
-                                  {deltas.length > 0 && (
-                                    <div className="mt-1.5 pl-6 flex flex-wrap gap-1">
-                                      {deltas.map((deltaText) => (
-                                        <span
-                                          key={deltaText}
-                                          className={cn(
-                                            "border px-1.5 py-0.5 font-mono-num text-[10px] font-bold",
-                                            isEquipped
-                                              ? "border-[#F5F3EE]/40 bg-[#27272A] text-[#F5F3EE]"
-                                              : "border-[#18181B]/40 bg-[#EBE8E0] text-[#18181B]",
-                                          )}
-                                        >
-                                          {deltaText}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  )}
-                                </button>
+                                  <div className="text-[10px]">{stateLabel}</div>
+                                </div>
                               );
                             })}
                           </div>
                         </div>
-                      );
-                    })}
-                  </>
-                )}
-              </div>
-            </>
-          )}
-        </aside>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

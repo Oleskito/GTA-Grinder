@@ -4,8 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 const EXCLUDED_SITEMAP_PATHS = new Set([
-  "/weapons",
-  "/pl/weapons",
   "/vehicles",
   "/pl/vehicles",
   "/roi",

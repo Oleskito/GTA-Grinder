@@ -139,6 +139,96 @@ def _null_if_empty(value: str | None) -> str | None:
     return stripped if stripped else None
 
 
+def _is_missing_cell(value: str | None) -> bool:
+    """Return True if a CSV cell is blank or a placeholder missing token."""
+    if value is None:
+        return True
+    cleaned = value.strip().lower()
+    return cleaned in ("", "nan", "null", "n/a", "na", "none")
+
+
+def _parse_bool(value: str | None) -> bool:
+    """Parse strict boolean CSV cells ('True'/'False')."""
+    return (value or "").strip().lower() == "true"
+
+
+def _parse_optional_bool(value: str | None) -> bool | None:
+    """Parse nullable boolean CSV cells, returning None when empty or NaN."""
+    if _is_missing_cell(value):
+        return None
+    return _parse_bool(value)
+
+
+def _parse_optional_float(value: str | None) -> float | None:
+    """Parse nullable numeric float CSV cells, returning None when missing."""
+    if _is_missing_cell(value):
+        return None
+    return float(value.strip())  # type: ignore[union-attr]
+
+
+def _parse_optional_int(value: str | None) -> int | None:
+    """Parse nullable integer CSV cells, returning None when missing."""
+    if _is_missing_cell(value):
+        return None
+    return int(float(value.strip()))  # type: ignore[union-attr]
+
+
+def load_weapons_from_csvs(data_dir: Path = DATA_DIR) -> list[dict[str, Any]]:
+    """Merge 07_weapons_database.csv and 08_weapons_modifications.csv by weapon ID."""
+    mods_by_id: dict[str, dict[str, str]] = {}
+    for mod_row in _read_csv(data_dir, "08_weapons_modifications.csv"):
+        weapon_id = mod_row["weapon_id"].strip()
+        mods_by_id[weapon_id] = mod_row
+
+    slot_keys = ("barrel", "grip", "tactical", "magazine", "muzzle", "optics", "stock")
+    weapons: list[dict[str, Any]] = []
+
+    for idx, row in enumerate(_read_csv(data_dir, "07_weapons_database.csv"), start=1):
+        weapon_code = row["id"].strip()
+        mod_row = mods_by_id.get(weapon_code)
+        if mod_row is None:
+            raise ValueError(f"Missing modification row for weapon_id={weapon_code}")
+
+        name = row["name"].strip()
+        modifications_slots = {
+            slot: {
+                "available": _parse_optional_bool(mod_row[slot]),
+                "options": [],
+            }
+            for slot in slot_keys
+        }
+
+        weapons.append(
+            {
+                "id": idx,
+                "weapon_code": weapon_code,
+                "slug": slugify(f"{weapon_code}-{name}"),
+                "name": name,
+                "category_en": row["category_en"].strip(),
+                "category_pl": row["category_pl"].strip(),
+                "is_unique": _parse_bool(row["is_unique"]),
+                "base_weapon": row["base_weapon"].strip() or name,
+                "moddable": _parse_bool(row["moddable"]),
+                "base_price_usd": _parse_optional_int(row["base_price_usd"]),
+                "damage": _parse_optional_float(row["damage"]),
+                "accuracy": _parse_optional_float(row["accuracy"]),
+                "handling": _parse_optional_float(row["handling"]),
+                "weapon_range": _parse_optional_float(row["range"]),
+                "mag_size": _parse_optional_int(row["mag_size"]),
+                "how_to_get": row["how_to_get"].strip(),
+                "stats_verified": _parse_bool(row["stats_verified"]),
+                "slot_status": mod_row["slot_status"].strip(),
+                "total_slots": _parse_optional_int(mod_row["total_slots"]),
+                "slots_verified": _parse_bool(mod_row["slots_verified"]),
+                "summary_en": mod_row["summary_en"].strip(),
+                "summary_pl": mod_row["summary_pl"].strip(),
+                "modifications_slots": modifications_slots,
+            }
+        )
+
+    return weapons
+
+
 def load_cheats_from_csv(data_dir: Path = DATA_DIR) -> list[dict[str, Any]]:
     """Load and translate all 61 real cheats from 06_cheat_codes_61.csv."""
     rows = _read_csv(data_dir, "06_cheat_codes_61.csv")
@@ -557,26 +647,50 @@ def _upsert_progress_items(session: Session, rows: list[dict[str, Any]]) -> int:
     return len(rows)
 
 
+def _upsert_weapons(session: Session, rows: list[dict[str, Any]]) -> int:
+    """Replace stale weapons and upsert all merged real weapon rows."""
+    valid_ids = {row["id"] for row in rows}
+    session.execute(delete(Weapon).where(Weapon.id.notin_(valid_ids)))
+    session.flush()
+
+    for row in rows:
+        instance = session.get(Weapon, row["id"])
+        if instance is None:
+            instance = session.scalar(
+                select(Weapon).where(Weapon.weapon_code == row["weapon_code"])
+            )
+        if instance is None:
+            session.add(Weapon(**row))
+        else:
+            for field, value in row.items():
+                if field == "id":
+                    continue
+                setattr(instance, field, value)
+    session.flush()
+    return len(rows)
+
+
 def seed_database(session: Session, data_dir: Path = DATA_DIR) -> dict[str, int]:
     """Clear placeholder mock records and idempotently seed all real CSV datasets."""
-    # Weapons, vehicles, and businesses remain empty until real in-game stats are verified.
+    # Vehicles and businesses remain empty until real in-game stats are verified.
     session.execute(delete(WeaponAttachment))
-    session.execute(delete(Weapon))
     session.execute(delete(Attachment))
     session.execute(delete(Vehicle))
     session.execute(delete(Business))
     session.flush()
 
+    weapon_rows = load_weapons_from_csvs(data_dir)
     cheat_rows = load_cheats_from_csv(data_dir)
     progress_rows = load_progress_items_from_csvs(data_dir)
 
+    weapons_count = _upsert_weapons(session, weapon_rows)
     cheats_count = _upsert_cheats(session, cheat_rows)
     progress_count = _upsert_progress_items(session, progress_rows)
 
     session.commit()
 
     return {
-        "weapons": 0,
+        "weapons": weapons_count,
         "attachments": 0,
         "weapon_attachments": 0,
         "vehicles": 0,

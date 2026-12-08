@@ -36,10 +36,11 @@ def resolve_output_dir(output_dir: Path | None = None) -> Path:
 
 
 def _write_json_file(target_path: Path, items: list[BaseModel]) -> None:
-    """Serialize validated Pydantic models to formatted UTF-8 JSON."""
+    """Serialize validated Pydantic models to formatted UTF-8 JSON with LF newlines."""
     payload = [item.model_dump(mode="json") for item in items]
     content = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
-    target_path.write_text(content, encoding="utf-8")
+    with target_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(content)
 
 
 def export_all(session: Session, output_dir: Path | None = None) -> dict[str, Path]:

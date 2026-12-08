@@ -1,54 +1,71 @@
 export type WeaponCategory =
-  | "pistol"
-  | "smg"
-  | "rifle"
-  | "shotgun"
-  | "sniper"
-  | "heavy"
-  | "melee"
-  | "throwable";
+  | "Pistols"
+  | "Revolvers"
+  | "Submachine Guns"
+  | "Shotguns"
+  | "Assault Rifles"
+  | "Tactical Rifles"
+  | "Machine Guns"
+  | "Sniper Rifles"
+  | "Launchers"
+  | "Explosives"
+  | "Melee";
 
-export type AttachmentSlot =
-  | "muzzle"
-  | "optic"
-  | "magazine"
+export type WeaponModSlotKey =
+  | "barrel"
   | "grip"
-  | "flashlight"
-  | "finish";
+  | "tactical"
+  | "magazine"
+  | "muzzle"
+  | "optics"
+  | "stock";
 
-export interface WeaponAttachment {
-  id: number;
-  slug: string;
+export type WeaponSlotStatus = "modifiable" | "unique_preset" | "not_moddable";
+
+export interface WeaponAttachmentOption {
+  id: string;
   name_en: string;
   name_pl: string;
-  slot: AttachmentSlot;
-  default_price: number;
-  price_override: number | null;
-  effective_price: number;
-  damage_delta: number;
-  accuracy_delta: number;
-  range_delta: number;
-  mag_size_delta: number;
+  price_usd: number;
+  damage_delta?: number;
+  accuracy_delta?: number;
+  handling_delta?: number;
+  range_delta?: number;
+  mag_size_delta?: number;
+}
+
+export interface WeaponSlotConfig {
+  available: boolean | null;
+  options: WeaponAttachmentOption[];
+}
+
+export interface WeaponModifications {
+  slot_status: WeaponSlotStatus;
+  total_slots: number | null;
+  slots_verified: boolean;
+  summary_en: string;
+  summary_pl: string;
+  slots: Record<WeaponModSlotKey, WeaponSlotConfig>;
 }
 
 export interface Weapon {
-  id: number;
+  id: string;
   slug: string;
-  name_en: string;
-  name_pl: string;
-  category: WeaponCategory;
-  ammo_type: string | null;
+  name: string;
+  category_en: WeaponCategory;
+  category_pl: string;
+  is_unique: boolean;
+  base_weapon: string;
+  moddable: boolean;
+  base_price_usd: number | null;
+  damage: number | null;
+  accuracy: number | null;
+  handling: number | null;
+  range: number | null;
   mag_size: number | null;
-  base_price: number;
-  dps: number | null;
-  damage: number;
-  fire_rate: number;
-  accuracy: number;
-  range_stat: number;
-  reload_time_sec: number | null;
-  unlock_requirement_en: string | null;
-  unlock_requirement_pl: string | null;
-  attachments: WeaponAttachment[];
+  how_to_get: string;
+  stats_verified: boolean;
+  modifications: WeaponModifications;
 }
 
 export type VehicleClass =
