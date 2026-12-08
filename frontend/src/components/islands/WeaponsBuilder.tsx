@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowUp,
@@ -68,6 +68,24 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isCompareModalOpen) {
+      return;
+    }
+    if (compareIds.length === 0) {
+      setIsCompareModalOpen(false);
+      return;
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsCompareModalOpen(false);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isCompareModalOpen, compareIds.length]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<WeaponCategoryFilter, number> = {
@@ -171,8 +189,138 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
     );
   }
 
+  function handleClearCompare() {
+    setCompareIds([]);
+    setIsCompareModalOpen(false);
+  }
+
+  function renderComparisonTable() {
+    return (
+      <div className="overflow-x-auto bg-[#FFFFFF]">
+        <table className="w-full min-w-[600px] border-collapse text-left">
+          <thead>
+            <tr className="border-b border-[#18181B] bg-[#F5F3EE]">
+              <th className="w-36 px-3.5 py-2.5 font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
+                {cols.name}
+              </th>
+              {compareWeapons.map((cw) => (
+                <th key={cw.id} className="border-l border-[#18181B]/25 px-3.5 py-2.5 align-top">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-xs font-black uppercase text-[#18181B]">{cw.name}</div>
+                      <div className="font-mono-num text-[10px] uppercase text-[#52525B]">
+                        {pickLocalized(locale, cw.category_en, cw.category_pl)}
+                        {cw.is_unique ? ` · ${ui.uniqueBadge}` : ""}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleCompare(cw.id)}
+                      aria-label={`${ui.compareRemove} ${cw.name}`}
+                      className="shrink-0 border border-[#18181B] bg-[#F5F3EE] p-0.5 text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#18181B]/20 font-mono-num text-xs">
+            {(
+              [
+                { key: "damage", label: cols.damage, decimals: 1 },
+                { key: "accuracy", label: cols.accuracy, decimals: 1 },
+                { key: "handling", label: cols.handling, decimals: 1 },
+                { key: "range", label: cols.range, decimals: 1 },
+                { key: "mag_size", label: cols.magSize, decimals: 0 },
+              ] as const
+            ).map(({ key, label, decimals }) => (
+              <tr key={key}>
+                <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                  {label}
+                </td>
+                {compareWeapons.map((cw) => {
+                  const val = cw[key];
+                  const isBest =
+                    compareHighlights[key] !== null && val === compareHighlights[key];
+                  return (
+                    <td
+                      key={cw.id}
+                      className={cn(
+                        "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
+                        isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
+                      )}
+                    >
+                      {formatWeaponStat(val, decimals, ui.notApplicable)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+
+            <tr>
+              <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                {cols.price}
+              </td>
+              {compareWeapons.map((cw) => {
+                const isBest =
+                  compareHighlights.base_price_usd !== null &&
+                  cw.base_price_usd === compareHighlights.base_price_usd;
+                return (
+                  <td
+                    key={cw.id}
+                    className={cn(
+                      "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
+                      isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
+                    )}
+                  >
+                    {formatCurrency(cw.base_price_usd, ui.notApplicable)}
+                  </td>
+                );
+              })}
+            </tr>
+
+            <tr>
+              <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                {ui.modificationsTitle}
+              </td>
+              {compareWeapons.map((cw) => (
+                <td
+                  key={cw.id}
+                  className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#18181B]"
+                >
+                  <span className="font-mono-num font-bold uppercase">
+                    {ui.slotStatuses[cw.modifications.slot_status]}
+                  </span>
+                  <div className="mt-0.5 text-[#52525B]">
+                    {pickLocalized(locale, cw.modifications.summary_en, cw.modifications.summary_pl)}
+                  </div>
+                </td>
+              ))}
+            </tr>
+
+            <tr>
+              <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
+                {ui.howToGetLabel}
+              </td>
+              {compareWeapons.map((cw) => (
+                <td
+                  key={cw.id}
+                  className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#52525B]"
+                >
+                  {cw.how_to_get}
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-6">
+    <div className={cn("space-y-6", compareWeapons.length > 0 && "pb-24")}>
       {/* Controls & Filters */}
       <div className="editorial-panel p-4 space-y-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -313,7 +461,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
             </div>
             <button
               type="button"
-              onClick={() => setCompareIds([])}
+              onClick={handleClearCompare}
               className="inline-flex items-center gap-1 border border-[#18181B] bg-[#FFFFFF] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
             >
               <X className="h-3 w-3" />
@@ -321,132 +469,7 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
             </button>
           </div>
 
-          <div className="overflow-x-auto bg-[#FFFFFF]">
-            <table className="w-full min-w-[600px] border-collapse text-left">
-              <thead>
-                <tr className="border-b border-[#18181B] bg-[#F5F3EE]">
-                  <th className="w-36 px-3.5 py-2.5 font-mono-num text-[11px] font-bold uppercase text-[#52525B]">
-                    {cols.name}
-                  </th>
-                  {compareWeapons.map((cw) => (
-                    <th key={cw.id} className="border-l border-[#18181B]/25 px-3.5 py-2.5 align-top">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="text-xs font-black uppercase text-[#18181B]">
-                            {cw.name}
-                          </div>
-                          <div className="font-mono-num text-[10px] uppercase text-[#52525B]">
-                            {pickLocalized(locale, cw.category_en, cw.category_pl)}
-                            {cw.is_unique ? ` · ${ui.uniqueBadge}` : ""}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => handleToggleCompare(cw.id)}
-                          aria-label={`${ui.compareRemove} ${cw.name}`}
-                          className="shrink-0 border border-[#18181B] bg-[#F5F3EE] p-0.5 text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#18181B]/20 font-mono-num text-xs">
-                {(
-                  [
-                    { key: "damage", label: cols.damage, decimals: 1 },
-                    { key: "accuracy", label: cols.accuracy, decimals: 1 },
-                    { key: "handling", label: cols.handling, decimals: 1 },
-                    { key: "range", label: cols.range, decimals: 1 },
-                    { key: "mag_size", label: cols.magSize, decimals: 0 },
-                  ] as const
-                ).map(({ key, label, decimals }) => (
-                  <tr key={key}>
-                    <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
-                      {label}
-                    </td>
-                    {compareWeapons.map((cw) => {
-                      const val = cw[key];
-                      const isBest =
-                        compareHighlights[key] !== null && val === compareHighlights[key];
-                      return (
-                        <td
-                          key={cw.id}
-                          className={cn(
-                            "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
-                            isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
-                          )}
-                        >
-                          {formatWeaponStat(val, decimals, ui.notApplicable)}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
-
-                <tr>
-                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
-                    {cols.price}
-                  </td>
-                  {compareWeapons.map((cw) => {
-                    const isBest =
-                      compareHighlights.base_price_usd !== null &&
-                      cw.base_price_usd === compareHighlights.base_price_usd;
-                    return (
-                      <td
-                        key={cw.id}
-                        className={cn(
-                          "border-l border-[#18181B]/25 px-3.5 py-2 font-bold",
-                          isBest ? "bg-[#14B8A6]/25 text-[#18181B]" : "text-[#18181B]",
-                        )}
-                      >
-                        {formatCurrency(cw.base_price_usd, ui.notApplicable)}
-                      </td>
-                    );
-                  })}
-                </tr>
-
-                <tr>
-                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
-                    {ui.modificationsTitle}
-                  </td>
-                  {compareWeapons.map((cw) => (
-                    <td
-                      key={cw.id}
-                      className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#18181B]"
-                    >
-                      <span className="font-mono-num font-bold uppercase">
-                        {ui.slotStatuses[cw.modifications.slot_status]}
-                      </span>
-                      <div className="mt-0.5 text-[#52525B]">
-                        {pickLocalized(
-                          locale,
-                          cw.modifications.summary_en,
-                          cw.modifications.summary_pl,
-                        )}
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <td className="bg-[#F5F3EE]/60 px-3.5 py-2 font-bold uppercase text-[#52525B]">
-                    {ui.howToGetLabel}
-                  </td>
-                  {compareWeapons.map((cw) => (
-                    <td
-                      key={cw.id}
-                      className="border-l border-[#18181B]/25 px-3.5 py-2 text-[11px] font-sans text-[#52525B]"
-                    >
-                      {cw.how_to_get}
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          {renderComparisonTable()}
         </section>
       )}
 
@@ -747,12 +770,6 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
                                   })}
                                 </span>
                               )}
-
-                              <span className="border border-[#18181B]/40 bg-[#F5F3EE] px-1.5 py-0.5 font-mono-num text-[10px] font-bold uppercase text-[#52525B]">
-                                {weapon.modifications.slots_verified
-                                  ? ui.slotsVerifiedBadge
-                                  : ui.slotsPendingBadge}
-                              </span>
                             </div>
                           </div>
 
@@ -806,6 +823,99 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
           </div>
         )}
       </div>
+
+      {/* Sticky Bottom Compare Bar */}
+      {compareWeapons.length > 0 && (
+        <div
+          role="region"
+          aria-label={formatMessage(ui.compareBarButton, { count: compareWeapons.length })}
+          className="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-2.5"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+              {compareWeapons.map((cw) => (
+                <span
+                  key={cw.id}
+                  className="inline-flex items-center gap-1 border border-[#18181B] bg-[#FFFFFF] px-2 py-1 font-mono-num text-[11px] font-bold text-[#18181B]"
+                >
+                  <span className="truncate max-w-[160px]">{cw.name}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleCompare(cw.id)}
+                    aria-label={`${ui.compareRemove} ${cw.name}`}
+                    className="text-[#52525B] hover:text-[#FF3B7F]"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleClearCompare}
+                className="border-[1.5px] border-[#18181B] bg-[#FFFFFF] px-3 py-1.5 font-mono-num text-xs font-bold uppercase text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
+              >
+                {ui.compareClearShort}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsCompareModalOpen(true)}
+                className="inline-flex items-center gap-1.5 border-[1.5px] border-[#18181B] bg-[#14B8A6] px-3.5 py-1.5 font-mono-num text-xs font-black uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+              >
+                <GitCompareArrows className="h-3.5 w-3.5" />
+                <span>{formatMessage(ui.compareBarButton, { count: compareWeapons.length })}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Comparison Modal Overlay */}
+      {isCompareModalOpen && compareWeapons.length > 0 && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="weapon-compare-modal-title"
+          onClick={() => setIsCompareModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#18181B]/70 p-4"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="editorial-panel w-full max-w-5xl max-h-[85vh] flex flex-col overflow-hidden bg-[#FFFFFF]"
+          >
+            <div className="flex items-center justify-between border-b-[1.5px] border-[#18181B] bg-[#EBE8E0] px-4 py-3">
+              <div className="flex items-center gap-2 font-mono-num text-xs font-black uppercase text-[#18181B]">
+                <GitCompareArrows className="h-4 w-4 text-[#FF3B7F]" />
+                <h2 id="weapon-compare-modal-title">
+                  {formatMessage(ui.compareTitle, { count: compareWeapons.length })}
+                </h2>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleClearCompare}
+                  className="border border-[#18181B] bg-[#FFFFFF] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#18181B] hover:bg-[#FF3B7F] hover:text-[#FFFFFF] transition-colors"
+                >
+                  {ui.compareClear}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsCompareModalOpen(false)}
+                  aria-label={ui.compareClose}
+                  className="border border-[#18181B] bg-[#18181B] px-2.5 py-1 font-mono-num text-[11px] font-bold uppercase text-[#F5F3EE] hover:bg-[#FF3B7F] transition-colors"
+                >
+                  {ui.compareClose}
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-y-auto">{renderComparisonTable()}</div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
