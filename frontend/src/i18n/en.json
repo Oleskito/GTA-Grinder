@@ -596,7 +596,25 @@
         "clearFilters": "Reset filters",
         "copy": "Copy",
         "copied": "Copied!",
-        "tbaSequence": "TBA — D-Pad sequence pending in-game verification"
+        "tbaSequence": "TBA — D-Pad sequence pending in-game verification",
+        "detailsLink": "Details ↗"
+      },
+      "detail": {
+        "backToAll": "Back to All Cheat Codes",
+        "titleTemplate": "{name} — GTA VI Cheat Code & Button Sequence | GTAGRINDER.COM",
+        "descriptionTemplate": "{name} ({category}) in GTA VI: {effect} Includes PS5 & Xbox Series X|S button combinations and activation steps.",
+        "effectTitle": "Cheat Effect",
+        "sequencesTitle": "PS5 & Xbox Button Combinations",
+        "phoneTriggerPrefix": "Phone Trigger",
+        "phoneTriggerPs5": "↑ → Hold L1 → Press R1",
+        "phoneTriggerXbox": "↑ → Hold LB → Press RB",
+        "phoneNumberLabel": "In-Game Phone Number",
+        "copySequence": "Copy Sequence",
+        "copyPhone": "Copy Number",
+        "trophiesSavingTitle": "Trophies, Achievements & Saving",
+        "disablesTrophiesYes": "Activating this cheat immediately disables trophies, achievements, and game saving for the current session. Create a manual save beforehand.",
+        "disablesTrophiesNo": "This cheat does not disable trophies, achievements, or game saving.",
+        "relatedTitle": "Related {category} Cheats"
       },
       "faq": [
         {

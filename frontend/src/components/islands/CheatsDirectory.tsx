@@ -7,6 +7,11 @@ import {
   pickLocalized,
   type Locale,
 } from "@/i18n/utils";
+import {
+  buildCheatRouteIndex,
+  getCheatKeycapStyle,
+  normalizeCheatTokens,
+} from "@/lib/cheatRoutes";
 import { cn } from "@/lib/utils";
 import type { Cheat, CheatCategory } from "@/types/data";
 
@@ -28,67 +33,11 @@ const CATEGORIES: readonly ("all" | CheatCategory)[] = [
 
 const PLATFORMS: readonly ConsolePlatform[] = ["ps5", "xbox"];
 
-const SYMBOL_NORMALIZER: Record<string, string> = {
-  G: "↑",
-  U: "↑",
-  UP: "↑",
-  "↑": "↑",
-  D: "↓",
-  DOWN: "↓",
-  "↓": "↓",
-  L: "←",
-  LEFT: "←",
-  "←": "←",
-  P: "→",
-  R: "→",
-  RIGHT: "→",
-  "→": "→",
-  TRIANGLE: "△",
-  "△": "△",
-  CIRCLE: "○",
-  "○": "○",
-  SQUARE: "□",
-  "□": "□",
-  CROSS: "✕",
-  X: "✕",
-  "✕": "✕",
-};
-
-function normalizeTokens(sequence: string | null): string[] {
-  if (!sequence) {
-    return [];
-  }
-  return sequence
-    .split(",")
-    .map((part) => part.trim())
-    .filter(Boolean)
-    .map((token) => SYMBOL_NORMALIZER[token.toUpperCase()] ?? token);
-}
-
-function getKeycapStyle(symbol: string): string {
-  switch (symbol) {
-    case "↑":
-    case "↓":
-    case "←":
-    case "→":
-      return "bg-[#FFFFFF] text-[#18181B]";
-    case "△":
-      return "bg-[#14B8A6] text-[#18181B]";
-    case "○":
-      return "bg-[#FF3B7F] text-[#FFFFFF]";
-    case "□":
-      return "bg-[#F59E0B] text-[#18181B]";
-    case "✕":
-      return "bg-[#18181B] text-[#F5F3EE]";
-    default:
-      return "bg-[#EBE8E0] text-[#18181B]";
-  }
-}
-
 export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps) {
   const t = getTranslations(locale);
   const ui = t.modules.cheats.ui;
   const cols = t.modules.cheats.columns;
+  const cheatRouteIndex = useMemo(() => buildCheatRouteIndex(cheats), [cheats]);
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<"all" | CheatCategory>("all");
@@ -283,7 +232,7 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
         ) : (
           <div className="divide-y divide-[#18181B]/25">
             {filteredCheats.map((cheat) => {
-              const tokens = normalizeTokens(cheat.dpad_sequence);
+              const tokens = normalizeCheatTokens(cheat.dpad_sequence);
               const isCopied = copiedId === cheat.id;
               const unlockRequirement = pickLocalized(
                 locale,
@@ -336,31 +285,40 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
                       )}
                     </div>
 
-                    <button
-                      type="button"
-                      disabled={tokens.length === 0}
-                      onClick={() => handleCopy(cheat.id, tokens)}
-                      className={cn(
-                        "inline-flex items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase transition-colors shrink-0",
-                        tokens.length === 0
-                          ? "bg-[#EBE8E0] text-[#52525B] cursor-not-allowed"
-                          : isCopied
-                            ? "bg-[#14B8A6] text-[#18181B]"
-                            : "bg-[#18181B] text-[#F5F3EE] hover:bg-[#FF3B7F]",
-                      )}
-                    >
-                      {isCopied ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>{ui.copied}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>{ui.copy}</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                      <a
+                        href={cheatRouteIndex.getDetailHref(cheat.id, locale)}
+                        className="inline-flex items-center justify-center border-[1.5px] border-[#18181B] bg-[#F5F3EE] px-2.5 py-1.5 font-mono-num text-xs font-bold uppercase text-[#18181B] hover:bg-[#18181B] hover:text-[#F5F3EE] transition-colors"
+                      >
+                        {ui.detailsLink}
+                      </a>
+
+                      <button
+                        type="button"
+                        disabled={tokens.length === 0}
+                        onClick={() => handleCopy(cheat.id, tokens)}
+                        className={cn(
+                          "inline-flex items-center justify-center gap-1.5 border-[1.5px] border-[#18181B] px-3 py-1.5 font-mono-num text-xs font-bold uppercase transition-colors",
+                          tokens.length === 0
+                            ? "bg-[#EBE8E0] text-[#52525B] cursor-not-allowed"
+                            : isCopied
+                              ? "bg-[#14B8A6] text-[#18181B]"
+                              : "bg-[#18181B] text-[#F5F3EE] hover:bg-[#FF3B7F]",
+                        )}
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            <span>{ui.copied}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>{ui.copy}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   <div className="border border-[#18181B] bg-[#F5F3EE] p-2.5 flex flex-wrap items-center gap-2.5">
@@ -393,7 +351,7 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
                             key={`${cheat.slug}-${idx}-${symbol}`}
                             className={cn(
                               "inline-flex h-8 min-w-[2rem] items-center justify-center border-[1.5px] border-[#18181B] px-2 font-mono-num text-sm font-black",
-                              getKeycapStyle(symbol),
+                              getCheatKeycapStyle(symbol),
                             )}
                           >
                             {symbol}

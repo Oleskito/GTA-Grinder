@@ -1,0 +1,18 @@
+---
+import CheatDetailPage from "@/components/CheatDetailPage.astro";
+import cheatsRaw from "@/data/cheats.json";
+import { buildCheatRouteIndex } from "@/lib/cheatRoutes";
+import type { Cheat } from "@/types/data";
+
+export function getStaticPaths() {
+  const routeIndex = buildCheatRouteIndex(cheatsRaw as Cheat[]);
+  return routeIndex.entries.map(({ cheat, slug }) => ({
+    params: { slug },
+    props: { cheat, slug, routeIndex },
+  }));
+}
+
+const { cheat, slug, routeIndex } = Astro.props;
+---
+
+<CheatDetailPage locale="en" cheat={cheat} slug={slug} routeIndex={routeIndex} />

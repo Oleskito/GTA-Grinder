@@ -161,6 +161,7 @@ export interface Cheat {
   unlock_requirement_en: string | null;
   unlock_requirement_pl: string | null;
   dpad_sequence: string | null;
+  phone_code?: string | null;
   verification_status: CheatVerificationStatus;
   disables_trophies: boolean;
   disables_saving: boolean;

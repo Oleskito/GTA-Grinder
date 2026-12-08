@@ -596,7 +596,25 @@
         "clearFilters": "Wyczyść filtry",
         "copy": "Kopiuj",
         "copied": "Skopiowano!",
-        "tbaSequence": "Sekwencja przycisków w trakcie weryfikacji w grze"
+        "tbaSequence": "Sekwencja przycisków w trakcie weryfikacji w grze",
+        "detailsLink": "Szczegóły ↗"
+      },
+      "detail": {
+        "backToAll": "Powrót do Wszystkich Kodów",
+        "titleTemplate": "{name} — Kod do GTA VI i Sekwencja Przycisków | GTAGRINDER.COM",
+        "descriptionTemplate": "{name} ({category}) w GTA VI: {effect} Zawiera kombinacje przycisków PS5 i Xbox Series X|S oraz instrukcję aktywacji.",
+        "effectTitle": "Działanie kodu",
+        "sequencesTitle": "Kombinacje przycisków PS5 i Xbox",
+        "phoneTriggerPrefix": "Aktywacja przez telefon",
+        "phoneTriggerPs5": "↑ → Przytrzymaj L1 → Wciśnij R1",
+        "phoneTriggerXbox": "↑ → Przytrzymaj LB → Wciśnij RB",
+        "phoneNumberLabel": "Numer telefonu w grze",
+        "copySequence": "Kopiuj sekwencję",
+        "copyPhone": "Kopiuj numer",
+        "trophiesSavingTitle": "Trofea, Osiągnięcia i Zapis Gry",
+        "disablesTrophiesYes": "Aktywacja tego kodu natychmiast wyłącza trofea, osiągnięcia oraz zapisywanie gry w bieżącej sesji. Wykonaj wcześniej ręczny zapis.",
+        "disablesTrophiesNo": "Ten kod nie blokuje trofeów, osiągnięć ani zapisywania gry.",
+        "relatedTitle": "Powiązane kody: {category}"
       },
       "faq": [
         {
