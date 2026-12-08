@@ -52,6 +52,7 @@ const countMap: Record<ModuleKey, number> = {
 
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
+const isPlaceholderModule = moduleKey === "vehicles" || moduleKey === "roi";
 const badgeLabel =
   totalCount > 0
     ? `${totalCount} ${t.hub.recordsUnit}`
@@ -65,6 +66,7 @@ const badgeLabel =
   description={mod.metaDescription}
   locale={locale}
   currentPath={currentPath}
+  noindex={isPlaceholderModule}
 >
   <div class="mb-4 flex items-center justify-between gap-4">
     <a

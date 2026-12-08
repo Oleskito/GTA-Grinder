@@ -13,9 +13,10 @@ interface Props {
   description: string;
   locale: Locale;
   currentPath: string;
+  noindex?: boolean;
 }
 
-const { title, description, locale, currentPath } = Astro.props;
+const { title, description, locale, currentPath, noindex = false } = Astro.props;
 const t = getTranslations(locale);
 const normalizedPath = stripLocalePrefix(currentPath);
 
@@ -46,6 +47,7 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />

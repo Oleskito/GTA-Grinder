@@ -45,7 +45,7 @@ export function stripLocalePrefix(pathname: string): string {
 export function localizePath(path: string, locale: Locale): string {
   const basePath = stripLocalePrefix(path);
   if (locale === "pl") {
-    return basePath === "/" ? "/pl/" : `/pl${basePath}`;
+    return basePath === "/" ? "/pl" : `/pl${basePath}`;
   }
   return basePath;
 }

@@ -13,6 +13,10 @@ const EXCLUDED_SITEMAP_PATHS = new Set([
 export default defineConfig({
   site: "https://gtagrinder.com",
   output: "static",
+  trailingSlash: "never",
+  build: {
+    format: "file",
+  },
   integrations: [
     react(),
     sitemap({
@@ -26,8 +30,8 @@ export default defineConfig({
       i18n: {
         defaultLocale: "en",
         locales: {
-          en: "en-US",
-          pl: "pl-PL",
+          en: "en",
+          pl: "pl",
         },
       },
     }),
