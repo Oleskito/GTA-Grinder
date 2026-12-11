@@ -1,0 +1,137 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "GTAGRINDER.COM",
+    "identifier": "did:web:gtagrinder.com",
+    "documentationUrl": "https://gtagrinder.com/llms.txt",
+    "logoUrl": "https://gtagrinder.com/icon-512.png",
+    "trustManifest": {
+      "identity": "https://gtagrinder.com",
+      "identityType": "https"
+    }
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:gtagrinder.com:docs:llms-txt",
+      "displayName": "GTAGRINDER AI Resource Index (llms.txt)",
+      "type": "text/markdown",
+      "url": "https://gtagrinder.com/llms.txt",
+      "description": "Machine-readable summary of gtagrinder.com, dataset counts, CC BY 4.0 licensing, and direct EN/PL navigation links.",
+      "languages": ["en", "pl"],
+      "representativeQueries": [
+        "overview of gtagrinder.com datasets and tools",
+        "find GTA 6 completion, weapon, and cheat resources in English and Polish"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "identifier": "urn:air:gtagrinder.com:dataset:tracker",
+      "displayName": "GTA 6 100% Completion & Platinum Trophy Tracker",
+      "type": "text/html",
+      "url": "https://gtagrinder.com/tracker",
+      "description": "Synchronized 279-item GTA 6 checklist with auto-sync across 55 trophies/achievements (1000G), 35 100% requirements, 91 mandatory story missions, 65 side quests, 22 banks, and collectibles.",
+      "languages": ["en", "pl"],
+      "alternateUrls": {
+        "en": "https://gtagrinder.com/tracker",
+        "pl": "https://gtagrinder.com/pl/tracker"
+      },
+      "representativeQueries": [
+        "track GTA 6 100% completion requirements and Platinum trophies",
+        "check mandatory GTA 6 story missions, banks, and Strangers & Freaks questlines"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "identifier": "urn:air:gtagrinder.com:dataset:weapons",
+      "displayName": "GTA 6 Weapons Database, Stats & Compare Tool",
+      "type": "text/html",
+      "url": "https://gtagrinder.com/weapons",
+      "description": "Filterable directory of 141 GTA 6 weapons (66 standard models and 75 unique variants) across 11 classes with stats, 7-slot Ammu-Nation mods, and 4-weapon comparison.",
+      "languages": ["en", "pl"],
+      "alternateUrls": {
+        "en": "https://gtagrinder.com/weapons",
+        "pl": "https://gtagrinder.com/pl/weapons"
+      },
+      "representativeQueries": [
+        "compare GTA 6 weapon damage, accuracy, handling, and modification slots",
+        "how many GTA 6 standard weapons count toward 100% completion"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "identifier": "urn:air:gtagrinder.com:dataset:cheats",
+      "displayName": "All 61 GTA 6 Cheat Codes (PS5 & Xbox Series X/S)",
+      "type": "text/html",
+      "url": "https://gtagrinder.com/cheats",
+      "description": "Verified catalog of 61 GTA 6 console cheat codes with 4-step phone trigger, D-Pad sequences, unlock requirements, and trophy/save warnings.",
+      "languages": ["en", "pl"],
+      "alternateUrls": {
+        "en": "https://gtagrinder.com/cheats",
+        "pl": "https://gtagrinder.com/pl/cheats"
+      },
+      "representativeQueries": [
+        "list GTA 6 PS5 and Xbox Series X/S cheat code button sequences",
+        "check if GTA 6 cheat codes disable trophies and game saving"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "identifier": "urn:air:gtagrinder.com:dataset:vehicles",
+      "displayName": "GTA 6 Vehicles Directory & Top Speed Stats",
+      "type": "text/html",
+      "url": "https://gtagrinder.com/vehicles",
+      "description": "Sortable GTA 6 vehicle directory comparing vehicle classes, top speed (MPH/KM/H), lap times, drivetrain, dealership, and stealability.",
+      "languages": ["en", "pl"],
+      "alternateUrls": {
+        "en": "https://gtagrinder.com/vehicles",
+        "pl": "https://gtagrinder.com/pl/vehicles"
+      },
+      "representativeQueries": [
+        "compare GTA 6 vehicle top speeds in MPH and KM/H",
+        "find GTA 6 dealerships, drivetrains, and street-stealable cars"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "identifier": "urn:air:gtagrinder.com:dataset:roi",
+      "displayName": "GTA 6 Business & Heist ROI Calculator",
+      "type": "text/html",
+      "url": "https://gtagrinder.com/roi",
+      "description": "GTA 6 Online business and heist ROI calculator comparing setup costs, upgrade toggles, net hourly profit, payback time, and cash goals.",
+      "languages": ["en", "pl"],
+      "alternateUrls": {
+        "en": "https://gtagrinder.com/roi",
+        "pl": "https://gtagrinder.com/pl/roi"
+      },
+      "representativeQueries": [
+        "calculate GTA 6 Online business payback time and hourly net profit",
+        "compare upgraded vs stock business ROI for a GTA 6 cash goal"
+      ],
+      "trustManifest": {
+        "identity": "https://gtagrinder.com",
+        "identityType": "https",
+        "license": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}
