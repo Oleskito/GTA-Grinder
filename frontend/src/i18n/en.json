@@ -21,7 +21,7 @@
   },
   "hub": {
     "metaTitle": "GTAGRINDER.COM — GTA VI Companion Database & Tools",
-    "metaDescription": "Fast, bilingual companion database for Grand Theft Auto VI: 100% & Platinum tracker, verified console cheat codes, weapons loadout builder, vehicle directory, and GTA 6 Online ROI calculator.",
+    "metaDescription": "Fast, bilingual GTA 6 companion database: 100% & Platinum tracker (279 items), verified PS5 & Xbox cheat codes, weapons stats, vehicles & ROI tool.",
     "badge": "EDITION 01 // LEONIDA FIELD MANUAL",
     "heroTitle": "THE NO-NONSENSE COMPANION DATABASE FOR LEONIDA",
     "heroSubtitle": "Verified 100% & Platinum checklists, PS5 & Xbox cheat sequences, and interactive weapon, vehicle, and GTA 6 ROI tools for GTA 6 (Leonida & Vice City).",
@@ -36,8 +36,8 @@
     "weapons": {
       "title": "Weapons Arsenal & Compare",
       "shortTitle": "Weapons",
-      "metaTitle": "Weapons Arsenal & Stat Compare — GTAGRINDER.COM",
-      "metaDescription": "Browse all 141 GTA VI weapons and unique variants across 11 classes: compare damage, accuracy, handling, range, magazine size, pricing, and modification slots.",
+      "metaTitle": "GTA 6 Weapons Database, Stats & Compare Tool — GTAGRINDER",
+      "metaDescription": "Browse all 141 GTA 6 weapons & unique variants across 11 classes. Compare damage, accuracy, handling, range, magazine size, price & mod slots.",
       "description": "Filterable database of all 141 GTA VI weapons and unique variants with verified stats, acquisition notes, side-by-side comparison, and modification slot support.",
       "phase4Note": "Click any weapon row to inspect stat bars, acquisition details, and modification slots, or select Compare on up to 4 weapons for side-by-side comparison.",
       "emptyNoticeTitle": "Weapon Stats Verification In Progress",
@@ -172,28 +172,24 @@
       },
       "faq": [
         {
-          "question": "How many weapons are in GTA VI?",
-          "answer": "GTAGRINDER tracks 141 GTA VI weapons in total: 66 standard models and 75 unique variants across 11 weapon classes grouped into Sidearms, Longarms, and Equipment."
+          "question": "How many weapons are in GTA 6, and how many count toward 100% completion?",
+          "answer": "GTAGRINDER tracks 141 GTA 6 weapons in total: 66 standard models and 75 unique variants across 11 classes. For 100% completion, you must acquire 50 of the 66 standard-issue weapons (53 firearms, 9 melee weapons, and 4 explosives)."
         },
         {
           "question": "How does weapon customization work in Ammu-Nation?",
-          "answer": "Up to 53 standard firearms in GTA VI can be customized across 7 modification slots: Barrel, Grip, Tactical, Magazine, Muzzle, Optics, and Stock. Unique variants carry preset modifications, while Melee weapons and Explosives are not customizable."
+          "answer": "Up to 53 standard firearms in GTA 6 can be customized across 7 modification slots: Barrel, Grip, Tactical, Magazine, Muzzle, Optics, and Stock. Unique variants carry preset modifications, while Melee weapons and Explosives are not customizable."
         },
         {
-          "question": "Where do you find unique weapon variants in GTA VI?",
-          "answer": "Unique weapon variants are unlocked through story missions, Illegal Operations, world exploration pickups, gang hideouts, hunting quests, or edition bonuses, rather than standard Ammu-Nation shelves."
-        },
-        {
-          "question": "Can I compare GTA VI weapon stats side by side?",
-          "answer": "Yes. Use the Compare button on up to 4 weapons to view side-by-side Damage, Accuracy, Handling, Range, Magazine Size, Price, and modification slot support."
+          "question": "Where do you find unique weapon variants and compare weapon stats?",
+          "answer": "Unique weapon variants are unlocked through story missions, Illegal Operations, world exploration pickups, gang hideouts, or hunting quests. Click Compare on up to 4 weapons above to view Damage, Accuracy, Handling, Range, Magazine Size, Price, and mod slots side by side."
         }
       ]
     },
     "vehicles": {
       "title": "Vehicle Directory",
       "shortTitle": "Vehicles",
-      "metaTitle": "Vehicle Directory — GTAGRINDER.COM",
-      "metaDescription": "Compare GTA VI vehicle classes, top speeds, lap times, dealerships, and stealability.",
+      "metaTitle": "GTA 6 Vehicles Directory & Top Speed Stats — GTAGRINDER",
+      "metaDescription": "Compare GTA 6 vehicle classes, top speeds (MPH & KM/H), lap times, drivetrains, dealerships, prices, and street-stealable models.",
       "description": "Sortable price list comparing top speed (MPH / KM/H), lap time, drivetrain, and dealership.",
       "phase4Note": "Filter by class, drivetrain, dealership, or street-stealable vehicles and toggle between MPH and KM/H.",
       "emptyNoticeTitle": "Vehicle Stats Verification In Progress",
@@ -239,8 +235,8 @@
     "tracker": {
       "title": "100% & Platinum Progress Tracker",
       "shortTitle": "Tracker",
-      "metaTitle": "100% & Platinum Progress Tracker — GTAGRINDER.COM",
-      "metaDescription": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 93 story missions (91 mandatory), 20 side questlines (64 tasks), 22 banks, and 40 collectible sub-groups.",
+      "metaTitle": "GTA 6 100% Completion & Platinum Trophy Tracker — GTAGRINDER",
+      "metaDescription": "Synchronized GTA 6 100% & Platinum checklist: 55 trophies (1000G), 35 requirements for 100%, 91 story missions, 22 banks, side quests & collectibles.",
       "description": "A complete, synchronized GTA VI checklist covering all 55 PS5 trophies / Xbox achievements (1000G), 35 requirements for 100% completion, 93 story missions (91 mandatory), 20 side questlines (64 tasks), 22 banks, and 40 collectible sub-groups.",
       "phase4Note": "Check off completed tasks below — missions, banks, and collectibles automatically sync progress to Trophies (55) and the 100% Checklist (35).",
       "columns": {
@@ -551,13 +547,27 @@
             "Watson Bay, Mariana County": "Watson Bay, Mariana County"
           }
         }
-      }
+      },
+      "faq": [
+        {
+          "question": "How does auto-sync work across the 55 trophies and 35 100% requirements?",
+          "answer": "Checking off story missions, banks, Strangers & Freaks questlines, or collectible sets automatically propagates completion to linked trophies in Trophies (55) and requirements in the 100% Checklist (35). Strict meta-trophies like Platinum and 100% Completion unlock automatically once all underlying items are checked."
+        },
+        {
+          "question": "Which missions and collectibles are required for 100% completion in GTA 6?",
+          "answer": "Out of 93 story missions, 91 are mandatory for 100% completion and story trophies. You also need all 22 banks, at least 8 of 18 Strangers & Freaks questlines, 15 of 18 collectible card sets, and 5 of 7 Kenton treasure sets."
+        },
+        {
+          "question": "How do I save and transfer my tracker progress between devices?",
+          "answer": "Your checklist progress saves automatically in your browser. To back up or move your progress to another device, copy your Cross-Device Progress Transfer code at the bottom of the tracker and import it on your target device."
+        }
+      ]
     },
     "cheats": {
       "title": "Cheats Directory",
       "shortTitle": "Cheats",
-      "metaTitle": "GTA VI Cheat Codes (PS5 & Xbox Series X|S) — GTAGRINDER.COM",
-      "metaDescription": "All 61 GTA VI cheat codes for PS5 and Xbox Series X|S with D-Pad symbol sequences, unlock requirements, and trophy/save warnings.",
+      "metaTitle": "All 61 GTA 6 Cheat Codes (PS5 & Xbox Series X/S) — GTAGRINDER",
+      "metaDescription": "All 61 GTA 6 cheat codes for PS5 and Xbox Series X/S with D-Pad button sequences, unlock requirements, and trophy & save warnings.",
       "description": "All 61 GTA VI console cheats for PS5 and Xbox Series X|S with unlock requirements and visual D-Pad sequences.",
       "phase4Note": "Follow the 4-step phone trigger below on PS5 or Xbox Series X|S, then enter the D-Pad sequence.",
       "columns": {
@@ -618,28 +628,24 @@
       },
       "faq": [
         {
-          "question": "How do you enter cheat codes in GTA VI on PS5 and Xbox Series X|S?",
+          "question": "Which GTA 6 cheat codes disable trophies, achievements, and saving?",
+          "answer": "All 61 console cheat codes in GTA 6 immediately disable both PS5 trophies / Xbox achievements and game saving for your current session once activated. Always create a manual save before entering any cheat."
+        },
+        {
+          "question": "How do you enter cheat codes in GTA 6 on PS5 and Xbox Series X/S?",
           "answer": "Follow the 4-step phone trigger: press Up on the D-Pad to open the phone, hold L1 (PS5) or LB (Xbox), press R1 (PS5) or RB (Xbox), and then enter the cheat's D-Pad sequence."
         },
         {
-          "question": "Do GTA VI cheats disable trophies, achievements, and saving?",
-          "answer": "Yes. Activating any cheat immediately disables both trophies/achievements and game saving for your current session. Always create a manual save before activating cheats."
-        },
-        {
-          "question": "Do GTA VI cheats need to be unlocked first?",
-          "answer": "Yes. Cheats in GTA VI must first be unlocked in the in-game Progress / Cheats menu before their button sequences can be triggered."
-        },
-        {
-          "question": "How many GTA VI cheat codes are in the directory?",
-          "answer": "The directory tracks all 61 GTA VI console cheats across 5 categories: Character & Money, Weapons & Combat, Time & Weather, Vehicles, and Screen Filters."
+          "question": "Do GTA 6 cheats need to be unlocked before use?",
+          "answer": "Yes. Cheats in GTA 6 must first be unlocked in the in-game Progress / Cheats menu (via story progression, challenges, or collectibles) before their button sequences can be triggered."
         }
       ]
     },
     "roi": {
       "title": "ROI / Business Calculator",
       "shortTitle": "ROI",
-      "metaTitle": "GTA 6 Online Business ROI Calculator — GTAGRINDER.COM",
-      "metaDescription": "Business ROI Simulator calibrated and ready for GTA 6 Online launch.",
+      "metaTitle": "GTA 6 Business & Heist ROI Calculator — GTAGRINDER",
+      "metaDescription": "GTA 6 Online business & heist ROI calculator: compare setup costs, upgrade output, net hourly profit, payback time, and cash goals.",
       "description": "Compare setup costs, upgrade toggles, hourly profit, payback time, and hours to reach your cash goal.",
       "phase4Note": "Toggle business upgrades, set a cash target goal, and rank every activity by payback speed or hourly profit.",
       "emptyNoticeTitle": "Ready for GTA 6 Online Launch",
@@ -699,6 +705,7 @@
   "common": {
     "backToHub": "Back to Hub",
     "homeLabel": "Home",
+    "faqHeading": "Frequently Asked Questions",
     "yes": "Yes",
     "no": "No",
     "streetOnly": "Street Only",

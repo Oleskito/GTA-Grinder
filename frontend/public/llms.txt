@@ -1,0 +1,38 @@
+# GTAGRINDER.COM — GTA 6 Companion Database & Tools
+
+> Fast, bilingual (English & Polish) companion database and interactive toolkit for Grand Theft Auto VI (Leonida & Vice City). Zero bloat, static-first, client-side progress persistence, and open structured datasets licensed under CC BY 4.0.
+
+## Dataset Summary
+
+- **279 completion items** in the synchronized 100% & Platinum Progress Tracker
+- **55 trophies / Xbox achievements (1000G)** and **35 requirements for 100% completion** (auto-synced from missions, banks, side quests, and collectibles)
+- **91 mandatory story missions** (93 total across Chapters 1–5)
+- **65 side quests & optional activities** (20 Strangers & Freaks / optional questlines & activities)
+- **22 banks** (14 small bank branches and 8 large bank vaults)
+- **61 verified console cheat codes** for PS5 & Xbox Series X/S with D-Pad sequences, unlock requirements, and trophy/save warnings
+- **141 weapons** (66 standard models and 75 unique variants across 11 classes, with combat stats, Ammu-Nation 7-slot modification support, and 50 standard-issue weapons tracked for 100% completion)
+- **Vehicles & GTA 6 Online ROI Tools** (vehicle directory & Business/Heist ROI calculator, expanding as verified stats go live)
+
+## English Sections (EN)
+
+- [GTAGRINDER Hub (EN)](https://gtagrinder.com/): Main portal with live database counts and links to all companion tools.
+- [100% Completion & Platinum Trophy Tracker (EN)](https://gtagrinder.com/tracker): Interactive, auto-synced checklist for all 55 trophies, 35 100% requirements, 91 mandatory story missions, 65 side quests, 22 banks, and collectibles, with cross-device transfer codes.
+- [Weapons Database, Stats & Compare Tool (EN)](https://gtagrinder.com/weapons): Filterable arsenal of all 141 GTA 6 weapons and unique variants across 11 classes with side-by-side comparison (up to 4 weapons) and individual weapon pages.
+- [All 61 GTA 6 Cheat Codes — PS5 & Xbox Series X/S (EN)](https://gtagrinder.com/cheats): Complete console cheat directory with 4-step phone activation trigger, D-Pad symbol sequences, unlock requirements, trophy/save warnings, and dedicated cheat pages.
+- [Vehicles Directory & Top Speed Stats (EN)](https://gtagrinder.com/vehicles): Sortable vehicle catalog comparing class, top speed (MPH / KM/H), lap time, drivetrain, dealership, and street-stealable status.
+- [Business & Heist ROI Calculator (EN)](https://gtagrinder.com/roi): GTA 6 Online profitability simulator comparing setup costs, upgrade toggles, net hourly profit, payback time, and hours to cash goals.
+
+## Polish Sections (PL)
+
+- [GTAGRINDER Hub (PL)](https://gtagrinder.com/pl): Główny portal bazy danych do GTA 6 po polsku.
+- [Tracker Ukończenia 100% i Platyny (PL)](https://gtagrinder.com/pl/tracker): Zsynchronizowana checklista 55 trofeów, 35 wymogów do 100%, 91 obowiązkowych misji fabularnych, 65 zadań pobocznych, 22 banków i znajdziek z kodem przenoszenia postępu.
+- [Baza Broni, Statystyki i Porównywarka (PL)](https://gtagrinder.com/pl/weapons): Katalog 141 broni i wariantów unikalnych z 11 klas z porównywarką statystyk i slotów modyfikacji.
+- [Wszystkie 61 Kodów do GTA 6 — PS5 i Xbox Series X/S (PL)](https://gtagrinder.com/pl/cheats): Pełny katalog kodów konsolowych z instrukcją aktywacji, sekwencjami na krzyżaku, warunkami odblokowania i ostrzeżeniami o trofeach.
+- [Katalog Pojazdów i Prędkości Maksymalne (PL)](https://gtagrinder.com/pl/vehicles): Sortowalny katalog klas, prędkości maksymalnych (MPH / KM/H), czasów okrążeń, napędu i salonów.
+- [Kalkulator ROI Biznesów i Napadów (PL)](https://gtagrinder.com/pl/roi): Symulator opłacalności biznesów i napadów GTA 6 Online.
+
+## Machine-Readable Resources & Licensing
+
+- [XML Sitemap](https://gtagrinder.com/sitemap-index.xml)
+- [Robots Policy](https://gtagrinder.com/robots.txt)
+- **Dataset License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

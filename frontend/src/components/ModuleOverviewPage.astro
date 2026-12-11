@@ -60,9 +60,11 @@ const faqItems =
     ? t.modules.weapons.faq
     : moduleKey === "cheats"
       ? t.modules.cheats.faq
-      : undefined;
+      : moduleKey === "tracker"
+        ? t.modules.tracker.faq
+        : undefined;
 const structuredData =
-  moduleKey === "weapons" || moduleKey === "cheats"
+  moduleKey === "weapons" || moduleKey === "cheats" || moduleKey === "tracker"
     ? [
         {
           "@context": "https://schema.org",
@@ -92,6 +94,7 @@ const structuredData =
           description: mod.description,
           url: canonicalUrl,
           inLanguage: locale,
+          license: "https://creativecommons.org/licenses/by/4.0/",
           isAccessibleForFree: true,
           creator: {
             "@type": "Organization",
@@ -193,6 +196,33 @@ const badgeLabel =
       <div class="mt-6">
         <RoiCalculator client:load businesses={businesses} locale={locale} />
       </div>
+    )
+  }
+
+  {
+    faqItems && faqItems.length > 0 && (
+      <section aria-labelledby="module-faq-heading" class="editorial-panel mt-6 p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b-[1.5px] border-[#18181B] pb-3">
+          <h2
+            id="module-faq-heading"
+            class="text-sm font-black uppercase tracking-wider text-[#18181B]"
+          >
+            {t.common.faqHeading}
+          </h2>
+          <span class="font-mono-num border border-[#18181B] bg-[#EBE8E0] px-2 py-0.5 text-[10px] font-bold uppercase text-[#18181B]">
+            FAQ // {faqItems.length}
+          </span>
+        </div>
+
+        <dl class="divide-y divide-[#18181B]/25">
+          {faqItems.map((item) => (
+            <div class="py-3.5 first:pt-0 last:pb-0 space-y-1.5">
+              <dt class="text-sm font-bold text-[#18181B]">{item.question}</dt>
+              <dd class="text-xs sm:text-sm text-[#52525B] leading-relaxed">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     )
   }
 </BaseLayout>
