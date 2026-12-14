@@ -642,14 +642,217 @@
       ]
     },
     "roi": {
-      "title": "ROI / Business Calculator",
+      "title": "GTA 6 Story & Online ROI Calculator",
       "shortTitle": "ROI",
-      "metaTitle": "GTA 6 Business & Heist ROI Calculator — GTAGRINDER",
-      "metaDescription": "GTA 6 Online business & heist ROI calculator: compare setup costs, upgrade output, net hourly profit, payback time, and cash goals.",
-      "description": "Compare setup costs, upgrade toggles, hourly profit, payback time, and hours to reach your cash goal.",
-      "phase4Note": "Toggle business upgrades, set a cash target goal, and rank every activity by payback speed or hourly profit.",
+      "metaTitle": "GTA 6 Money-Making & Business ROI Calculator (Ch. 1–5 & Online) — GTAGRINDER",
+      "metaDescription": "GTA 6 ROI calculator & verified Chapter 1–5 money-making guide: simulate entry costs, run durations, hourly profit, upgrades, and payback time — ready for GTA 6 Online.",
+      "description": "Simulate setup & entry costs, upgrade scaling, run duration, hourly profit, and payback time — paired with a verified Chapter 1–5 Story Mode earnings table and full GTA 6 Online readiness.",
+      "phase4Note": "Load any Chapter 1–5 method below into the calculator, or enter custom GTA 6 Online business setup & upgrade costs to calculate break-even payback time.",
       "emptyNoticeTitle": "Ready for GTA 6 Online Launch",
       "emptyNoticeBody": "The Business ROI Simulator is calibrated and ready for GTA 6 Online launch.",
+      "onlineBanner": {
+        "badge": "GTA 6 ONLINE READY",
+        "title": "Pre-Calibrated for GTA 6 Online Day-One Launch",
+        "body": "This tool is already 100% ready for GTA 6 Online: calculate net hourly profit, upgrade costs, and exact break-even payback time across businesses, heists, and passive income from day one — while simulating verified Story Mode runs right now.",
+        "highlights": [
+          "Net Hourly Profit ($/hr)",
+          "Upgrade Costs & Output Scaling",
+          "Exact Payback Time (Businesses / Heists / Passive)"
+        ]
+      },
+      "simulator": {
+        "title": "Interactive ROI & Run Calculator",
+        "activePresetLabel": "Active Simulation",
+        "customPresetName": "Custom Business / Activity",
+        "onlinePresetName": "GTA 6 Online — Custom Business / Passive",
+        "modes": {
+          "story": "Story Mode",
+          "online": "GTA 6 Online (Ready)"
+        },
+        "onlineModeHint": "Engine calibrated for GTA 6 Online launch: enter any business setup cost, upgrade cost, passive/active cycle duration, and payout below to calculate net $/hr and exact break-even payback time right now.",
+        "resetPreset": "Reset",
+        "entryCostLabel": "Entry / Setup Cost ($)",
+        "entryCostModeLabel": "Cost Type",
+        "costModes": {
+          "upfront": "One-Time Setup",
+          "per_run": "Per-Run Fee"
+        },
+        "upgradesCostLabel": "Upgrades Cost ($)",
+        "upgradesOn": "Upgrades ON",
+        "upgradesOff": "Upgrades OFF",
+        "durationLabel": "Run / Cycle Duration (min)",
+        "payoutLabel": "Average Gross Profit ($)",
+        "goalLabel": "Target Cash Goal ($)",
+        "resultsTitle": "Live ROI Breakdown",
+        "runsPerHourLabel": "Runs / Hour",
+        "netPerRunLabel": "Net Profit / Run",
+        "netHourlyLabel": "Net Profit / Hour",
+        "totalInvestmentLabel": "Total Upfront Investment",
+        "paybackTimeLabel": "Payback Time (Break-Even)",
+        "paybackInstant": "Immediate ($0 upfront)",
+        "paybackRunsSuffix": "{runs} runs",
+        "goalTimeLabel": "Time to Cash Goal (Net)",
+        "goalWithSetupLabel": "Goal + Setup Recoup",
+        "unprofitableLabel": "Not profitable",
+        "loadedToast": "Loaded into calculator: {name}"
+      },
+      "chaptersGuide": {
+        "badge": "VERIFIED STORY ECONOMY // CH. 1–5",
+        "title": "Most Profitable Money-Making Methods by Chapter (Chapters 1–5)",
+        "subtitle": "Real time-to-hourly-rate conversions with game economy rules across Leonida Keys, Port Gellhorn, and Vice City. Click \"Load into Calculator\" to push any method's entry cost, run duration, and average payout above.",
+        "allChaptersTab": "All Chapters (1–5)",
+        "loadButton": "Load into Calculator",
+        "loadedButton": "Loaded",
+        "columns": {
+          "method": "Method & Unlock",
+          "entryCost": "Entry Cost",
+          "duration": "Run Time",
+          "payout": "Payout / Run",
+          "hourly": "Est. Hourly Rate",
+          "action": "Calculator"
+        },
+        "chapters": [
+          {
+            "id": "ch1",
+            "tabLabel": "Ch. 1",
+            "chapterLabel": "CHAPTER 1 // LEONIDA KEYS",
+            "title": "Early Survival — Do Not Grind Yet",
+            "verdictBadge": "SKIP GRIND",
+            "mechanicsNote": "Economy rule: Fences, pawn shops, and burglary/heist tools are locked in Chapter 1. Do not waste time grinding here — push straight into Chapter 2 to unlock real income.",
+            "methods": [
+              {
+                "id": "kingfishers-camps",
+                "name": "Kingfishers Gang Camps",
+                "unlockNote": "Available during Chapter 1 exploration in Leonida Keys",
+                "verdictTag": "Low ROI",
+                "entryCostLabel": "$0",
+                "durationLabel": "~10 min",
+                "payoutLabel": "~$2,000",
+                "hourlyLabel": "~$12,000/h",
+                "mechanicsDetail": "Clearing gang camps nets roughly $2,000 in loose cash and pickups. Too slow for farming — rush Chapter 2 instead."
+              },
+              {
+                "id": "kenton-diving",
+                "name": "Kenton's Dive Sites",
+                "unlockNote": "Unlocked after story mission 'Island Dreams'",
+                "verdictTag": "100% Only",
+                "entryCostLabel": "$0",
+                "durationLabel": "~12 min",
+                "payoutLabel": "~$1,500–$2,000 (est.)",
+                "hourlyLabel": "~$9,000/h",
+                "mechanicsDetail": "Worth visiting for exploration and 100% completion (Kenton returns in Ch. 3), but inefficient for cash because fences are unavailable."
+              }
+            ]
+          },
+          {
+            "id": "ch2",
+            "tabLabel": "Ch. 2",
+            "chapterLabel": "CHAPTER 2 // PORT GELLHORN",
+            "title": "Early Grind — Tracker-Free Cars & Boar Hunts",
+            "verdictBadge": "BEST IN CH. 2",
+            "mechanicsNote": "Economy rule: Before Chapter 3 you still lack the Dye Pack Jammer (unlocked in 'Credit Check'), so standard cash/store robberies give weak payouts at fences. Stick to Moses' tracker-free car thefts and Bret's boar hunts.",
+            "methods": [
+              {
+                "id": "moses-cars",
+                "name": "Tracker-Free Car Thefts for Moses",
+                "unlockNote": "Unlocked after story mission 'Moses' (Port Gellhorn)",
+                "verdictTag": "Ch. 2 #1",
+                "entryCostLabel": "$0",
+                "durationLabel": "3–4 min (+ ~2 min cooldown)",
+                "payoutLabel": "$1,000–$3,000",
+                "hourlyLabel": "~$25,000–$40,000/h",
+                "mechanicsDetail": "Stealing regular street cars without a tracker and delivering them to Moses is the fastest repeatable Chapter 2 money loop."
+              },
+              {
+                "id": "bret-hunts",
+                "name": "Bret Vogel's Hunts (Boars)",
+                "unlockNote": "Unlocked after 'Coffee Break' (Jason only)",
+                "verdictTag": "Side Loop",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "Up to $2,500 / boar",
+                "hourlyLabel": "~$20,000–$25,000/h",
+                "mechanicsDetail": "Pawn shops open after 'Coffee Break'. Hunting boars for Bret pays up to $2,500 per kill as a reliable supplement while Moses is on cooldown."
+              }
+            ]
+          },
+          {
+            "id": "ch3",
+            "tabLabel": "Ch. 3",
+            "chapterLabel": "CHAPTER 3 // VICE CITY",
+            "title": "Economy Breakthrough — Post-'Credit Check'",
+            "verdictBadge": "BREAKTHROUGH",
+            "mechanicsNote": "Economy rule: Completing 'Credit Check' unlocks the Dye Pack Jammer, 14 small bank branches, and 7 payday loan shops, followed by Randy's Wish List after 'Clonin' Keys, Makin' Gs'. Fence payouts jump dramatically.",
+            "methods": [
+              {
+                "id": "randy-wishlist",
+                "name": "Randy's Wish List (High-End Cars)",
+                "unlockNote": "After 'Clonin' Keys, Makin' Gs' (post-'Credit Check')",
+                "verdictTag": "High Payout",
+                "entryCostLabel": "$0",
+                "durationLabel": "~10 min",
+                "payoutLabel": "$30,000–$35,000 / car",
+                "hourlyLabel": "~$195,000/h",
+                "mechanicsDetail": "Delivering requested luxury vehicles to Randy nets $30,000–$35,000 each until the list is exhausted (also counts toward 'Supply & Demand')."
+              },
+              {
+                "id": "yasmani-jewelry",
+                "name": "Jewelry Store Heists (Fence via Yasmani)",
+                "unlockNote": "Unlocked in Ch. 3 after 'Credit Check' & Yasmani's Jewelry Jobs",
+                "verdictTag": "Repeatable",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "$10,000–$25,000",
+                "hourlyLabel": "~$100,000–$250,000/h",
+                "mechanicsDetail": "With the Dye Pack Jammer unlocked, hit jewelry cases and sell stolen pieces directly to Yasmani for $10,000–$25,000 per clean run."
+              },
+              {
+                "id": "small-banks",
+                "name": "14 Small Bank Branches",
+                "unlockNote": "Unlocked after story mission 'Credit Check'",
+                "verdictTag": "100% Req",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "$5,000–$45,000",
+                "hourlyLabel": "~$50,000–$450,000/h",
+                "mechanicsDetail": "Hit the Cash Drawer + Safe across 14 small branches. Lombank Bayside, Lombank Ocean Beach, and Druthers State Bank pay up to $45,000."
+              }
+            ]
+          },
+          {
+            "id": "ch4_5",
+            "tabLabel": "Ch. 4–5",
+            "chapterLabel": "CHAPTERS 4–5 & END-GAME // VICE CITY",
+            "title": "Peak Income — Large Bank Vaults & Air Drops",
+            "verdictBadge": "END-GAME META",
+            "mechanicsNote": "Economy rule: Completing 'That's Where The Money Is...' in Chapter 4 unlocks all 8 Large Bank Vaults across Vice City. Yasmani's $10,000 intel tip unlocks the highest single-run payouts in the game.",
+            "methods": [
+              {
+                "id": "large-vaults",
+                "name": "8 Large Bank Vaults (Lombank Downtown / Ocean Beach)",
+                "unlockNote": "After 'That's Where The Money Is...' (Ch. 4) · $10,000 Yasmani tip",
+                "verdictTag": "End-Game #1",
+                "entryCostLabel": "$10,000 / run",
+                "durationLabel": "~5 min",
+                "payoutLabel": "$65,000–$205,000",
+                "hourlyLabel": "~$660,000–$2,340,000/h net",
+                "mechanicsDetail": "Pay Yasmani $10,000 for vault intel, breach the vault + safe in ~5 min. Lombank Downtown and Lombank Ocean Beach pay the highest ($135,000–$205,000)."
+              },
+              {
+                "id": "pilot-pete-drops",
+                "name": "Pilot Pete's Air Drops",
+                "unlockNote": "Chapter 4 Strangers & Freaks (Jason only)",
+                "verdictTag": "Low Risk",
+                "entryCostLabel": "$0",
+                "durationLabel": "~8 min",
+                "payoutLabel": "$10,000–$20,000",
+                "hourlyLabel": "~$75,000–$150,000/h",
+                "mechanicsDetail": "A clean, low-heat alternative to heavy vault shootouts — air cargo deliveries for Pilot Pete pay $10,000–$20,000 per run."
+              }
+            ]
+          }
+        ]
+      },
       "columns": {
         "name": "Business / Activity",
         "category": "Type",

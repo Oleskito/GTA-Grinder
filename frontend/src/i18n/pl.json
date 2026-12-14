@@ -642,14 +642,217 @@
       ]
     },
     "roi": {
-      "title": "Kalkulator ROI / Biznesów",
+      "title": "Kalkulator ROI — GTA 6 Fabuła i GTA Online",
       "shortTitle": "ROI",
-      "metaTitle": "Kalkulator ROI Biznesów i Napadów GTA 6 — GTAGRINDER",
-      "metaDescription": "Kalkulator ROI biznesów i napadów GTA 6 Online: porównaj koszt startowy, ulepszenia, zysk na godzinę, czas zwrotu i cel finansowy.",
-      "description": "Porównanie kosztów startowych, ulepszeń, zysku na godzinę, czasu zwrotu i godzin do celu finansowego.",
-      "phase4Note": "Przełączaj ulepszenia biznesów, wpisz cel gotówkowy i porównuj aktywności według czasu zwrotu lub zysku na godzinę.",
+      "metaTitle": "Kalkulator ROI Zarobków i Biznesów GTA 6 (Rozdz. 1–5 i Online) — GTAGRINDER",
+      "metaDescription": "Kalkulator ROI GTA 6 i zweryfikowana tabela zarobku (Rozdziały 1–5): oblicz zysk na godzinę, koszt wejścia, ulepszenia i czas zwrotu — pełna gotowość pod GTA 6 Online.",
+      "description": "Oblicz koszt wejścia, ulepszenia, zysk na godzinę i czas zwrotu inwestycji — wraz ze zweryfikowaną tabelą opłacalności dla Rozdziałów 1–5 oraz pełną gotowością pod GTA 6 Online.",
+      "phase4Note": "Załaduj dowolną metodę z Rozdziałów 1–5 do kalkulatora powyżej lub wpisz własne koszty biznesu GTA 6 Online, aby wyliczyć dokładny czas zwrotu.",
       "emptyNoticeTitle": "Gotowy na premierę GTA 6 Online",
       "emptyNoticeBody": "Kalkulator ROI biznesów jest skalibrowany i gotowy na premierę GTA 6 Online.",
+      "onlineBanner": {
+        "badge": "GTA 6 ONLINE READY",
+        "title": "Narzędzie w pełni przygotowane pod GTA 6 Online",
+        "body": "Kalkulator jest już w 100% gotowy na premierę trybu online: od dnia premiery GTA 6 Online obliczysz tu zysk na godzinę, koszty ulepszeń oraz dokładny czas zwrotu dla biznesów, napadów i dochodu pasywnego — a już teraz przeliczysz kursy z fabuły.",
+        "highlights": [
+          "Zysk netto na godzinę ($/h)",
+          "Koszty ulepszeń i skalowanie zysku",
+          "Dokładny czas zwrotu (biznesy / napady / dochód pasywny)"
+        ]
+      },
+      "simulator": {
+        "title": "Interaktywny Kalkulator ROI i Kursów",
+        "activePresetLabel": "Aktywna symulacja",
+        "customPresetName": "Własny biznes / aktywność",
+        "onlinePresetName": "GTA 6 Online — Własny biznes / dochód pasywny",
+        "modes": {
+          "story": "Story Mode",
+          "online": "GTA 6 Online (Ready)"
+        },
+        "onlineModeHint": "Silnik przeliczania kosztów ulepszeń, dochodu pasywnego i czasu zwrotu (Break-Even) jest gotowy na premierę GTA 6 Online — możesz wpisać własne wartości biznesu lub napadu już teraz.",
+        "resetPreset": "Resetuj",
+        "entryCostLabel": "Koszt wejścia / zakupu ($)",
+        "entryCostModeLabel": "Tryb kosztu",
+        "costModes": {
+          "upfront": "Zakup jednorazowy",
+          "per_run": "Koszt na kurs"
+        },
+        "upgradesCostLabel": "Koszt ulepszeń ($)",
+        "upgradesOn": "Ulepszenia WŁ.",
+        "upgradesOff": "Ulepszenia WYŁ.",
+        "durationLabel": "Czas trwania kursu / cyklu (min)",
+        "payoutLabel": "Średni zysk brutto ($)",
+        "goalLabel": "Cel gotówkowy ($)",
+        "resultsTitle": "Wynik kalkulacji ROI",
+        "runsPerHourLabel": "Kursy / godzinę",
+        "netPerRunLabel": "Zysk netto / kurs",
+        "netHourlyLabel": "Zysk netto / godzinę",
+        "totalInvestmentLabel": "Łączny koszt inwestycji",
+        "paybackTimeLabel": "Czas zwrotu (pełny zwrot)",
+        "paybackInstant": "Natychmiastowy ($0 na start)",
+        "paybackRunsSuffix": "{runs} kursów",
+        "goalTimeLabel": "Czas do celu (sam zysk)",
+        "goalWithSetupLabel": "Cel + zwrot inwestycji",
+        "unprofitableLabel": "Brak zysku netto",
+        "loadedToast": "Załadowano do kalkulatora: {name}"
+      },
+      "chaptersGuide": {
+        "badge": "ZWERYFIKOWANA EKONOMIA FABUŁY // ROZDZ. 1–5",
+        "title": "Najbardziej opłacalne sposoby na zarobek według rozdziału (Rozdziały 1–5)",
+        "subtitle": "Realne przeliczenie czasu na stawkę godzinową oraz wyjaśnienie mechaniki ekonomii od Leonida Keys przez Port Gellhorn po Vice City. Kliknij „Załaduj do kalkulatora”, aby wpisać koszt wejścia, czas kursu i średni zysk powyżej.",
+        "allChaptersTab": "Wszystkie rozdziały (1–5)",
+        "loadButton": "Załaduj do kalkulatora",
+        "loadedButton": "Załadowano",
+        "columns": {
+          "method": "Metoda i odblokowanie",
+          "entryCost": "Koszt wejścia",
+          "duration": "Czas kursu",
+          "payout": "Zysk za kurs",
+          "hourly": "Stawka / godz.",
+          "action": "Kalkulator"
+        },
+        "chapters": [
+          {
+            "id": "ch1",
+            "tabLabel": "Rozdz. 1",
+            "chapterLabel": "ROZDZIAŁ 1 // LEONIDA KEYS",
+            "title": "Początek gry — nie warto grindować",
+            "verdictBadge": "POMIŃ GRIND",
+            "mechanicsNote": "Mechanika ekonomii: w Rozdziale 1 brakuje jeszcze paserów, lombardów oraz narzędzi do skoków. Nie warto tu farmić gotówki — najlepiej jak najszybciej przejść do Rozdziału 2.",
+            "methods": [
+              {
+                "id": "kingfishers-camps",
+                "name": "Obozy gangów (Kingfishers)",
+                "unlockNote": "Dostępne podczas eksploracji Leonida Keys w Rozdziale 1",
+                "verdictTag": "Niskie ROI",
+                "entryCostLabel": "$0",
+                "durationLabel": "~10 min",
+                "payoutLabel": "~$2,000",
+                "hourlyLabel": "~$12,000/h",
+                "mechanicsDetail": "Czyszczenie obozów gangu Kingfishers daje ok. $2,000. Nie opłaca się ich grindować — lepiej szybko odblokować Rozdział 2."
+              },
+              {
+                "id": "kenton-diving",
+                "name": "Nurkowanie dla Kentona",
+                "unlockNote": "Odblokowane po misji fabularnej „Island Dreams”",
+                "verdictTag": "Pod 100%",
+                "entryCostLabel": "$0",
+                "durationLabel": "~12 min",
+                "payoutLabel": "~$1,500–$2,000 (szac.)",
+                "hourlyLabel": "~$9,000/h",
+                "mechanicsDetail": "Warto zrobić pod eksplorację i postęp 100% (Kenton wraca w Rozdz. 3), ale na tym etapie brak paserów i narzędzi blokuje sensowny zarobek."
+              }
+            ]
+          },
+          {
+            "id": "ch2",
+            "tabLabel": "Rozdz. 2",
+            "chapterLabel": "ROZDZIAŁ 2 // PORT GELLHORN",
+            "title": "Wczesny zarobek — auta bez nadajnika i polowania",
+            "verdictBadge": "TOP ROZDZ. 2",
+            "mechanicsNote": "Mechanika ekonomii: przed Rozdziałem 3 nie masz jeszcze Dye Pack Jammera (odblokowywanego w misji „Credit Check”), dlatego zwykłe rabunki dają słabe ceny u paserów. Postaw na kradzieże dla Mosesa i polowania dla Breta.",
+            "methods": [
+              {
+                "id": "moses-cars",
+                "name": "Kradzież zwykłych aut bez nadajnika dla Mosesa",
+                "unlockNote": "Odblokowane po misji fabularnej „Moses” (Port Gellhorn)",
+                "verdictTag": "#1 w Rozdz. 2",
+                "entryCostLabel": "$0",
+                "durationLabel": "3–4 min (+ ~2 min cooldown)",
+                "payoutLabel": "$1,000–$3,000",
+                "hourlyLabel": "~$25,000–$40,000/h",
+                "mechanicsDetail": "Kradzież zwykłych aut bez nadajnika daje $1,000–$3,000 w 3–4 min przy cooldownie ~2 min, co przekłada się na ~$25,000–$40,000/h."
+              },
+              {
+                "id": "bret-hunts",
+                "name": "Polowania dla Breta (dziki)",
+                "unlockNote": "Odblokowane po misji „Przerwa na kawę” (tylko Jason)",
+                "verdictTag": "Uzupełnienie",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "Do $2,500 za dzika",
+                "hourlyLabel": "~$20,000–$25,000/h",
+                "mechanicsDetail": "Po misji „Przerwa na kawę” otwierają się lombardy. Polowania na dziki dla Breta Vogela płacą do $2,500 za sztukę między kursami dla Mosesa."
+              }
+            ]
+          },
+          {
+            "id": "ch3",
+            "tabLabel": "Rozdz. 3",
+            "chapterLabel": "ROZDZIAŁ 3 // VICE CITY",
+            "title": "Przełom ekonomiczny — po misji Credit Check",
+            "verdictBadge": "PRZEŁOM",
+            "mechanicsNote": "Mechanika ekonomii: misja „Credit Check” („Zdolności kredytowe”) odblokowuje Dye Pack Jammer, 14 małych banków i 7 pożyczkówek, a misja „Ukradnij Zorrusso dla Randy'ego” otwiera listę życzeń. Od tej chwili stawki rosną kilkukrotnie.",
+            "methods": [
+              {
+                "id": "randy-wishlist",
+                "name": "Lista życzeń Randy'ego (auta premium)",
+                "unlockNote": "Po misji „Ukradnij Zorrusso dla Randy'ego” (po Credit Check)",
+                "verdictTag": "Wysoki zysk",
+                "entryCostLabel": "$0",
+                "durationLabel": "~10 min",
+                "payoutLabel": "$30,000–$35,000 za auto",
+                "hourlyLabel": "~$195,000/h",
+                "mechanicsDetail": "Dostarczanie aut z listy życzeń Randy'ego daje $30,000–$35,000 za kurs aż do wyczerpania listy (wymagane także do trofeum „Popyt i podaż”)."
+              },
+              {
+                "id": "yasmani-jewelry",
+                "name": "Napady na jubilerów (sprzedaż u Yasmaniego)",
+                "unlockNote": "Rozdział 3 po misji Credit Check i zleceniach Yasmaniego",
+                "verdictTag": "Powtarzalne",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "$10,000–$25,000",
+                "hourlyLabel": "~$100,000–$250,000/h",
+                "mechanicsDetail": "Z Dye Pack Jammerem szybkie skoki na jubilerów i sprzedaż łupu u Yasmaniego w Little Cuba przynoszą $10,000–$25,000 za kurs."
+              },
+              {
+                "id": "small-banks",
+                "name": "14 małych banków",
+                "unlockNote": "Odblokowane po misji „Credit Check” („Zdolności kredytowe”)",
+                "verdictTag": "Wymóg 100%",
+                "entryCostLabel": "$0",
+                "durationLabel": "~6 min",
+                "payoutLabel": "$5,000–$45,000",
+                "hourlyLabel": "~$50,000–$450,000/h",
+                "mechanicsDetail": "Kasy i sejfy w 14 małych oddziałach płacą $5,000–$45,000 (najwięcej w Lombank Bayside, Lombank Ocean Beach i Druthers State Bank)."
+              }
+            ]
+          },
+          {
+            "id": "ch4_5",
+            "tabLabel": "Rozdz. 4–5",
+            "chapterLabel": "ROZDZIAŁ 4–5 I END-GAME // VICE CITY",
+            "title": "Maksymalne stawki — duże skarbce i zrzuty lotnicze",
+            "verdictBadge": "META END-GAME",
+            "mechanicsNote": "Mechanika ekonomii: po misji „That's Where the Money Is…” („Tam gdzie są pieniądze…”) w Rozdziale 4 otwierasz 8 dużych skarbców bankowych. Koszt namiaru u Yasmaniego ($10,000) zwraca się wielokrotnie w ~5 minut.",
+            "methods": [
+              {
+                "id": "large-vaults",
+                "name": "8 dużych skarbców bankowych (Lombank Downtown / Ocean Beach)",
+                "unlockNote": "Po misji „That's Where the Money Is…” (Rozdz. 4) · namiar $10,000",
+                "verdictTag": "#1 End-game",
+                "entryCostLabel": "$10,000 / kurs",
+                "durationLabel": "~5 min",
+                "payoutLabel": "$65,000–$205,000",
+                "hourlyLabel": "~$660,000–$2,340,000/h netto",
+                "mechanicsDetail": "Namiar u Yasmaniego kosztuje $10,000, ale skok trwa ~5 min i daje $65,000–$205,000. Najwyższe stawki ($135,000–$205,000) są w Lombank Downtown i Ocean Beach."
+              },
+              {
+                "id": "pilot-pete-drops",
+                "name": "Zrzuty lotnicze Pilota Pete'a",
+                "unlockNote": "Rozdział 4 — Nieznajomi i dziwacy (tylko Jason)",
+                "verdictTag": "Bezpieczne",
+                "entryCostLabel": "$0",
+                "durationLabel": "~8 min",
+                "payoutLabel": "$10,000–$20,000",
+                "hourlyLabel": "~$75,000–$150,000/h",
+                "mechanicsDetail": "Spokojniejsza alternatywa dla skarbców bez ciężkich strzelanin i maksymalnego pościgu policji — $10,000–$20,000 za kurs lotniczy."
+              }
+            ]
+          }
+        ]
+      },
       "columns": {
         "name": "Biznes / Aktywność",
         "category": "Typ",

@@ -6,8 +6,6 @@ import { defineConfig } from "astro/config";
 const EXCLUDED_SITEMAP_PATHS = new Set([
   "/vehicles",
   "/pl/vehicles",
-  "/roi",
-  "/pl/roi",
 ]);
 
 export default defineConfig({

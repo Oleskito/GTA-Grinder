@@ -52,7 +52,7 @@ const countMap: Record<ModuleKey, number> = {
 
 const totalCount = countMap[moduleKey];
 const currentPath = `/${moduleKey}`;
-const isPlaceholderModule = moduleKey === "vehicles" || moduleKey === "roi";
+const isPlaceholderModule = moduleKey === "vehicles";
 const siteBase = Astro.site?.toString().replace(/\/$/, "") ?? "https://gtagrinder.com";
 const canonicalUrl = `${siteBase}${localizePath(currentPath, locale)}`;
 const faqItems =
@@ -64,7 +64,10 @@ const faqItems =
         ? t.modules.tracker.faq
         : undefined;
 const structuredData =
-  moduleKey === "weapons" || moduleKey === "cheats" || moduleKey === "tracker"
+  moduleKey === "weapons" ||
+  moduleKey === "cheats" ||
+  moduleKey === "tracker" ||
+  moduleKey === "roi"
     ? [
         {
           "@context": "https://schema.org",
@@ -87,28 +90,32 @@ const structuredData =
             url: siteBase,
           },
         },
-        {
-          "@context": "https://schema.org",
-          "@type": "Dataset",
-          name: mod.title,
-          description: mod.description,
-          url: canonicalUrl,
-          inLanguage: locale,
-          license: "https://creativecommons.org/licenses/by/4.0/",
-          isAccessibleForFree: true,
-          creator: {
-            "@type": "Organization",
-            name: "GTAGRINDER.COM",
-            url: siteBase,
-          },
-        },
+        ...(moduleKey === "roi"
+          ? []
+          : [
+              {
+                "@context": "https://schema.org",
+                "@type": "Dataset",
+                name: mod.title,
+                description: mod.description,
+                url: canonicalUrl,
+                inLanguage: locale,
+                license: "https://creativecommons.org/licenses/by/4.0/",
+                isAccessibleForFree: true,
+                creator: {
+                  "@type": "Organization",
+                  name: "GTAGRINDER.COM",
+                  url: siteBase,
+                },
+              },
+            ]),
       ]
     : undefined;
 const badgeLabel =
   totalCount > 0
     ? `${totalCount} ${t.hub.recordsUnit}`
     : moduleKey === "roi"
-      ? t.hub.onlineLaunchBadge
+      ? t.modules.roi.onlineBanner.badge
       : t.hub.verifyingBadge;
 ---
 
