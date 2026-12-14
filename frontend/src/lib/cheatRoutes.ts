@@ -114,30 +114,42 @@ export function buildCheatRouteIndex(cheats: readonly Cheat[]): CheatRouteIndex 
   }
 
   function getRelatedCheats(cheat: Cheat, limit = 4): Cheat[] {
-    const candidates = cheats.filter(
-      (candidate) => candidate.category === cheat.category && candidate.id !== cheat.id,
-    );
-
     const statusRank: Record<Cheat["verification_status"], number> = {
       verified: 0,
       single_source: 1,
       tba: 2,
     };
 
-    candidates.sort((a, b) => {
-      const rankDiff = statusRank[a.verification_status] - statusRank[b.verification_status];
-      if (rankDiff !== 0) {
-        return rankDiff;
-      }
-      const hasSeqA = a.dpad_sequence ? 0 : 1;
-      const hasSeqB = b.dpad_sequence ? 0 : 1;
-      if (hasSeqA !== hasSeqB) {
-        return hasSeqA - hasSeqB;
-      }
-      return a.name_en.localeCompare(b.name_en, "en", { sensitivity: "base" });
-    });
+    const sortCandidates = (list: Cheat[]) =>
+      list.sort((a, b) => {
+        const rankDiff = statusRank[a.verification_status] - statusRank[b.verification_status];
+        if (rankDiff !== 0) {
+          return rankDiff;
+        }
+        const hasSeqA = a.dpad_sequence ? 0 : 1;
+        const hasSeqB = b.dpad_sequence ? 0 : 1;
+        if (hasSeqA !== hasSeqB) {
+          return hasSeqA - hasSeqB;
+        }
+        return a.name_en.localeCompare(b.name_en, "en", { sensitivity: "base" });
+      });
 
-    return candidates.slice(0, limit);
+    const sameCategory = sortCandidates(
+      cheats.filter(
+        (candidate) => candidate.category === cheat.category && candidate.id !== cheat.id,
+      ),
+    );
+
+    if (sameCategory.length >= limit) {
+      return sameCategory.slice(0, limit);
+    }
+
+    const pickedIds = new Set<number>(sameCategory.map((item) => item.id));
+    const fallback = sortCandidates(
+      cheats.filter((candidate) => candidate.id !== cheat.id && !pickedIds.has(candidate.id)),
+    );
+
+    return [...sameCategory, ...fallback].slice(0, limit);
   }
 
   return {

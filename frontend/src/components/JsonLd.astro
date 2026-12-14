@@ -1,0 +1,10 @@
+---
+interface Props {
+  payloads: readonly Record<string, unknown>[];
+}
+
+const { payloads } = Astro.props;
+const scripts = payloads.map((payload) => JSON.stringify(payload).replace(/</g, "\\u003c"));
+---
+
+{scripts.map((schemaJson) => <script is:inline type="application/ld+json" set:html={schemaJson} />)}

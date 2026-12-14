@@ -1,4 +1,5 @@
 import { localizePath, type Locale } from "@/i18n/utils";
+import { getMainCategoryForWeapon } from "@/lib/weaponsFilter";
 import type { Weapon } from "@/types/data";
 
 /** Generate a clean URL slug from a weapon name (e.g. "Bae-Lux's W-10" -> "bae-luxs-w-10"). */
@@ -96,21 +97,39 @@ export function buildWeaponRouteIndex(weapons: readonly Weapon[]): WeaponRouteIn
       excludeIds.add(variant.id);
     }
 
-    const candidates = weapons.filter(
-      (candidate) => candidate.category_en === weapon.category_en && !excludeIds.has(candidate.id),
+    const sortCandidates = (list: Weapon[]) =>
+      list.sort((a, b) => {
+        if (a.stats_verified !== b.stats_verified) {
+          return a.stats_verified ? -1 : 1;
+        }
+        if (a.is_unique !== b.is_unique) {
+          return a.is_unique ? 1 : -1;
+        }
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
+
+    const sameCategory = sortCandidates(
+      weapons.filter(
+        (candidate) => candidate.category_en === weapon.category_en && !excludeIds.has(candidate.id),
+      ),
     );
 
-    candidates.sort((a, b) => {
-      if (a.stats_verified !== b.stats_verified) {
-        return a.stats_verified ? -1 : 1;
-      }
-      if (a.is_unique !== b.is_unique) {
-        return a.is_unique ? 1 : -1;
-      }
-      return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
-    });
+    if (sameCategory.length >= limit) {
+      return sameCategory.slice(0, limit);
+    }
 
-    return candidates.slice(0, limit);
+    const pickedIds = new Set<string>(sameCategory.map((item) => item.id));
+    const targetMainCategory = getMainCategoryForWeapon(weapon.category_en);
+    const sameGroupFallback = sortCandidates(
+      weapons.filter(
+        (candidate) =>
+          !excludeIds.has(candidate.id) &&
+          !pickedIds.has(candidate.id) &&
+          getMainCategoryForWeapon(candidate.category_en) === targetMainCategory,
+      ),
+    );
+
+    return [...sameCategory, ...sameGroupFallback].slice(0, limit);
   }
 
   return {

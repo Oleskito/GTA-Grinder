@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 import AdSlot from "@/components/AdSlot.astro";
+import JsonLd from "@/components/JsonLd.astro";
 import {
   getTranslations,
   localizePath,
@@ -85,9 +86,6 @@ if (faqItems && faqItems.length > 0) {
     })),
   });
 }
-const jsonLdScripts = jsonLdPayloads.map((payload) =>
-  JSON.stringify(payload).replace(/</g, "\\u003c"),
-);
 const adsEnabled = import.meta.env.PUBLIC_ENABLE_ADS === "true";
 
 const navItems = [
@@ -133,9 +131,7 @@ const navItems = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    {jsonLdScripts.map((schemaJson) => (
-      <script is:inline type="application/ld+json" set:html={schemaJson} />
-    ))}
+    {jsonLdPayloads.length > 0 && <JsonLd payloads={jsonLdPayloads} />}
   </head>
   <body class="min-h-screen flex flex-col bg-[#F5F3EE] text-[#18181B]">
     <header class="border-b-[1.5px] border-[#18181B] bg-[#FFFFFF]">

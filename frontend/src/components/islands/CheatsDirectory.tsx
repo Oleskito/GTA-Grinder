@@ -46,6 +46,17 @@ export default function CheatsDirectory({ cheats, locale }: CheatsDirectoryProps
   const copyTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const paramCategory = new URLSearchParams(window.location.search).get("category");
+    if (
+      paramCategory &&
+      paramCategory !== "all" &&
+      CATEGORIES.includes(paramCategory as CheatCategory)
+    ) {
+      setCategory(paramCategory as CheatCategory);
+    }
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);

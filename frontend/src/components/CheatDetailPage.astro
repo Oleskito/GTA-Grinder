@@ -11,6 +11,7 @@ import {
   Smartphone,
 } from "lucide-react";
 
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import {
   formatMessage,
   getTranslations,
@@ -68,9 +69,12 @@ const statusBadgeClass =
 
 const disablesProgression = cheat.disables_trophies || cheat.disables_saving;
 
+const categoryPath = `/cheats?category=${encodeURIComponent(cheat.category)}`;
+
 const breadcrumbs = [
-  { name: t.common.homeLabel, path: "/" },
+  { name: t.nav.hub, path: "/" },
   { name: t.modules.cheats.shortTitle, path: "/cheats" },
+  { name: categoryLabel, path: categoryPath },
   { name: cheatName, path: `/cheats/${slug}` },
 ] as const;
 ---
@@ -82,6 +86,8 @@ const breadcrumbs = [
   currentPath={`/cheats/${slug}`}
   breadcrumbs={breadcrumbs}
 >
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <a
       href={localizePath("/cheats", locale)}

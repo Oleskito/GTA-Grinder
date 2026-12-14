@@ -902,7 +902,25 @@
           "heist": "Heists",
           "side_activity": "Side Activities"
         }
-      }
+      },
+      "faq": [
+        {
+          "question": "What is the fastest way to make money early in GTA 6 (Chapters 1–2)?",
+          "answer": "Do not grind in Chapter 1 (Leonida Keys) because fences and heist tools are locked — rush straight into Chapter 2 (Port Gellhorn). Once you complete 'Moses', steal regular tracker-free cars for $1,000–$3,000 in 3–4 minutes (~$25,000–$40,000/h) and supplement with Bret Vogel's boar hunts (up to $2,500) after 'Coffee Break'."
+        },
+        {
+          "question": "When does the economy open up in GTA 6 Story Mode?",
+          "answer": "The major breakthrough happens in Chapter 3 (Vice City) after completing 'Credit Check', which unlocks the Dye Pack Jammer, 14 small bank branches ($5,000–$45,000), and jewelry store robberies via Yasmani ($10,000–$25,000), followed by Randy's Wish List ($30,000–$35,000 per car)."
+        },
+        {
+          "question": "Which activity pays the most per hour in GTA 6 end-game?",
+          "answer": "After completing 'That's Where The Money Is...' in Chapter 4, robbing the 8 Large Bank Vaults is the top money maker: Yasmani's intel tip costs $10,000 per vault and each ~5-minute breach pays $65,000–$205,000, with the highest payouts ($135,000–$205,000) at Lombank Downtown and Lombank Ocean Beach."
+        },
+        {
+          "question": "How does the GTA 6 Online ROI calculator compute payback time?",
+          "answer": "Enter any business setup cost, upgrade cost, cycle duration, and average payout above (or switch to the GTA 6 Online tab). The calculator computes net profit per run, hourly income ($/hr), and exact break-even payback time in hours and runs."
+        }
+      ]
     }
   },
   "common": {

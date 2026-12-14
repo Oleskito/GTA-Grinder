@@ -62,7 +62,9 @@ const faqItems =
       ? t.modules.cheats.faq
       : moduleKey === "tracker"
         ? t.modules.tracker.faq
-        : undefined;
+        : moduleKey === "roi"
+          ? t.modules.roi.faq
+          : undefined;
 const structuredData =
   moduleKey === "weapons" ||
   moduleKey === "cheats" ||

@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpRight, ShieldAlert, ShieldCheck, Wrench } from "lucide-react";
 
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import {
   formatCurrency,
   formatMessage,
@@ -85,9 +86,12 @@ const statRows = [
 const isEquipmentWithoutSlots =
   weapon.category_en === "Melee" || weapon.category_en === "Explosives";
 
+const categoryPath = `/weapons?category=${encodeURIComponent(weapon.category_en)}`;
+
 const breadcrumbs = [
-  { name: t.common.homeLabel, path: "/" },
+  { name: t.nav.hub, path: "/" },
   { name: t.modules.weapons.shortTitle, path: "/weapons" },
+  { name: categoryLabel, path: categoryPath },
   { name: weapon.name, path: `/weapons/${slug}` },
 ] as const;
 ---
@@ -99,6 +103,8 @@ const breadcrumbs = [
   currentPath={`/weapons/${slug}`}
   breadcrumbs={breadcrumbs}
 >
+  <Breadcrumbs items={breadcrumbs} locale={locale} />
+
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
     <a
       href={localizePath("/weapons", locale)}

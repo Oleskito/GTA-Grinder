@@ -32,12 +32,13 @@ import {
   WEAPON_MOD_SLOT_ORDER,
   WEAPON_SORT_FIELDS,
   WEAPON_SUBCATEGORIES_BY_MAIN,
+  WEAPON_CATEGORY_ORDER,
   type WeaponCategoryFilter,
   type WeaponMainCategory,
   type WeaponSortField,
   type WeaponVariantFilter,
 } from "@/lib/weaponsFilter";
-import type { Weapon } from "@/types/data";
+import type { Weapon, WeaponCategory } from "@/types/data";
 
 interface WeaponsBuilderProps {
   weapons: Weapon[];
@@ -76,6 +77,19 @@ export default function WeaponsBuilder({ weapons, locale }: WeaponsBuilderProps)
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
+
+  useEffect(() => {
+    const paramCategory = new URLSearchParams(window.location.search).get("category");
+    if (
+      paramCategory &&
+      paramCategory !== "all" &&
+      WEAPON_CATEGORY_ORDER.includes(paramCategory as WeaponCategoryFilter)
+    ) {
+      const targetCategory = paramCategory as WeaponCategory;
+      setMainCategory(getMainCategoryForWeapon(targetCategory));
+      setSubcategory(targetCategory);
+    }
+  }, []);
 
   useEffect(() => {
     if (!isCompareModalOpen) {
